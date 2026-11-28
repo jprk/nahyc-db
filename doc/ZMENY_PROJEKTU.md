@@ -4,6 +4,17 @@ Krátké záznamy o tom, co jsme v databázi a aplikaci změnili, v pořadí od 
 pro zprávy MPO a TAČR. Každý záznam uvádí datum, co jsme udělali a kde je podrobný popis. Záznam
 přidáváme po každém dokončeném kroku.
 
+## 28.11.2026
+
+- **Všichni kandidáti z tabulek MPO a CDV a z porovnání RFNBO přijati.** Editoři potvrdili přijetí všech
+  54 kandidátů z tabulek MPO a CDV, pěti kandidátů z porovnání pokrytí tématu RFNBO a tří dalších předpisů
+  (108/2011 Sb., 345/2002 Sb., 586/1992 Sb.).
+- **Úplné údaje u nově přijatých dokumentů (issue #49).** Dvanáct dokumentů přijatých 27. a 28.11.2026 jsme
+  doplnili o plný text (11 dokumentů, norma ČSN EN IEC 60079-29-0 má jen metadata), popis z úvodního
+  ustanovení (9 předpisů) nebo zkontrolované přibližné shrnutí (2 předpisy), vydání a platnost verze
+  a pole „Platnost od“. Doplnění zatím spouštíme ručně; issue #49 navrhuje dělat ho automaticky už při
+  zápisu kandidáta do fronty.
+
 ## 27.11.2026
 
 - **Kandidáti z tabulek MPO a CDV vždy v pásmu 1 (PR #48).** Norma ČSN EN IEC 60079-29-0 z tabulky MPO se v seznamu
