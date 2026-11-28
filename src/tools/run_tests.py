@@ -50,7 +50,7 @@ SMOKE_PAGES = ("/", "/procesy", "/export/csv", "/admin/login")
 # after the refresh (`--apply --quiet --env-file <test env>`). Remove an entry
 # once the live database has been migrated.
 # migrate_vocabulary.py goes before assign_areas.py, which reads the source categories.
-TEST_DB_MIGRATIONS = ("backfill_eu_act_subtype.py", "migrate_vocabulary.py", "assign_areas.py")
+TEST_DB_MIGRATIONS = ("backfill_eu_act_subtype.py", "migrate_vocabulary.py", "assign_areas.py", "publication.py")
 
 
 def split_modules(tests_dir=TESTS_DIR):

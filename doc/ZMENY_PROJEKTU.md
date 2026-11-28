@@ -4,6 +4,16 @@ Krátké záznamy o tom, co jsme v databázi a aplikaci změnili, v pořadí od 
 pro zprávy MPO a TAČR. Každý záznam uvádí datum, co jsme udělali a kde je podrobný popis. Záznam
 přidáváme po každém dokončeném kroku.
 
+## 28.11.2026
+
+- **Dokumenty z fronty kandidátů se doplňují samy (issue #49, PR #50, `doc/DOPLNENI_DOKUMENTU.md`).** Nová denní dávka
+  doplní dokumentu přijatého kandidáta plný text, popis z úvodního ustanovení, vydání a platnost verze,
+  podtyp aktu EU, klíčová slova a vazby na ostatní dokumenty. Nové vazby IMPLEMENTS bere z poznámky českého
+  předpisu o zapracování předpisů EU, vazby ADOPTS ze shodného označení norem. Opravili jsme také dvě chyby
+  vzoru, jímž bereme popis z úvodního ustanovení (oznamovací věta a nadpis části na konci ustanovení).
+  Nový dokument se veřejně zobrazí až po doplnění: do té doby ho vidí jen přihlášení editoři a plánovač
+  ho každých 5 minut doplní a zveřejní.
+
 ## 27.11.2026
 
 - **Kandidáti z tabulek MPO a CDV vždy v pásmu 1 (PR #48).** Norma ČSN EN IEC 60079-29-0 z tabulky MPO se v seznamu
