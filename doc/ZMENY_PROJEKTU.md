@@ -6,7 +6,7 @@ přidáváme po každém dokončeném kroku.
 
 ## 29.11.2026
 
-- **Provoz nepřepisuje soubory v Gitu.** Kontrola dostupnosti zdrojů zapisovala datum ověření přímo do
+- **Provoz nepřepisuje soubory v Gitu (PR #55).** Kontrola dostupnosti zdrojů zapisovala datum ověření přímo do
   registru zdrojů `data/monitored_sources.json` a kontrola platnosti přepisovala pracovní tabulku
   `data/citation_closure_candidates.csv`. Oba soubory jsou v Gitu, takže měsíční běh plánovače by na
   provozním serveru zablokoval další `git pull`. Datum ověření teď patří do nového stavového souboru
