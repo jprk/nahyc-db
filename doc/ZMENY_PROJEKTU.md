@@ -4,6 +4,17 @@ Krátké záznamy o tom, co jsme v databázi a aplikaci změnili, v pořadí od 
 pro zprávy MPO a TAČR. Každý záznam uvádí datum, co jsme udělali a kde je podrobný popis. Záznam
 přidáváme po každém dokončeném kroku.
 
+## 28.11.2026
+
+- **Vazby přijatých kandidátů přežijí přestavbu databáze (issue #47).** Přijetí kandidáta zakládalo vazby
+  `AMENDS` (novela) a `REPEALS` (zrušující předpis) jen v databázi, ne v souborech, ze kterých přestavba vazby
+  načítá. Přestavba by tak smazala 8 vazeb (například novely energetického zákona 87/2025 Sb., 469/2023 Sb.
+  a 19/2023 Sb.). Přijetí je nyní zapisuje i do `document_relations_editor.json` a jednorázový skript
+  `backfill_candidate_relations.py` tam doplní dříve vzniklé vazby. `load_document_relations.py` nyní vazbu,
+  kterou soubory nemají, nesmaže bez výslovného přepínače `--drop-missing`. Zastaralou vazbu (EU) 2018/858 [SK]
+  REPEALS 2007/46/ES, kterou kontrola platnosti už nevytváří (zrušující předpis vede od českého originálu),
+  odstraníme z provozní databáze.
+
 ## 27.11.2026
 
 - **Kandidáti z tabulek MPO a CDV vždy v pásmu 1 (PR #48).** Norma ČSN EN IEC 60079-29-0 z tabulky MPO se v seznamu

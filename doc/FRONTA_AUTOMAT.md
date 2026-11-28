@@ -83,7 +83,9 @@ od nového k existujícímu. Vazby se zapíší i do
 `data/document_relations_editor.json`, který čte `load_document_relations.py`,
 takže přežijí přestavbu databáze (soubor `data/document_relations_variants.json`
 naproti tomu přepisuje `split_language_variants.py` při každém běhu, proto do něj
-nezapisujeme). Je-li holé označení obsazené dokumentem v jiném jazyce (anglicky
+nezapisujeme). Stejně se od 28.11.2026 zapisují i vazby `AMENDS` (novela ze sledovaného
+zdroje) a `REPEALS` (zrušující předpis), které přijetí kandidáta vytvoří (issue #47);
+dřív vznikaly jen v databázi. Je-li holé označení obsazené dokumentem v jiném jazyce (anglicky
 titulované dokumenty bez přípony), návrh neprojde kontrolou označení a zůstane
 jen doporučením.
 

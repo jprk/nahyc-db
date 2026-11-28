@@ -116,3 +116,5 @@ Tento adresář obsahuje automatizované testy (unittest, stdlib — bez závisl
 **Doplněno 2026-11-27 (větev `feature/plne-texty-predpisu`)**: `test_state_paths.py` — `state_paths.py --seed` doplní chybějící stavový soubor a existující nepřepíše.
 
 **Doplněno 2026-11-27 (větev `feature/smernice-2010-75`)**: `test_build_unified_db.py` — přejmenování z opravy se zdrojem v klíči mění jen záznam a vazby toho zdroje; vazby IMPLEMENTS na směrnici 2010/75/EU zůstávají, NATIONAL_EQUIVALENT 201/2012 Sb. vede na (EU) 2013/732 [SK].
+
+**Doplněno 2026-11-28 (issue #47, větev `feature/vazby-kandidatu`)**: `test_load_document_relations.py` — vazby jen v databázi se najdou podle jména (označení i `url-<hash>`), `backfill_candidate_relations.py` zapíše jen vazby přijatých kandidátů a každou jednou; `test_candidates_admin.py` — přijatá novela má vazbu `AMENDS` i v souboru vazeb editorů (test ho přesměruje do dočasného adresáře).

@@ -179,5 +179,43 @@ class LoadRelationSourcesTestCase(unittest.TestCase):
         self.assertEqual(relations, [{"relation_type": "AMENDS"}])
 
 
+
+class RelationsOnlyInTheDatabaseTestCase(unittest.TestCase):
+    """issue #47: a relation the files lack is listed and kept, not dropped by the TRUNCATE."""
+
+    class Cursor:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def execute(self, sql, params=None):
+            self.sql = sql
+
+        def fetchall(self):
+            return self.rows
+
+    def test_a_relation_the_files_lack_is_found_by_name(self):
+        rows = [(1, 10, 20, "AMENDS", "Novela (přijatý kandidát).", "87/2025 Sb.", None, "458/2000 Sb.", None),
+                (2, 11, 21, "REPEALS", "", None, "https://example.test/strategie", "1/2000 Sb.", None),
+                (3, 12, 22, "IMPLEMENTS", "", "1/2001 Sb.", None, "2001/1/ES", None)]
+        resolved = [{"from_document_id": 12, "to_document_id": 22, "relation_type": "IMPLEMENTS"}]
+        from fulltext_keys import url_designation
+        self.assertEqual(ldr.missing_from_sources(self.Cursor(rows), resolved), [
+            (1, "87/2025 Sb.", "AMENDS", "458/2000 Sb.", "Novela (přijatý kandidát)."),
+            (2, url_designation("https://example.test/strategie"), "REPEALS", "1/2000 Sb.", "")])
+
+    def test_backfill_writes_only_the_relations_of_accepted_candidates_once(self):
+        import backfill_candidate_relations as b
+        missing = [(361, "87/2025 Sb.", "AMENDS", "458/2000 Sb.", "Novela podle nálezu sledovaného zdroje (přijatý kandidát)."),
+                   (367, "508/2025 Sb.", "REPEALS", "513/2021 Sb.", "Zrušující předpis (přijatý zrušený kandidát)."),
+                   (331, "(EU) 2018/858 [SK]", "REPEALS", "2007/46/ES", "Zrušující předpis podle cellar.")]
+        write, other = b.plan(missing)
+        self.assertEqual([r[0] for r in write], [361, 367])
+        self.assertEqual([r[0] for r in other], [331])
+        relations = [{"from_identifier": "87/2025 Sb.", "to_identifier": "458/2000 Sb.", "relation_type": "AMENDS",
+                      "note": "x"}]
+        self.assertEqual(b.add_relations(relations, write), 1)
+        self.assertEqual(b.add_relations(relations, write), 0)
+        self.assertEqual(len(relations), 2)
+
 if __name__ == "__main__":
     unittest.main()

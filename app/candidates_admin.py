@@ -39,6 +39,7 @@ from admin import REPO_ROOT, admin_bp, flash_state_write_failures, get_db, login
 import areas as area_rules
 import candidates as cd
 import citation_closure as cc
+import fulltext_keys as fk
 import norm_editions
 from triage import CATEGORIES, RECOMMENDATION_LABELS
 import slug as slug_module
@@ -388,17 +389,33 @@ def create_document(cur, candidate):
         cur.execute(f"INSERT INTO {cat.link} (document_id, {cat.fk}) VALUES (%s, %s)", (doc_id, category_id))
     area_rules.assign_document(cur, doc_id)  # the areas of the catalogue (data/areas.json, doc/OBLASTI.md)
     for repealed in evidence.get("repeals_ids", []):
-        cur.execute("""INSERT IGNORE INTO document_relation (from_document_id, to_document_id, relation_type, note)
-                       VALUES (%s, %s, 'REPEALS', 'Zrušující předpis podle kontroly platnosti (přijatý kandidát).')""",
-                    (doc_id, repealed))
+        record_relation(cur, doc_id, repealed, "REPEALS",
+                        "Zrušující předpis podle kontroly platnosti (přijatý kandidát).")
     for amended in evidence.get("amends_ids", []):
-        cur.execute("""INSERT IGNORE INTO document_relation (from_document_id, to_document_id, relation_type, note)
-                       VALUES (%s, %s, 'AMENDS', 'Novela podle nálezu sledovaného zdroje (přijatý kandidát).')""",
-                    (doc_id, amended))
+        record_relation(cur, doc_id, amended, "AMENDS", "Novela podle nálezu sledovaného zdroje (přijatý kandidát).")
     link_language_versions(cur, doc_id, identifier, candidate["language"])
     if state == "repealed":
         link_repealing_acts(cur, doc_id, candidate, evidence)
     return doc_id
+
+
+def relation_name(cur, doc_id):
+    """The name of a document in the relation files: identifier, or `url-<hash>`."""
+    cur.execute("SELECT identifier, url FROM Document WHERE id = %s", (doc_id,))
+    row = cur.fetchone()
+    return fk.relation_name(row["identifier"], row["url"]) if row else ""
+
+
+def record_relation(cur, from_id, to_id, relation_type, note):
+    """A relation created by an acceptance: into the database, and into
+    data/document_relations_editor.json so that a rebuild keeps it (issue #47;
+    load_document_relations.py empties the table and loads only the files)."""
+    if not _relation_exists(cur, from_id, to_id, relation_type):
+        cur.execute("""INSERT INTO document_relation (from_document_id, to_document_id, relation_type, note)
+                       VALUES (%s, %s, %s, %s)""", (from_id, to_id, relation_type, note))
+    from_name, to_name = relation_name(cur, from_id), relation_name(cur, to_id)
+    if from_name and to_name:
+        save_relation(from_name, to_name, relation_type, note)
 
 
 def _relation_exists(cur, from_id, to_id, relation_type):
@@ -448,10 +465,7 @@ def link_repealing_acts(cur, doc_id, candidate, evidence):
     in_database = cd.documents_by_key(cur, keys)
     for key in keys:
         for successor_id, _ in in_database.get(key, []):
-            if not _relation_exists(cur, successor_id, doc_id, "REPEALS"):
-                cur.execute("""INSERT INTO document_relation (from_document_id, to_document_id, relation_type, note)
-                               VALUES (%s, %s, 'REPEALS', 'Zrušující předpis (přijatý zrušený kandidát).')""",
-                            (successor_id, doc_id))
+            record_relation(cur, successor_id, doc_id, "REPEALS", "Zrušující předpis (přijatý zrušený kandidát).")
         if key in in_database:
             continue
         cur.execute("SELECT id, evidence_json FROM DocumentCandidate WHERE candidate_key = %s AND status <> 'rejected'",

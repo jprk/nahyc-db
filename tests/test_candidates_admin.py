@@ -42,6 +42,8 @@ class CandidateWorkflowTestCase(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls._saved_path = candidates_admin.ACCEPTED_PATH
         candidates_admin.ACCEPTED_PATH = pathlib.Path(cls.tmp.name) / "accepted.json"
+        cls._saved_relations_path = candidates_admin.EDITOR_RELATIONS_PATH
+        candidates_admin.EDITOR_RELATIONS_PATH = pathlib.Path(cls.tmp.name) / "relations.json"
         cls.app = app
         import pymysql
         cls.conn = pymysql.connect(host=os.environ["DB_HOST"], port=int(os.environ["DB_PORT"]),
@@ -93,6 +95,7 @@ class CandidateWorkflowTestCase(unittest.TestCase):
             cls.conn.close()
         if hasattr(cls, "_saved_path"):
             cls.candidates_admin.ACCEPTED_PATH = cls._saved_path
+            cls.candidates_admin.EDITOR_RELATIONS_PATH = cls._saved_relations_path
             cls.tmp.cleanup()
         if hasattr(cls, "_saved_environ"):
             os.environ.clear()
@@ -268,7 +271,13 @@ class CandidateWorkflowTestCase(unittest.TestCase):
                         "AND relation_type = 'AMENDS'", (row["document_id"], self.repealed_id))
             amends = cur.fetchone()["n"]
             cur.execute("DELETE FROM document_relation WHERE from_document_id = %s", (row["document_id"],))
+            cur.execute("SELECT identifier FROM Document WHERE id = %s", (self.repealed_id,))
+            amended = cur.fetchone()["identifier"]
         self.assertEqual((row["status"], amends), ("accepted", 1))
+        # issue #47: written for a rebuild too, by name (load_document_relations.py)
+        saved = json.loads(self.candidates_admin.EDITOR_RELATIONS_PATH.read_text(encoding="utf-8"))
+        self.assertIn(("9004/2099 Sb.", "AMENDS", amended),
+                      [(r["from_identifier"], r["relation_type"], r["to_identifier"]) for r in saved])
 
     def test_a_proposal_without_title_type_or_area_is_refused(self):
         candidate_id = self.insert_candidate("TEST:2", title="Testovací kandidát bez okruhu")
