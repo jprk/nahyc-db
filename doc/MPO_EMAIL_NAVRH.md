@@ -9,9 +9,8 @@ Návrh e-mailu, jímž odešleme Ing. Petru Mervartovi (MPO) vypořádání
 připomínek k výsledku V01. Odeslání plánujeme do 27.11.2026; úpravy jsme
 do veřejné verze aplikace nasadili 20. a 26.11.2026 (`doc/MPO_VYPORADANI.md`,
 odstavec 6) a veřejnou verzi jsme proti vypořádání naposledy ověřili
-26.11.2026 (`doc/MPO_OVERENI_WEBU.md`). Před odesláním je třeba ověřit, že navržené
-termíny jednání jsou stále volné, a vyřešit otevřený bod k editorským
-účtům (komentáře OTEVŘENO níže a ve vypořádání).
+26.11.2026 (`doc/MPO_OVERENI_WEBU.md`). Termín jednání necháváme na MPO; editorské účty
+založíme na žádost MPO podle jména a e-mailu zájemce.
 
 **Komu:** Ing. Petr Mervart (petr.mervart@mpo.gov.cz)  
 **Kopie:** Ing. Markéta Revíková, Lucie Svobodová (MPO);
@@ -26,7 +25,7 @@ Vážený pane inženýre,
 
 v příloze Vám zasílám vypořádání připomínek, jež jste spolu s kolegyněmi
 vznesl k výsledku V01 „Databáze regulačních předpisů a předrealizačních
-procesů“ v e-mailech ze 17. 4. a 22.05.2026, a provozní dokument, jenž
+procesů“ v e-mailech ze 17.04.2026 a 22.05.2026, a provozní dokument, jenž
 popisuje, jak budeme udržovat aktuálnost databáze.
 
 Vypořádání Vám zasílám se zpožděním několika měsíců a telekonferenci, již
@@ -59,7 +58,7 @@ Připomínky považujeme za oprávněné. Stručně ke stavu:
   kandidátů a navrženy k přijetí; do veřejného katalogu přibudou, jakmile
   přijetí potvrdí editoři (do 11.12.2026). Tabulky jsme převzali jako
   referenční soubor, jehož pokrytí hlídá automatický test.
-  <!-- OTEVŘENO bod 3: editorské účty -->
+ 
 * Kategorii „Strategie“ jsme podle Vašeho návrhu zavedli a doplnili o další
   národní a evropské strategie; obsahuje 32 dokumentů a seznam doplněných
   je v příloze A vypořádání.
@@ -74,14 +73,9 @@ Připomínky považujeme za oprávněné. Stručně ke stavu:
 na adrese https://nahyc.fd.cvut.cz/h2db/. Co ještě zbývá a v jakých termínech, uvádí
 odstavec 6 vypořádání; opětovné předání výsledku V01 navrhujeme na 22.12.2026.
 
-Rád bych vypořádání s Vámi a s kolegyněmi projednal. Navrhuji jednání
-online nebo osobně v některém z těchto termínů:
-
-* úterý 01.12.2026,
-* středa 02.12.2026,
-* čtvrtek 03.12.2026,
-
-v čase, jenž Vám bude vyhovovat. Na jednání bych rád dohodl zejména
+Rád bych vypořádání s Vámi a s kolegyněmi projednal, online nebo osobně.
+Prosím Vás o návrh termínu, jenž Vám a kolegyním bude vyhovovat; přizpůsobíme
+se mu. Na jednání bych rád dohodl zejména
 postup, jímž MPO výsledek V01 po vypořádání připomínek znovu posoudí
 a schválí, a jaké podklady k tomu budete potřebovat. Otázky, k nimž
 bychom uvítali Vaše stanovisko, shrnuje odstavec 7 vypořádání.

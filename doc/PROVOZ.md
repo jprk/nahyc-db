@@ -75,7 +75,7 @@ jež dosud nainstalováno není. Plánované stavy popisujeme budoucím časem.
 K 26.11.2026 jsou v provozní databázi založeny dva aktivní uživatelské
 účty (správce a jeden editor řešitele) a neaktivní technický účet
 automatického navrhovatele (odstavec 4.4), jenž se nepřihlašuje a nic
-nepotvrzuje. <!-- OTEVŘENO bod 3: editorské účty --> Přijetí kandidáta vyžaduje dva různé editory; dva
+nepotvrzuje. Přijetí kandidáta vyžaduje dva různé editory; dva
 účty pravidlu postačují, s jediným aktivním editorem by však fronta
 kandidátů nemohla být vyřizována. Proto doporučujeme udržovat nejméně tři
 aktivní editory.
@@ -143,7 +143,7 @@ novinek VeKLEPu například pokrývá jen zhruba dva týdny, a musí se proto
   tématu RFNBO s referenčním seznamem (odstavec 8). Přijetí žádného kandidáta dosud editor nepotvrdil;
   nálezy s přímým vztahem k databázi posoudí editoři do 18.12.2026,
   kandidáty z tabulek MPO a CDV do 11.12.2026 a ostatní do 15.01.2027.
-  <!-- OTEVŘENO bod 3: editorské účty -->
+ 
 * **Kontrola záznamů** proti úředním rejstříkům a mezi sebou (odstavec 4.7)
   proběhla nad celou databází 23.11.2026. Po opravách ověřených ve zdroji,
   sloučení duplicit a vyřazení 28 aktů EU mimo rozsah vede provozní databáze

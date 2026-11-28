@@ -53,7 +53,7 @@ a telekonferenci, již MPO navrhlo na začátek června 2026, jsme
 neuskutečnili, protože jsme k ní neměli připraveno vypořádání připomínek.
 Vypořádání tak předkládáme se zpožděním několika měsíců, za něž se
 omlouváme. Jednání s MPO navrhujeme jako první krok po odeslání tohoto
-dokumentu, v prvním prosincovém týdnu (odstavec 6).
+dokumentu; termín přizpůsobíme možnostem MPO (odstavec 6).
 
 Připomínky považujeme za oprávněné. Jejich společnou příčinou patrně je, že
 databáze vznikla sloučením tří samostatných rešerší, jež se lišily rozsahem,
@@ -72,7 +72,7 @@ nezávislého měření úplnosti. Obojí nyní napravujeme (odstavec 6).
 | 5 | MPO je uvedeno jako odpovědné za zákon o dráhách. | Vyřešeno; opraveny i další chybně přiřazené instituce. Nabídka institucí rozdělená podle jurisdikce a filtr jurisdikce nasazeny 20.11.2026; názvy a popisy dalších záznamů opraveny po kontrole proti úředním rejstříkům 23.11.2026. | — |
 | 6 | U energetického zákona se zobrazuje zastaralá hláška. | Vyřešeno; hláška i interní poznámky z vývoje odstraněny z veřejných popisů, popisy bez doloženého zdroje odstraněny 23.11.2026. | Doplnit popisy dokumentům, jež po odstranění poznámek popis nemají (průběžně). |
 | 7 | Databáze neobsahuje připravované předpisy. | Sběr návrhů předpisů a převod návrhu na vyhlášený předpis nasazeny; první běh sběru nad provozní databází 20.11.2026 zapsal do fronty kandidátů 242 nálezů, mezi nimi 35 sněmovních tisků a 9 legislativních postupů EU. Katalog vede 116 připravovaných dokumentů (převážně návrhy norem). | Posouzení nálezů editory (do 18.12.2026, ostatní do 15.01.2027). |
-| 8 | Chybějí i existující předpisy (tabulky MPO a CDV). | Rozbor proveden: z 42 českých předpisů tabulky MPO je v databázi 12. Kandidáti pro chybějící předpisy, další části norem a novely LEX OZE jsou od 20.11.2026 ve frontě kandidátů a automatický navrhovatel je navrhl k přijetí; automatický test pokrytí obou tabulek zaveden. <!-- OTEVŘENO bod 3: editorské účty --> | Potvrzení přijetí editory (etapa 1, do 11.12.2026). |
+| 8 | Chybějí i existující předpisy (tabulky MPO a CDV). | Rozbor proveden: z 42 českých předpisů tabulky MPO je v databázi 12. Kandidáti pro chybějící předpisy, další části norem a novely LEX OZE jsou od 20.11.2026 ve frontě kandidátů a automatický navrhovatel je navrhl k přijetí; automatický test pokrytí obou tabulek zaveden. | Potvrzení přijetí editory (etapa 1, do 11.12.2026). |
 | 9 | Nová kategorie „Strategie“. | Kategorie „Strategie“ zavedena (přejmenováním dosavadního typu), doplněno 18 strategií podle přílohy A a dvě připravované aktualizace strategií, celkem 32 dokumentů (nasazeno 20.11.2026). | Pravidelně kontrolovat aktuálnost strategií (etapa 3). |
 | 10 | Jak bude zajištěna aktuálnost předpisů. | Kontrola platnosti a stavy dokumentů zavedeny; datum poslední kontroly stavu se na stránce dokumentu zobrazuje od 20.11.2026 (k 26.11.2026 u 205 dokumentů); záznamy zkontrolovány proti úředním rejstříkům 23.11.2026; postup popsán v provozním dokumentu. | Zavést pravidelné automatické spouštění kontrol (do konce prosince 2026); do té doby je spouštíme ručně. |
 
@@ -397,7 +397,6 @@ nepotvrdil editor, takže předpisy z tabulek zatím ve veřejném katalogu
 nejsou. Porovnání tabulek s databází jsme po kontrole záznamů zopakovali
 26.11.2026 se stejným výsledkem: 51 řádků je v databázi, 31 ve frontě
 kandidátů a 8 řádků neoznačuje dokumenty.
-<!-- OTEVŘENO bod 3: editorské účty -->
 
 **Co ještě uděláme:** Návrhy přijetí zkontroluje a potvrdí editor do 11.12.2026 (etapa 1, odstavec 4.3); každý přijatý předpis se tím stane
 dokumentem veřejného katalogu.
@@ -583,7 +582,7 @@ aktuálnosti databáze“, jejž přikládáme. Stručně:
    doporučení modelu se zdůvodněním. Dne 26.11.2026 přibylo pět kandidátů
    z porovnání pokrytí tématu RFNBO (odstavec 3.2); fronta tak obsahuje 597
    kandidátů, z nich 145 neposouzených. Přijetí žádného kandidáta dosud
-   editor nepotvrdil. <!-- OTEVŘENO bod 3: editorské účty -->
+   editor nepotvrdil.
 4. **Kontrola platnosti.** U předpisů ČR a EU ověřujeme v e-Sbírce
    a v databázi Úřadu pro publikace EU, zda jsou účinné, dosud neúčinné, nebo
    zrušené; zrušený předpis zůstává v databázi s vazbou na předpis, jenž jej
@@ -768,8 +767,8 @@ termínu uvádíme podmínku, na níž jeho dodržení závisí.
 | 23.11.2026 (provedeno) | Kontrola záznamů | Porovnání všech 1506 záznamů s úředními rejstříky a mezi sebou; opravy ověřené ve zdroji, sloučení duplicit, vyřazení 28 aktů EU mimo rozsah (1506 → 1432 záznamů); zbylé nálezy u 36 dokumentů předány editorům; přiřazení klíčových slov všem dokumentům (odstavec 5, body 9 a 11). | Splněno: záloha provozní databáze před zápisem. |
 | 26.11.2026 (provedeno) | Nasazení oprav po prohlídce webu | Oblasti katalogu místo kategorií z rešerší, zobrazení klíčových slov a vyhledávání podle nich, opravy pěti vad zjištěných prohlídkou veřejné verze 21.11.2026, rozšíření vyhledávání RFNBO a pět kandidátů z porovnání pokrytí tématu RFNBO (odstavce 3.2, 3.11 a 5, body 10 a 11). | Splněno: automatické testy nad kopií provozní databáze, záloha provozní databáze před zápisem. |
 | do 27.11.2026 | Odeslání vypořádání | Tento dokument a provozní dokument „Provoz a udržování aktuálnosti databáze“ odešleme MPO. | — |
-| 1. až 04.12.2026 | Jednání s MPO | Projednání vypořádání a otevřených otázek (odstavec 7); dohoda o postupu opětovného schválení výsledku V01; případné založení editorských účtů pro pracovníky MPO a úvodní seznámení s editorskou částí. Navrhujeme úterý 1. 12., středu 2. 12. nebo čtvrtek 03.12.2026, online nebo osobně. | Časové možnosti MPO; dohodne-li se pozdější termín, posouvá se o stejnou dobu i termín opětovného předání. |
-| do 11.12.2026 | Etapa 1, zbytek | Kontrola a potvrzení návrhů přijetí kandidátů z tabulek MPO a CDV, dalších částí norem a novel LEX OZE editory (54 návrhů) a přezkoumání tří kandidátů, o nichž automat přijetí nenavrhl; vysvětlení jazykových verzí na stránce aplikace. | Dva funkční editorské účty a editoři s dostatečnou časovou kapacitou. <!-- OTEVŘENO bod 3: editorské účty --> |
+| podle možností MPO | Jednání s MPO | Projednání vypořádání a otevřených otázek (odstavec 7); dohoda o postupu opětovného schválení výsledku V01; případné založení editorských účtů pro pracovníky MPO a úvodní seznámení s editorskou částí. Termín i formu (online nebo osobně) prosíme navrhnout MPO. | Uskuteční-li se jednání později než v prvním prosincovém týdnu, posouvají se o stejnou dobu i termíny etapy 4 a opětovného předání. |
+| do 11.12.2026 | Etapa 1, zbytek | Kontrola a potvrzení návrhů přijetí kandidátů z tabulek MPO a CDV, dalších částí norem a novel LEX OZE editory (54 návrhů) a přezkoumání tří kandidátů, o nichž automat přijetí nenavrhl; vysvětlení jazykových verzí na stránce aplikace. | Dva funkční editorské účty a editoři s dostatečnou časovou kapacitou. |
 | do 18.12.2026 | Etapa 4 | Posouzení nálezů prvního sběru, jež přímo souvisejí s databází; testy scénářů připomínek 7 až 10; interní akceptace osobou mimo vývojový tým; zapracování závěrů jednání s MPO. | Dostupnost osoby pro interní akceptaci v týdnu 14. až 18.12.2026; závěry jednání nevyžadují rozsáhlé úpravy. |
 | 22.12.2026 | Opětovné předání | Předání výsledku V01 MPO k posouzení postupem dohodnutým na jednání, s výsledky interní akceptace. | Interní akceptace bez závažných nálezů; dohoda o postupu schválení. |
 | do 31.12.2026 | Plánovač kontrol | Instalace pravidelného automatického spouštění kontrol na serveru; 01.01.2027 přecházejí normy ČSN EN 13445 a ČSN EN 1717+A1 na nová vydání a nařízení CLP na nové konsolidované znění (odstavec 4.3). | Rozhodnutí o serveru; jinak správce provede převod ručně 02.01.2027. |
