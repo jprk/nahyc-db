@@ -33,6 +33,11 @@ THREE sources (see doc/PLAN.md Step 1 follow-up #16, §6, §15):
    prepared documents (app/drafts_admin.py, state_changes.py): `ENACTED_AS`
    from a draft to the act it was promulgated as.
 
+7. `data/document_relations_text.json` — written by `src/tools/text_relations.py`
+   (issue #49): `IMPLEMENTS` from the transposition footnote of a Czech act and
+   `ADOPTS` between standards of one core designation, for documents added later
+   (accepted candidates) as well.
+
 A document without an identifier (a strategy, a Slovak act listed by its address)
 is named in these files by the designation made of its address, `url-<hash>`
 (fulltext_keys.py, the same name data/manual_corrections.json and the full-text
@@ -65,6 +70,7 @@ SPLIT_RELATIONS_PATH = REPO_ROOT / "data" / "document_relations_split.json"
 VARIANTS_RELATIONS_PATH = REPO_ROOT / "data" / "document_relations_variants.json"
 VALIDITY_RELATIONS_PATH = state_paths.data_file("document_relations_validity.json")
 EDITOR_RELATIONS_PATH = state_paths.data_file("document_relations_editor.json")
+TEXT_RELATIONS_PATH = state_paths.data_file("document_relations_text.json")
 REVIEW_QUEUE_PATH = REPO_ROOT / "data" / "document_relations_review_queue.json"
 
 sys.path.insert(0, str(BASE_DIR))
@@ -86,7 +92,7 @@ def load_relation_sources(corrections=None):
         corrections = load_manual_corrections()
     relations = []
     for path in (RELATIONS_PATH, AUTO_RELATIONS_PATH, SPLIT_RELATIONS_PATH, VARIANTS_RELATIONS_PATH,
-                 VALIDITY_RELATIONS_PATH, EDITOR_RELATIONS_PATH):
+                 VALIDITY_RELATIONS_PATH, EDITOR_RELATIONS_PATH, TEXT_RELATIONS_PATH):
         if path.exists():
             with open(path, "r", encoding="utf-8") as f:
                 # the split pairs come from the Sinay_Zakony rows: a correction of that

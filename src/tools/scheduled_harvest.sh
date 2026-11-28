@@ -4,7 +4,7 @@
 # before it and the states of documents applied after it. Called by the timers
 # or the crontab in deploy/scheduler/ (a proposal, NOT installed); by hand:
 #
-#   src/tools/scheduled_harvest.sh weekly|monthly|quarterly|states|daily [--dry-run]
+#   src/tools/scheduled_harvest.sh weekly|monthly|quarterly|states|daily|pending [--dry-run]
 #
 # weekly    registers of acts and of drafts (cadence `weekly` of data/monitored_sources.json)
 # monthly   standards, feeds and pages (`monthly`), the state checks of ČSN/STN
@@ -21,7 +21,13 @@
 #           in effect made current on its day, its text downloaded from Cellar and cleaned;
 #           a backup is taken only when the database is to change (CLP 1. 1. 2027);
 #           then the versions of the other Czech and EU acts (refresh_act_versions.py,
-#           issue #38): e-Sbírka and Cellar, a version in effect added with its text
+#           issue #38): e-Sbírka and Cellar, a version in effect added with its text;
+#           then the documents of the candidates accepted that day are completed
+#           (complete_documents.py, issue #49): text, description, versions, keywords,
+#           relations; a backup is taken only when there is something to complete
+# pending   every five minutes: the documents of candidates accepted since the last run
+#           are completed and made public (complete_documents.py --pending, issue #49);
+#           silent and without waiting when nothing is pending or another run holds the lock
 #
 # Runs one at a time (flock on .harvest.lock, waiting up to 2 hours), logs to
 # logs/harvest_YYYYMM.log of the working tree. Exit status 1 when an adapter failed
@@ -30,7 +36,7 @@ set -uo pipefail
 
 CADENCE="${1:-}"
 DRY_RUN="${2:-}"
-case "$CADENCE" in weekly|monthly|quarterly|states|daily) ;; *) echo "usage: $0 weekly|monthly|quarterly|states|daily [--dry-run]" >&2; exit 2;; esac
+case "$CADENCE" in weekly|monthly|quarterly|states|daily|pending) ;; *) echo "usage: $0 weekly|monthly|quarterly|states|daily|pending [--dry-run]" >&2; exit 2;; esac
 REPO="${H2DB_REPO:-$(cd "$(dirname "$0")/../.." && pwd)}"
 PY="${H2DB_PYTHON:-$REPO/.venv/bin/python}"
 APPLY="--apply"
@@ -38,6 +44,18 @@ APPLY="--apply"
 
 cd "$REPO" || exit 2
 mkdir -p logs
+if [ "$CADENCE" = pending ]; then
+    # every five minutes: nothing is written, not even to the log, unless a document waits
+    "$PY" src/tools/complete_documents.py --pending --check-only || exit 0
+    exec 9>"$REPO/.harvest.lock"
+    flock -n 9 || exit 0  # a longer run is in progress; the next tick takes the document
+    [ -z "${H2DB_NO_LOG_REDIRECT:-}" ] && exec >>"logs/harvest_$(date +%Y%m).log" 2>&1
+    echo "=== $(date -Is) pending ${APPLY:-(dry run)}"
+    "$PY" src/tools/complete_documents.py --pending $APPLY
+    status=$?
+    echo "=== $(date -Is) pending finished, status $status"
+    exit $status
+fi
 if [ -z "${H2DB_NO_LOG_REDIRECT:-}" ]; then
     exec >>"logs/harvest_$(date +%Y%m).log" 2>&1
 fi
@@ -51,6 +69,8 @@ if [ "$CADENCE" = daily ]; then
     "$PY" src/tools/refresh_eu_consolidations.py $APPLY ${APPLY:+--backup} || status=1
     # versions of the other Czech and EU acts (issue #38); the same backup rule
     "$PY" src/tools/refresh_act_versions.py $APPLY ${APPLY:+--backup} || status=1
+    # documents of the candidates accepted since the last run (issue #49); backs up itself when needed
+    "$PY" src/tools/complete_documents.py $APPLY || status=1
     echo "=== $(date -Is) $CADENCE finished, status $status"
     exit $status
 fi

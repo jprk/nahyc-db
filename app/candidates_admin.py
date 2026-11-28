@@ -41,6 +41,7 @@ import candidates as cd
 import citation_closure as cc
 import fulltext_keys as fk
 import norm_editions
+import publication
 from triage import CATEGORIES, RECOMMENDATION_LABELS
 import slug as slug_module
 import vocabulary
@@ -396,6 +397,8 @@ def create_document(cur, candidate):
     link_language_versions(cur, doc_id, identifier, candidate["language"])
     if state == "repealed":
         link_repealing_acts(cur, doc_id, candidate, evidence)
+    # not public until complete_documents.py has given it its text, description, keywords … (issue #49)
+    publication.mark(cur, doc_id)
     return doc_id
 
 
@@ -546,7 +549,7 @@ def candidate_confirm(candidate_id):
     db.commit()
     key = candidate["candidate_key"] or f"manual:{candidate_id}"
     save_accepted(key, pipeline_record(candidate, session.get("username")))
-    flash("Kandidát přijat a dokument založen.", "success")
+    flash("Kandidát přijat a dokument založen. Veřejně se zobrazí, až dávka doplní jeho text, popis, verze, klíčová slova a vazby (obvykle do několika minut).", "success")
     flash_state_write_failures()
     return redirect(url_for("admin.candidate_detail", candidate_id=candidate_id))
 
