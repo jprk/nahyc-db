@@ -37,7 +37,7 @@ Připomínky považujeme za oprávněné. Stručně ke stavu:
 
 * Duplicitní záznamy jsou odstraněny, každý předpis je ve výsledcích
   vyhledávání zobrazen jedním řádkem se štítky jazykových verzí a dotaz
-  „RFNBO“ nyní najde 18 dokumentů, každý jednou: akty v přenesené
+  „RFNBO“ nyní najde 19 dokumentů, každý jednou: akty v přenesené
   pravomoci, směrnice o obnovitelných zdrojích, rozhodnutí o uznání
   certifikačních režimů a další akty EU, české předpisy, jež pojem
   používají, a strategie. Akty k RFNBO, jež v databázi chyběly, jsme
@@ -69,8 +69,8 @@ Připomínky považujeme za oprávněné. Stručně ke stavu:
   a Senát, legislativní postupy EU); první sběr 20.11.2026 zachytil mimo
   jiné 35 sněmovních tisků a 9 legislativních postupů EU, jež posoudí
   editoři. Stránka každého dokumentu uvádí, kdy a v jakém zdroji
-  byl jeho stav naposledy ověřen. Kontroly zatím spouštíme ručně;
-  pravidelné automatické spouštění zavedeme do konce roku.
+  byl jeho stav naposledy ověřen. Kontroly spouští na serveru automaticky
+  plánovač podle četnosti, již uvádí provozní dokument.
 
 Úpravy jsou nasazeny v provozní verzi aplikace na adrese
 https://nahyc.fel.zcu.cz/h2db/ (stav k 28.11.2026). Co ještě zbývá a v jakých termínech, uvádí

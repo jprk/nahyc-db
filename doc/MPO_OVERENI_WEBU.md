@@ -3,7 +3,7 @@
 > Historie dokumentu:  
 > 2026-11-21 jprk Ověření https://nahyc.fd.cvut.cz/h2db/ po nasazení 20.11.2026  
 > 2026-11-26 jprk Opakované ověření po nasazení 26.11.2026 (odstavec 4): závady Z1–Z5 opraveny  
-> 2026-11-28 jprk Ověření provozní verze https://nahyc.fel.zcu.cz/h2db/ po přenosu databáze (odstavec 5)
+> 2026-11-28 jprk Ověření provozní verze https://nahyc.fel.zcu.cz/h2db/ po přenosu databáze (odstavec 5), po doplnění přijatých dokumentů znovu
 
 Interní záznam. Veřejnou verzi aplikace (https://nahyc.fd.cvut.cz/h2db/,
 databáze aktualizována 2026-11-20 19:21) jsme 21.11.2026 prošli
@@ -106,8 +106,8 @@ z níž přenos vycházel.
 |---|---|---|
 | — | Úvodní stránka | 1051 předpisů a norem, „z toho 907 aktuálně platných, 117 připravovaných a 27 historických“; odpovídá databázi (907 účinných, 116 připravovaných a 1 vyhlášený, 25 zrušených, 2 nahrazené). Testovací verze ukazuje totéž. |
 | 1 | Jeden řádek na předpis | Dotaz `2018/546` vrací 0. |
-| 2 | Dotaz „RFNBO“ | 18 dokumentů, každý jednou: ke 12 z 26.11. přibyly C/2025/2983, (EU) 2024/3176, 2024/3180, 2024/3194, 2026/2316 a 110/2022 Sb. |
-| 3 | Filtr podtypu aktů EU | „Akt v přenesené pravomoci (EU)“ 5, „Prováděcí akt (EU)“ 9. Nově přijaté akty EU zatím podtyp nemají ((EU) 2025/2359 v přenesené pravomoci, (EU) 2022/996, 2021/535 a čtyři prováděcí rozhodnutí); doplní je `backfill_eu_act_subtype.py --apply` na provozním serveru (issue #49). |
+| 2 | Dotaz „RFNBO“ | 18 dokumentů, každý jednou: ke 12 z 26.11. přibyly C/2025/2983, (EU) 2024/3176, 2024/3180, 2024/3194, 2026/2316 a 110/2022 Sb. Po doplnění klíčových slov (níže) 19: přibyl policy paper HYTEP o nákladech na obnovitelný vodík. |
+| 3 | Filtr podtypu aktů EU | Při prvním ověření „Akt v přenesené pravomoci (EU)“ 5, „Prováděcí akt (EU)“ 9: nově přijaté akty EU podtyp neměly. Po doplnění (níže) 6 (včetně (EU) 2025/2359) a 15 (mezi nimi (EU) 2022/996, 2021/535 a čtyři prováděcí rozhodnutí o certifikačních režimech RFNBO). |
 | 4 | „MD“ × „Ministerstvo dopravy“ | Splněno; nabídka institucí neobsahuje holé zkratky MD, MPO ani MŽP. |
 | 5 | Zákon o dráhách | Splněno: 266/1994 Sb. i 426/2021 Sb. mají gestora Ministerstvo dopravy. |
 | 6 | Energetický zákon bez zastaralé hlášky | Splněno; hledání „Stav ke dni 30.06.2025“ vrací 0. Stránka uvádí verze z e-Sbírky („znění účinné od 01.11.2026“, aktuální a zobrazené). |
@@ -119,5 +119,14 @@ z níž přenos vycházel.
 | — | Telefon (390 px) a počítač (1280 px) | Bez vodorovného posuvníku na úvodní stránce, výsledcích „RFNBO“, stránce energetického zákona a RED III. |
 
 Nová závada: chybějící podtyp nově přijatých aktů EU (bod 3). Dokumenty přijaté
-z fronty kandidátů také nemají klíčová slova (84 dokumentů); obojí patří
+z fronty kandidátů také neměly klíčová slova (84 dokumentů); obojí patří
 k issue #49.
+
+**Po doplnění 28.11.2026 večer.** Dávka `complete_documents.py` (PR #50,
+`doc/DOPLNENI_DOKUMENTU.md`) doplnila všech 84 dokumentů přijatých z fronty
+(klíčová slova, podtyp aktu EU, vazby; přibylo 34 vazeb IMPLEMENTS) a databázi
+jsme znovu přenesli do provozní verze. Ověření provozní verze potom: úvodní
+stránka beze změny (1051, 907, 117, 27), podtyp aktů EU 6 a 15, „RFNBO“
+19 dokumentů, stránka zákona č. 586/1992 Sb. nese 9 klíčových slov a popis
+podle § 1 bez nadpisu části. Obě závady jsou odstraněné. Plánovač kontrol
+běží od 28.11.2026 v cronu správce na serveru provozní verze.
