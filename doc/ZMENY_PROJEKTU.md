@@ -6,7 +6,7 @@ přidáváme po každém dokončeném kroku.
 
 ## 28.11.2026
 
-- **Vazby přijatých kandidátů přežijí přestavbu databáze (issue #47).** Přijetí kandidáta zakládalo vazby
+- **Vazby přijatých kandidátů přežijí přestavbu databáze (issue #47, PR #52).** Přijetí kandidáta zakládalo vazby
   `AMENDS` (novela) a `REPEALS` (zrušující předpis) jen v databázi, ne v souborech, ze kterých přestavba vazby
   načítá. Přestavba by tak smazala 8 vazeb (například novely energetického zákona 87/2025 Sb., 469/2023 Sb.
   a 19/2023 Sb.). Přijetí je nyní zapisuje i do `document_relations_editor.json` a jednorázový skript
