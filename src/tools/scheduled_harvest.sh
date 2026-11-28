@@ -32,6 +32,11 @@
 # Runs one at a time (flock on .harvest.lock, waiting up to 2 hours), logs to
 # logs/harvest_YYYYMM.log of the working tree. Exit status 1 when an adapter failed
 # (the run goes on and the states are still applied).
+#
+# A run must not change a file kept in git (data/ holds configuration and seeds; what
+# runs write goes to the state directory, H2DB_STATE_DIR, state_paths.py): a file
+# the run changed is reported in the log and the exit status is 1, so that the next
+# `git pull` of the working tree is not blocked by it.
 set -uo pipefail
 
 CADENCE="${1:-}"
@@ -44,6 +49,19 @@ APPLY="--apply"
 
 cd "$REPO" || exit 2
 mkdir -p logs
+TRACKED_BEFORE="$(git status --porcelain --untracked-files=no 2>/dev/null)"
+check_tracked() {
+    local code=$? after changed
+    after="$(git status --porcelain --untracked-files=no 2>/dev/null)"
+    changed="$(comm -13 <(printf '%s\n' "$TRACKED_BEFORE" | sort) <(printf '%s\n' "$after" | sort) | grep -v '^$')"
+    if [ -n "$changed" ]; then
+        echo "$(date -Is) $CADENCE: ERROR: the run changed files kept in git (move them to the state directory):"
+        printf '%s\n' "$changed"
+        exit 1
+    fi
+    exit $code
+}
+trap check_tracked EXIT
 if [ "$CADENCE" = pending ]; then
     # every five minutes: nothing is written, not even to the log, unless a document waits
     "$PY" src/tools/complete_documents.py --pending --check-only || exit 0

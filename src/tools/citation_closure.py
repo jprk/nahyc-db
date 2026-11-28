@@ -30,10 +30,13 @@ import json
 import pathlib
 import re
 
+import state_paths
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 CLEAN_DIR = REPO_ROOT / "data" / "fulltext_clean"
 OUTPUT_PATH = REPO_ROOT / "data" / "citation_closure.json"
-CANDIDATES_PATH = REPO_ROOT / "data" / "citation_closure_candidates.csv"
+# a work sheet that check_validity.py updates in operation: a state file (state_paths.py)
+CANDIDATES_PATH = state_paths.data_file("citation_closure_candidates.csv")
 
 YEAR_MIN, YEAR_MAX = 1950, 2035
 
@@ -288,7 +291,7 @@ def main(argv=None):
         print(f"  {row['cited_by']:3}  {row['family']:5} {row['designation']:22} {row['kind'] or '':10} "
               f"{'amend.' if row['amendment_share'] >= 0.5 else '':6} {row['context'][:80]}")
     count = write_candidates(rows)
-    print(f"written: {OUTPUT_PATH.relative_to(REPO_ROOT)}, {CANDIDATES_PATH.relative_to(REPO_ROOT)} ({count} candidates)")
+    print(f"written: {OUTPUT_PATH.relative_to(REPO_ROOT)}, {CANDIDATES_PATH} ({count} candidates)")
 
 
 if __name__ == "__main__":

@@ -75,6 +75,9 @@ a `needs_work` mají zdroje sloužící k dohledání na vyžádání a podklady
 (`context`), jež se pravidelně neprocházejí.
 
 Pole `verified_at` nese datum, kdy byla adresa naposledy ověřena živě.
+Den, kdy ji ověřila kontrola dostupnosti, se od 29.11.2026 zapisuje do
+stavového souboru `data/source_verification.json`, ne do registru, který je
+konfigurací v Gitu; registr ukazuje pozdější z obou dat (`source_registry.py`).
 Hodnota `null` znamená, že zdroj je v aktivním používání pipeline, a jeho
 dostupnost tedy ověřuje provoz sám; u nově navržených zdrojů je datum
 vyplněno vždy. Jedinou výjimkou je adresa kanálu RSS u ERÚ, převzatá
@@ -722,10 +725,10 @@ typicky rozhraní volané bez parametrů), `server_error` (5xx) nebo
 
 Verdikt `ok` říká, že adresa odpovídá, nikoli že je její obsah strojově
 použitelný: aplikace vykreslovaná až v prohlížeči vrací obal stránky s kódem
-200. S volbou `--apply` dostanou zdroje s verdiktem `ok` nebo `as_expected`
-v poli `verified_at` dnešní datum; hodnotu `null` (zdroj v aktivním používání)
-kontrola ponechá. Jiné pole registru nemění: přesunutou nebo nefunkční adresu
-má opravit člověk.
+200. S volbou `--apply` dostanou zdroje s verdiktem `ok` nebo `as_expected`
+dnešní datum ověření ve stavovém souboru `data/source_verification.json`;
+hodnotu `null` (zdroj v aktivním používání) kontrola ponechá. Registr sám
+nemění: přesunutou nebo nefunkční adresu má opravit člověk.
 
 ### 8.5 Výsledek první kontroly (28.10.2026)
 

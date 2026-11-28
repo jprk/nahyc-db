@@ -79,5 +79,26 @@ class LayoutAndSelectionTestCase(unittest.TestCase):
             sr.select(entries, ["no-such-source"])
 
 
+class VerificationStateTestCase(unittest.TestCase):
+    """The day of verification goes to a state file, the registry in git stays as it is."""
+
+    def test_later_day_from_the_state_file_and_null_kept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = pathlib.Path(tmp) / "monitored_sources.json"
+            state = pathlib.Path(tmp) / "source_verification.json"
+            entries, groups = sr.load()
+            sample = [copy.deepcopy(e) for e in entries[:3]]
+            sample[0]["verified_at"], sample[1]["verified_at"], sample[2]["verified_at"] = "2026-10-01", None, "2026-12-01"
+            sr.save(sample, set(), registry)
+            before = registry.read_text(encoding="utf-8")
+            sr.save_verification({sample[0]["id"]: "2026-12-02", sample[1]["id"]: "2026-12-02",
+                                  sample[2]["id"]: "2026-11-01"}, state)
+            loaded, _ = sr.load(registry, verification_path=state)
+            self.assertEqual([e["verified_at"] for e in loaded], ["2026-12-02", None, "2026-12-01"])
+            self.assertEqual(registry.read_text(encoding="utf-8"), before)
+            sr.save_verification({"x": "2026-12-03"}, state)
+            self.assertEqual(len(sr.load_verification(state)), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

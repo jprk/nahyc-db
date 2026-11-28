@@ -2,6 +2,28 @@
 
 Tento adresář slouží pro ukládání surových a předzpracovaných dat pro plnění databáze. Najdete zde podsložky, ve kterých jsou roztříděny datové sady podle jednotlivých řešitelů/témat. (Poznámka: Pomocné skripty, např. pro extrakci tabulek, byly přesunuty do adresáře `/tools`).
 
+## Co z adresáře patří do Gitu a co zapisuje provoz (2026-11-29)
+
+V adresáři jsou čtyři druhy souborů:
+
+1. **Podklady**: rešerše (`2025*_*/`), tabulky MPO a CDV (`20260430_MPO/`), referenční sady (`golden/`),
+   seznamy technických komisí (`iec_committees/`, `dvgw_topics/`). Neměnné, v Gitu.
+2. **Konfigurace**, kterou upravujeme ručně: například `monitored_sources.json`, `areas.json`,
+   `eu_consolidated_acts.json`, `triage_rules.json`, `search_synonyms.json`, `source_groups.json`. V Gitu;
+   žádný běh ji nepřepisuje.
+3. **Výstupy sestavení databáze**: `database_merged_*.json`, soubory vazeb, fronty ke kontrole. Zapisuje je
+   jen přestavba databáze (`build_unified_db.py`, `init_db.py` a spol.), ne provoz. V Gitu.
+4. **Stavové soubory**: vše, co se mění za provozu (seznam v `src/tools/state_paths.py`, `STATE_FILES`),
+   například `fulltext_manifest.json`, `validity_cache.json`, `manual_corrections.json`,
+   `accepted_candidates.json`, mezipaměti klíčových slov a popisů, `source_verification.json` (den ověření
+   zdroje) a `citation_closure_candidates.csv`. Na testovací i provozní verzi je zapisujeme do stavového
+   adresáře mimo pracovní strom (`H2DB_STATE_DIR` v `.env`, `doc/NASAZENI.md`). Kopie v tomto adresáři,
+   pokud v Gitu je, slouží jen jako výchozí stav pro první nasazení (`state_paths.py --seed`) a jako data
+   pro testy; provoz ji nepřepisuje a aktuální stav je ve stavovém adresáři.
+
+Plánovaný běh (`src/tools/scheduled_harvest.sh`) hlásí jako chybu, když změní soubor sledovaný Gitem: takový
+soubor patří mezi stavové soubory.
+
 ## Získávání plných textů (od 2026-09-09, viz `doc/PLAN.md` §4)
 
 * `fulltext/` — stažené plné texty zákonů (PDF/HTML), git-ignorováno (velký objem, viz `.gitignore`). Plní `src/tools/fetch_fulltext.py`.

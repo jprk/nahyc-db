@@ -4,6 +4,16 @@ Krátké záznamy o tom, co jsme v databázi a aplikaci změnili, v pořadí od 
 pro zprávy MPO a TAČR. Každý záznam uvádí datum, co jsme udělali a kde je podrobný popis. Záznam
 přidáváme po každém dokončeném kroku.
 
+## 29.11.2026
+
+- **Provoz nepřepisuje soubory v Gitu.** Kontrola dostupnosti zdrojů zapisovala datum ověření přímo do
+  registru zdrojů `data/monitored_sources.json` a kontrola platnosti přepisovala pracovní tabulku
+  `data/citation_closure_candidates.csv`. Oba soubory jsou v Gitu, takže měsíční běh plánovače by na
+  provozním serveru zablokoval další `git pull`. Datum ověření teď patří do nového stavového souboru
+  `source_verification.json` a tabulka mezi stavové soubory; obojí se zapisuje do stavového adresáře mimo
+  pracovní strom. Plánovaný běh nově hlásí jako chybu, když změní soubor sledovaný Gitem. `data/0README.md`
+  popisuje, které soubory jsou podklady, konfigurace, výstupy sestavení a stavové soubory.
+
 ## 28.11.2026
 
 - **Plánovač kontrol v provozu.** Na serveru provozní verze běží od 28.11.2026 pravidelné kontroly

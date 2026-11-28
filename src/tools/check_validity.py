@@ -233,7 +233,7 @@ def main(argv=None):
     parser.add_argument("--max-age", type=int, default=30, help="recheck cache entries older than this (days)")
     parser.add_argument("--limit", type=int, default=None, help="check at most N keys (a trial run)")
     parser.add_argument("--no-sheet", action="store_true",
-                        help="leave data/citation_closure_candidates.csv as it is (a tracked file; complete_documents.py)")
+                        help="leave the candidates sheet (citation_closure_candidates.csv) as it is")
     args = parser.parse_args(argv)
     today = datetime.date.today().isoformat()
     documents, texts, _database = cc.load_from_database(args.env_file)
