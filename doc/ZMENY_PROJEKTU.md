@@ -10,7 +10,9 @@ přidáváme po každém dokončeném kroku.
   doplní dokumentu přijatého kandidáta plný text, popis z úvodního ustanovení, vydání a platnost verze,
   podtyp aktu EU, klíčová slova a vazby na ostatní dokumenty. Nové vazby IMPLEMENTS bere z poznámky českého
   předpisu o zapracování předpisů EU, vazby ADOPTS ze shodného označení norem. Opravili jsme také dvě chyby
-  vzoru, jímž bereme popis z úvodního ustanovení (oznamovací věta a nadpis části na konci ustanovení).
+  vzoru, jímž bereme popis z úvodního ustanovení (oznamovací věta a nadpis části na konci ustanovení).
+  Nový dokument se veřejně zobrazí až po doplnění: do té doby ho vidí jen přihlášení editoři a plánovač
+  ho každých 5 minut doplní a zveřejní.
 
 ## 27.11.2026
 

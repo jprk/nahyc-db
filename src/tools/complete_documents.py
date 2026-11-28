@@ -30,11 +30,19 @@ edition of its version. Then, with --apply, it backs the database up first. Each
 is a tool that does nothing for the documents already complete, so running the batch
 again is safe. Without --apply it lists what is missing and the steps it would run.
 
-Run daily by the scheduler (scheduled_harvest.sh daily), so a candidate accepted
-during the day is complete the next morning; it can also be run by hand right after
-an acceptance.
+**Not public until complete.** The acceptance marks the new document "doplňuje se"
+(publication.py, `Document.pending_completion`): visitors do not see it. The batch
+makes it public once it has run all its steps for it, whatever is left for an editor
+(a description an act lacks is flagged "Ke kontrole" as before).
 
-Usage: .venv/bin/python src/tools/complete_documents.py [--apply] [--env-file FILE] [--budget USD]
+`--pending` runs the batch only when a document waits for publication, and then only
+for those documents (the versions and the relations are limited to them): the
+scheduler runs it every five minutes (scheduled_harvest.sh pending), so a new
+document is public a few minutes after the acceptance. The daily run
+(scheduled_harvest.sh daily) takes every incomplete document. The batch can also be
+run by hand.
+
+Usage: .venv/bin/python src/tools/complete_documents.py [--apply] [--pending] [--env-file FILE] [--budget USD]
 """
 import argparse
 import pathlib
@@ -42,6 +50,7 @@ import subprocess
 import sys
 
 import act_versions
+import publication
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent.parent
@@ -92,9 +101,11 @@ def missing_texts():
     return keys
 
 
-def steps(env_args, text_keys, budget):
-    """[(name, argv)] of the batch, in order."""
+def steps(env_args, text_keys, budget, identifiers=None):
+    """[(name, argv)] of the batch, in order; `identifiers` limit the versions and
+    the relations to those documents (the other tools skip what is complete)."""
     only = [a for key in text_keys for a in ("--only", key)]
+    limit = ["--only", *identifiers] if identifiers else []
     return [
         *([("plné texty", [f"fetch_fulltext.py", "--only", key]) for key in text_keys]),
         *([("vyčištěné texty", ["extract_fulltext.py", "--apply", *only])] if text_keys else []),
@@ -103,12 +114,12 @@ def steps(env_args, text_keys, budget):
         ("podtyp aktů EU", ["backfill_eu_act_subtype.py", "--apply", "--quiet", *env_args]),
         ("popisy (modely)", ["annotate_acts.py", "--locate", "--summarize", "--run", *env_args]),
         ("popisy", ["annotate_acts.py", "--apply", *env_args]),
-        ("verze předpisů", ["refresh_act_versions.py", "--apply", *env_args]),
+        ("verze předpisů", ["refresh_act_versions.py", "--apply", *limit, *env_args]),
         ("EuroVoc", ["fetch_eurovoc.py", *env_args]),
         ("ICS", ["fetch_ics.py", *env_args]),
         ("klíčová slova (model)", ["extract_keywords.py", "--run", "--budget", str(budget), *env_args]),
         ("klíčová slova", ["document_terms.py", "--apply", *env_args]),
-        ("vazby z textu", ["text_relations.py", "--apply", *env_args]),
+        ("vazby z textu", ["text_relations.py", "--apply", *limit, *env_args]),
         ("stavy a vazby REPEALS", ["backfill_document_states.py", "--apply", *env_args]),
     ]
 
@@ -124,6 +135,10 @@ def run(name, argv, python=sys.executable):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--apply", action="store_true", help="run the steps (a dry run lists them)")
+    parser.add_argument("--pending", action="store_true",
+                        help="only the documents waiting for publication (none: nothing to do)")
+    parser.add_argument("--check-only", action="store_true",
+                        help="print nothing; exit status 0 when something is to be done, 1 when not")
     parser.add_argument("--env-file", default=None)
     parser.add_argument("--budget", type=float, default=3.0, help="USD at most for the keywords by the model")
     args = parser.parse_args(argv)
@@ -135,16 +150,27 @@ def main(argv=None):
     conn = pymysql.connect(host=env["DB_HOST"], port=int(env.get("DB_PORT") or 3306), user=env["DB_USER"],
                            password=env["DB_PASSWORD"], database=env["DB_NAME"], charset="utf8mb4")
     try:
-        missing = incomplete(conn.cursor())
+        cur = conn.cursor()
+        waiting = publication.pending(cur)
+        missing = incomplete(cur)
     finally:
         conn.close()
+    if args.pending:
+        missing = {doc_id: missing.get(doc_id, (identifier, [])) for doc_id, identifier in waiting.items()}
+    else:
+        missing.update({doc_id: (identifier, []) for doc_id, identifier in waiting.items() if doc_id not in missing})
+    if args.check_only:
+        return 0 if missing else 1
     for doc_id, (identifier, gaps) in sorted(missing.items()):
-        print(f"document {doc_id} ({identifier}): chybí {', '.join(gaps)}")
-    print(f"{len(missing)} documents of accepted candidates to complete in {env['DB_NAME']}")
+        print(f"document {doc_id} ({identifier}): chybí {', '.join(gaps) or 'nic'}"
+              + (f", {publication.LABEL}" if doc_id in waiting else ""))
+    print(f"{len(missing)} documents of accepted candidates to complete in {env['DB_NAME']}"
+          + (f", {len(waiting)} not public yet" if waiting else ""))
     if not missing:
         return 0
     text_keys = missing_texts()
-    plan = steps(["--env-file", env_file], text_keys, args.budget)
+    identifiers = sorted(identifier for identifier, _ in missing.values() if identifier) if args.pending else None
+    plan = steps(["--env-file", env_file], text_keys, args.budget, identifiers)
     if not args.apply:
         for name, step in plan:
             print(f"would run {name}: {' '.join(step)}")
@@ -152,13 +178,28 @@ def main(argv=None):
         return 0
     if not run("záloha", ["backup_db.py", "--reason", "before_complete_documents", "--env-file", env_file]):
         return 1
+    conn = pymysql.connect(host=env["DB_HOST"], port=int(env.get("DB_PORT") or 3306), user=env["DB_USER"],
+                           password=env["DB_PASSWORD"], database=env["DB_NAME"], charset="utf8mb4")
+    try:
+        if publication.ensure_column(conn.cursor()):
+            print(f"Document.{publication.COLUMN} added")
+        conn.commit()
+    finally:
+        conn.close()
     failed = [name for name, step in plan if not run(name, step)]
     conn = pymysql.connect(host=env["DB_HOST"], port=int(env.get("DB_PORT") or 3306), user=env["DB_USER"],
                            password=env["DB_PASSWORD"], database=env["DB_NAME"], charset="utf8mb4")
     try:
-        left = incomplete(conn.cursor())
+        cur = conn.cursor()
+        left = incomplete(cur)
+        # public now: everything the batch can do has been done; what is left is flagged for an editor
+        published = publication.publish(cur, [doc_id for doc_id in waiting if doc_id in missing])
+        conn.commit()
     finally:
         conn.close()
+    if published:
+        print(f"published {published} documents")
+    left = {doc_id: v for doc_id, v in left.items() if doc_id in missing}
     for doc_id, (identifier, gaps) in sorted(left.items()):
         print(f"still incomplete: document {doc_id} ({identifier}): {', '.join(gaps)}")
     print(f"completed {len(missing) - len(left)} of {len(missing)} documents"

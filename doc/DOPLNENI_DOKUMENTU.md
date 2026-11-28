@@ -28,10 +28,30 @@ Dávka `src/tools/complete_documents.py` spustí existující nástroje v pořad
   běh proto nic nepokazí.
 - Bez `--apply` dávka vypíše, co kterému dokumentu chybí a jaké kroky by spustila.
 - Klíčová slova modelem mají strop `--budget` (výchozí 3 USD na běh). Co se do stropu nevejde, doplní další běh.
-- Plánovač dávku spouští denně (`scheduled_harvest.sh daily`), takže kandidát přijatý během dne je druhý
-  den ráno úplný. Správce ji může spustit i ručně hned po přijetí.
+- Plánovač dávku spouští každých 5 minut pro dokumenty, které čekají na zveřejnění
+  (`scheduled_harvest.sh pending`, odstavec 3), a denně pro všechny neúplné dokumenty
+  (`scheduled_harvest.sh daily`). Správce ji může spustit i ručně.
 
-## 3. Vazby z textu dokumentu
+## 3. Nový dokument se zveřejní až úplný
+
+Přijetí kandidáta vytvoří dokument hned, ale s příznakem „doplňuje se“
+(`Document.pending_completion`, `src/tools/publication.py`):
+
+- Návštěvník ho nevidí: veřejný katalog, vyhledávání, počty, exporty, vazby z jiných dokumentů ani stránky
+  dokumentu a jeho textu ho neukážou (stránka vrátí 404).
+- Přihlášený editor ho vidí; stránka dokumentu nese upozornění, že se dokument doplňuje.
+- Dávka spuštěná s `--pending` doplní jen dokumenty s příznakem (verze a vazby omezí na ně) a po
+  doběhnutí všech kroků je zveřejní. Co se doplnit nepodařilo, nese jako dosud příznak „Ke kontrole“ a
+  dořeší ho editor; zveřejnění to nezdrží.
+- Plánovač tuto dávku spouští každých 5 minut (`h2db-pending.timer` nebo řádek crontabu). Když nic
+  nečeká, skončí hned a nic nezapíše; když drží zámek jiný běh, počká na další krok. Nový dokument je
+  tak veřejný zhruba za 5 až 15 minut po potvrzení přijetí.
+- Web dávku nespouští sám: běží pod uživatelem `www-data`, který nesmí zapisovat stažené texty, zálohy
+  ani číst klíč k jazykovému modelu.
+- Sloupec přidá dávka nebo `publication.py --apply`. Bez něj aplikace i přijetí kandidáta fungují jako
+  dříve.
+
+## 4. Vazby z textu dokumentu
 
 `src/tools/text_relations.py` přidává vazby, které dokument uvádí sám:
 
@@ -47,7 +67,7 @@ Všechny nalezené vazby nástroj zapíše do stavového souboru `data/document_
 obnovila i přestavba databáze, a do databáze vloží ty, které v ní chybějí. Nic nemaže. Nad databází
 k 28.11.2026 našel 81 vazeb IMPLEMENTS a 141 vazeb ADOPTS, z nich 36 v databázi chybělo.
 
-## 4. Opravy popisu z úvodního ustanovení
+## 5. Opravy popisu z úvodního ustanovení
 
 Na nově přijatých předpisech se ukázaly dvě chyby vzoru (`act_provisions.py`), které jsme opravili:
 
@@ -59,17 +79,19 @@ Na nově přijatých předpisech se ukázaly dvě chyby vzoru (`act_provisions.p
 Úprava změnila popis jen u tří předpisů z 778 textů: u dvou uvedených a u zákona č. 133/1985 Sb., který
 měl stejnou chybu jako zákon č. 586/1992 Sb.
 
-## 5. Co zbývá
+## 6. Co zbývá
 
 - Předvyplnit popis a shrnutí už u kandidáta ve frontě, aby je editor viděl při rozhodování. U zhruba
   600 kandidátů by to stálo výrazně víc modelových volání; necháváme to v issue #49 jako další krok.
 - Vazby AMENDS a REPEALS u nového předpisu vznikají jen z podkladů kandidáta a z kontroly platnosti.
   Novely, které předpis neuvádí v poznámce, zachytí až editor.
 
-## 6. Příkazy
+## 7. Příkazy
 
 ```
 .venv/bin/python src/tools/complete_documents.py                  # co chybí, nanečisto
-.venv/bin/python src/tools/complete_documents.py --apply          # záloha a doplnění
+.venv/bin/python src/tools/complete_documents.py --apply          # záloha a doplnění
+.venv/bin/python src/tools/complete_documents.py --pending --apply  # jen dokumenty čekající na zveřejnění
+.venv/bin/python src/tools/publication.py --apply                 # sloupec Document.pending_completion
 .venv/bin/python src/tools/text_relations.py                      # vazby z textu, nanečisto
 ```

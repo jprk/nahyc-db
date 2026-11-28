@@ -123,5 +123,45 @@ class IncompleteTestCase(unittest.TestCase):
         self.assertNotIn("plné texty", without_texts)
 
 
+class PublicationAppTestCase(unittest.TestCase):
+    """The application hides a document not public yet from a visitor, not from an editor."""
+
+    def setUp(self):
+        import os
+        os.environ.setdefault("SECRET_KEY", "unit-test")
+        sys.path.insert(0, str(ROOT))
+        import app.app as webapp
+        self.webapp = webapp
+
+    def run_in_request(self, logged_in, has_column, fn):
+        from unittest import mock
+        db = mock.MagicMock()
+        db.cursor.return_value.__enter__.return_value.fetchall.return_value = [{"slug": "eu-2022-996"}]
+        with self.webapp.app.test_request_context("/"), \
+                mock.patch.object(self.webapp, "get_db", return_value=db), \
+                mock.patch.object(self.webapp.publication, "has_column", return_value=has_column):
+            if logged_in:
+                self.webapp.session["user_id"] = 1
+            return fn()
+
+    def test_visitor(self):
+        condition, _ = self.run_in_request(False, True, lambda: self.webapp.visible_condition(False))
+        self.assertIn("pending_completion, 0) = 0", condition)
+        self.assertTrue(self.run_in_request(False, True,
+                                            lambda: self.webapp.is_hidden_pending({"slug": "eu-2022-996"})))
+        rows = [{"other_slug": "eu-2022-996", "jurisdikce": "EU", "identifier": "(EU) 2022/996"},
+                {"other_slug": "458-2000-sb", "jurisdikce": "CZ", "identifier": "458/2000 Sb."}]
+        kept = self.run_in_request(False, True, lambda: self.webapp.hide_slovak(rows))
+        self.assertEqual([r["other_slug"] for r in kept], ["458-2000-sb"])
+
+    def test_editor_and_a_database_without_the_column(self):
+        condition, _ = self.run_in_request(True, True, lambda: self.webapp.visible_condition(True))
+        self.assertEqual(condition, "")
+        self.assertFalse(self.run_in_request(True, True,
+                                             lambda: self.webapp.is_hidden_pending({"slug": "eu-2022-996"})))
+        condition, _ = self.run_in_request(False, False, lambda: self.webapp.visible_condition(True))
+        self.assertEqual(condition, "")
+
+
 if __name__ == "__main__":
     unittest.main()

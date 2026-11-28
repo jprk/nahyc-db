@@ -14,7 +14,7 @@ from werkzeug.security import generate_password_hash
 
 import sys
 
-from browser_case import PHONE, BrowserTestCase, database_connection
+from browser_case import BASE_URL, PHONE, BrowserTestCase, database_connection
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src" / "tools"))
 import candidates  # noqa: E402
@@ -132,7 +132,15 @@ class CandidateWorkflowTestCase(BrowserTestCase):
         self.shot(bob, "04-accepted")
         bob.get_by_role("link", name="založen v databázi").click()
         self.assertTrue(bob.get_by_text("9002/2099 Sb.").first.is_visible())
+        # issue #49: not public until complete_documents.py has completed it
+        self.assertTrue(bob.get_by_text("Dokument se doplňuje").is_visible())
         self.shot(bob, "05-new-document-page")
+        path = bob.url[len(BASE_URL):]
+        visitor = self.new_page()
+        self.expect_status(path, 404)
+        self.assertEqual(self.goto(visitor, path).status, 404)
+        self.goto(visitor, "/?q=9002/2099")
+        self.assertEqual(visitor.get_by_text("9002/2099 Sb.").count(), 0)
 
         # Bob rejects the other candidate; without a reason it is refused.
         self.goto(bob, "/admin/candidates?q=E2E")
