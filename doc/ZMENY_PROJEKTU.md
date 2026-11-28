@@ -11,6 +11,22 @@ přidáváme po každém dokončeném kroku.
   konsolidovaná znění a verze předpisů, týdně, měsíčně a čtvrtletně sběr sledovaných zdrojů a první den
   v měsíci stavy dokumentů (`deploy/scheduler/h2db-harvest.crontab`). Dokumenty přijaté z fronty jsme dávkou
   doplnili o klíčová slova, podtyp aktu EU a vazby a databázi znovu přenesli do provozní verze.
+  Po úpravách popisů a sloučení PR #52 a #53 jsme provozní verzi aktualizovali a databázi přenesli
+  ještě jednou; od té doby editoři upravují záznamy jen v provozní verzi.
+- **Jazyk popisu dokumentu (PR #53).** Editor píše popis v jazyce dokumentu, anglický dokument tedy dostane anglický popis;
+  u anglické verze aktu, který má v databázi i českou verzi, převezme smysl jejího popisu (`doc/PROVOZ.md`,
+  odstavec 4.6).
+- **Přihlášení vrací editora na stránku, kterou otevřel (PR #53).** Odkaz na editaci dokumentu vedl nepřihlášeného editora
+  po přihlášení do seznamu „Ke kontrole“: formulář přihlášení nepředal adresu, na kterou se má vrátit, a adrese
+  chyběla předpona `/h2db`. Nyní editor po přihlášení skončí na editaci dokumentu (issue #39).
+- **Vazby přijatých kandidátů přežijí přestavbu databáze (issue #47, PR #52).** Přijetí kandidáta zakládalo vazby
+  `AMENDS` (novela) a `REPEALS` (zrušující předpis) jen v databázi, ne v souborech, ze kterých přestavba vazby
+  načítá. Přestavba by tak smazala 8 vazeb (například novely energetického zákona 87/2025 Sb., 469/2023 Sb.
+  a 19/2023 Sb.). Přijetí je nyní zapisuje i do `document_relations_editor.json` a jednorázový skript
+  `backfill_candidate_relations.py` tam doplní dříve vzniklé vazby. `load_document_relations.py` nyní vazbu,
+  kterou soubory nemají, nesmaže bez výslovného přepínače `--drop-missing`. Zastaralou vazbu (EU) 2018/858 [SK]
+  REPEALS 2007/46/ES, kterou kontrola platnosti už nevytváří (zrušující předpis vede od českého originálu),
+  odstraníme z provozní databáze.
 - **Dokumenty z fronty kandidátů se doplňují samy (issue #49, PR #50, `doc/DOPLNENI_DOKUMENTU.md`).** Nová denní dávka
   doplní dokumentu přijatého kandidáta plný text, popis z úvodního ustanovení, vydání a platnost verze,
   podtyp aktu EU, klíčová slova a vazby na ostatní dokumenty. Nové vazby IMPLEMENTS bere z poznámky českého

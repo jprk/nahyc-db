@@ -30,6 +30,16 @@ def url_designation(url):
     return URL_DESIGNATION_PREFIX + hashlib.sha256(url.encode("utf-8")).hexdigest()[:8]
 
 
+def relation_name(identifier, url):
+    """The name of a document in the relation files (load_document_relations.py):
+    its identifier, or for a document without one the designation of its address
+    (`url-<hash>`); "" when it has neither."""
+    if identifier:
+        return identifier
+    url = first_url(url)
+    return url_designation(url) if url else ""
+
+
 def designation(record, url_field):
     """The designation `record` is filed under for `url_field`: its `znacka`, else the
     one made of that field's address ("" when it has neither)."""

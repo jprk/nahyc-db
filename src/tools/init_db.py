@@ -81,8 +81,10 @@ def reset_tables(cursor):
     for table in TRUNCATE_ORDER:
         cursor.execute(f"TRUNCATE TABLE {table}")
     # doc/KLICOVA_SLOVA.md: the keywords point at document ids, which a rebuild reassigns;
-    # document_terms.py --apply loads them again from the caches under data/
-    for table in ("DocumentTerm", "Term"):
+    # document_terms.py --apply loads them again from the caches under data/. The relations
+    # too: load_document_relations.py loads them from the relation files and refuses to drop
+    # a relation the files lack (issue #47), which old ids would otherwise look like.
+    for table in ("DocumentTerm", "Term", "document_relation"):
         cursor.execute(f"SHOW TABLES LIKE '{table}'")
         if cursor.fetchone():
             cursor.execute(f"TRUNCATE TABLE {table}")

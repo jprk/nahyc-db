@@ -272,7 +272,7 @@ první prosincový týden 2026; po dohodě je zde upřesníme.
 Opravy údajů existujících dokumentů (název, popis, odpovědná instituce,
 typ, jazyk aj.) se schvalují stejně: jeden editor opravu navrhne, druhý ji
 potvrdí. Dokumenty s pravděpodobnou vadou údajů nesou příznak ke kontrole
-s důvodem; k 28.11.2026 jich je 469, převážně jde o chybějící popis (435).
+s důvodem; k 28.11.2026 jich je 465, převážně jde o chybějící popis (431).
 Dalších 36 navržených oprav předala editorům kontrola záznamů (odstavec 4.7).
 
 Přihlášený editor najde tyto dokumenty v katalogu filtrem „Ke kontrole“
@@ -282,11 +282,24 @@ dokumentů):
 
 | Volba | Hodnota parametru | Důvod obsahuje | Dokumentů |
 |---|---|---|---|
-| Vše ke kontrole | `vse` | jakýkoli důvod | 469 |
+| Vše ke kontrole | `vse` | jakýkoli důvod | 465 |
 | Vyžaduje opravu (vady) | `oprava` | useknutý název, neplatná značka, nedohledaný gestor aktu EU | 5 |
 | Nálezy kontroly záznamů | `kontrola-zaznamu` | „Kontrola záznamů: …“ | 36 |
 | Odhadnutý jazyk | `jazyk` | „jazyk dokumentu byl automaticky odhadnut“ | 52 |
-| Chybí popis | `popis` | „chybí popis/anotace dokumentu“ | 435 |
+| Chybí popis | `popis` | „chybí popis/anotace dokumentu“ | 431 |
+
+**Jazyk popisu** (rozhodnutí z 28.11.2026). Editor píše popis v jazyce
+dokumentu: anglický dokument dostane anglický popis, slovenský slovenský.
+Stejně to platí pro popisy převzaté ze zdroje (anotace norem ISO a ASTM,
+doslovné úvodní ustanovení předpisu, `doc/ANOTACE_PREDPISU.md`), takže popis
+odpovídá textu, který dokument nabízí ke čtení. Jazykové verze jednoho aktu
+jsou samostatné dokumenty (`doc/PLAN.md` §47): česká verze nese český popis,
+anglická anglický, a český popis se k anglické verzi nesmí dostat ani při
+přestavbě databáze (`row_language` v opravách). Má-li akt v databázi i českou
+verzi s popisem, editor u anglické verze nepíše popis od nuly, ale převezme
+smysl popisu české verze, aby obě verze říkaly totéž. Přibližné shrnutí od
+jazykového modelu („Přibližné shrnutí, neověřeno“) je česky i u cizojazyčných
+dokumentů a slouží editorovi jen jako podklad (zásada 7).
 
 Dokument s více důvody spadá do více voleb. Filtr kombinujeme s typem,
 jurisdikcí, oblastí i hledáním; export CSV, JSON nebo XML zúženého seznamu

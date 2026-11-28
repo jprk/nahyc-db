@@ -75,7 +75,7 @@ REVIEW_QUEUE_PATH = REPO_ROOT / "data" / "document_relations_review_queue.json"
 
 sys.path.insert(0, str(BASE_DIR))
 from init_db import get_connection  # noqa: E402
-from fulltext_keys import first_url, url_designation  # noqa: E402
+from fulltext_keys import relation_name  # noqa: E402
 
 VALID_RELATION_TYPES = {"AMENDS", "REPEALS", "IMPLEMENTS", "CONSOLIDATES", "ADOPTS",
                          "NATIONAL_EQUIVALENT", "TRANSLATION_OF", "ENACTED_AS"}
@@ -108,10 +108,11 @@ def fetch_document_identifier_map(cursor):
     cursor.execute("SELECT id, identifier, url FROM Document")
     names = {}
     for doc_id, identifier, url in cursor.fetchall():
+        name = relation_name(identifier, url)
         if identifier:
-            names[identifier] = doc_id
-        elif first_url(url):
-            names.setdefault(url_designation(first_url(url)), doc_id)
+            names[name] = doc_id
+        elif name:
+            names.setdefault(name, doc_id)
     return names
 
 
@@ -159,7 +160,29 @@ def dedupe_resolved_relations(resolved):
     return deduped
 
 
-def main():
+def missing_from_sources(cursor, resolved):
+    """The rows of `document_relation` that the files would not load again:
+    [(id, from name, relation type, to name, note)]. A relation created only in the
+    database (the acceptance of a candidate before issue #47 wrote it to
+    data/document_relations_editor.json) would be lost by the TRUNCATE."""
+    loaded = {(r["from_document_id"], r["to_document_id"], r["relation_type"]) for r in resolved}
+    cursor.execute("""SELECT r.id, r.from_document_id, r.to_document_id, r.relation_type, r.note,
+                             f.identifier, f.url, t.identifier, t.url
+                      FROM document_relation r
+                      LEFT JOIN Document f ON f.id = r.from_document_id
+                      LEFT JOIN Document t ON t.id = r.to_document_id
+                      ORDER BY r.id""")
+    return [(row[0], relation_name(row[5], row[6]) or f"#{row[1]}", row[3], relation_name(row[7], row[8]) or f"#{row[2]}",
+             row[4] or "")
+            for row in cursor.fetchall() if (row[1], row[2], row[3]) not in loaded]
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description="Loads document_relation from the relation files.")
+    parser.add_argument("--drop-missing", action="store_true",
+                        help="load even when the table holds relations the files do not have (they are deleted)")
+    args = parser.parse_args(argv)
     relations = load_relation_sources()
     if not relations:
         print(f"Žádný vstupní soubor neexistuje ani jeden "
@@ -172,6 +195,19 @@ def main():
 
     resolved, unresolved = resolve_relations(relations, identifier_map)
     resolved = dedupe_resolved_relations(resolved)
+
+    # issue #47: the files are the only source the table is loaded from; a relation that is
+    # only in the database is listed, and kept unless --drop-missing (a rebuild empties the
+    # table in init_db.py first, so it never stops here)
+    missing = missing_from_sources(cursor, resolved)
+    if missing and not args.drop_missing:
+        print(f"V document_relation je {len(missing)} vazeb, které vstupní soubory nemají; "
+              f"nové načtení by je smazalo:")
+        for relation_id, from_name, relation_type, to_name, note in missing:
+            print(f"  {relation_id}: {from_name} {relation_type} {to_name} ({note})")
+        print("Doplňte je do data/document_relations_editor.json, nebo je smažte přepínačem --drop-missing.")
+        conn.close()
+        sys.exit(1)
 
     cursor.execute("TRUNCATE TABLE document_relation")
     for rel in resolved:

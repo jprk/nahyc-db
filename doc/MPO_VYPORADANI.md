@@ -725,7 +725,7 @@ patrně také uvidí. Uvádíme je kvůli úplnosti:
 3. **Chybné názvy záznamů** — Dva záznamy nesly místo názvu předpisu název
    webu „Slov-Lex“; opraveno.
 4. **Dokumenty bez popisu** — Ke kontrole editorem je k 28.11.2026
-   označeno 469 dokumentů, z toho 435 nemá popis (381 z nich jsou normy,
+   označeno 465 dokumentů, z toho 431 nemá popis (381 z nich jsou normy,
    u nichž popis nelze převzít z chráněného textu).
 5. **Další chybné záznamy** — Záznam s označením (EU) 2014/1302 nesl název
    prováděcího nařízení (EU) 2019/776 a působil jako duplicita; předpis

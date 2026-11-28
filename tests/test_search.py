@@ -264,7 +264,10 @@ class MpoCatalogTestCase(unittest.TestCase):
         rows, count, html = self.rows("/?q=RFNBO")
         identifiers = [i for _, i in rows]
         self.assertEqual(count, len(rows))
-        self.assertEqual(len(identifiers), len(set(identifiers)))
+        # once each by the slug: documents without a designation (strategies, studies; e.g. the
+        # national energy and climate plan, whose keywords hold the RFNBO synonym) share the empty one
+        slugs = [s for s, _ in rows]
+        self.assertEqual(len(slugs), len(set(slugs)))
         for wanted in ("(EU) 2023/1184", "(EU) 2023/1185", "(EU) 2023/2413", "(EU) 2018/2001",
                        # doc/RFNBO_POKRYTI.md: RFNBO only in their full text
                        "(EU) 2023/2405", "(EU) 2024/1788", "201/2012 Sb.", "165/2012 Sb.", "458/2000 Sb."):

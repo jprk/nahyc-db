@@ -102,7 +102,17 @@ def login():
     session["user_id"] = user["id"]
     session["username"] = username
     session["name"] = user["name"]
-    return redirect(request.args.get("next") or url_for("admin.review_list"))
+    return redirect(next_url(request.args.get("next")) or url_for("admin.review_list"))
+
+
+def next_url(path):
+    """Where a login returns to: `path` is a path of this application (login_required
+    passes request.path, without the prefix the application is mounted at, /h2db on
+    the web), so the prefix goes in front. Anything but a local path ("//host",
+    "https://…") is ignored, so that a link cannot send an editor elsewhere."""
+    if not path or not path.startswith("/") or path.startswith("//") or "\\" in path:
+        return None
+    return request.script_root + path
 
 
 @admin_bp.route("/logout")
