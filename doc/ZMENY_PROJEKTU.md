@@ -6,7 +6,7 @@ přidáváme po každém dokončeném kroku.
 
 ## 28.11.2026
 
-- **Dokumenty z fronty kandidátů se doplňují samy (issue #49, `doc/DOPLNENI_DOKUMENTU.md`).** Nová denní dávka
+- **Dokumenty z fronty kandidátů se doplňují samy (issue #49, PR #50, `doc/DOPLNENI_DOKUMENTU.md`).** Nová denní dávka
   doplní dokumentu přijatého kandidáta plný text, popis z úvodního ustanovení, vydání a platnost verze,
   podtyp aktu EU, klíčová slova a vazby na ostatní dokumenty. Nové vazby IMPLEMENTS bere z poznámky českého
   předpisu o zapracování předpisů EU, vazby ADOPTS ze shodného označení norem. Opravili jsme také dvě chyby
