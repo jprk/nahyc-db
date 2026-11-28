@@ -4,7 +4,8 @@
 > 2026-11-19 jprk Návrh první verze  
 > 2026-11-21 jprk Sladěno se stavem po nasazení 20.11.2026 (strategie, fronta kandidátů, připravované předpisy)  
 > 2026-11-26 jprk Sladěno se stavem po nasazení 26.11.2026 (kontrola záznamů, klíčová slova, oblasti, RFNBO)  
-> 2026-11-28 jprk Sladěno se stavem k 28.11.2026 (přijatí kandidáti, popisy a verze předpisů, adresa provozní verze, termín jednání podle MPO)
+> 2026-11-28 jprk Sladěno se stavem k 28.11.2026 (přijatí kandidáti, popisy a verze předpisů, adresa provozní verze, termín jednání podle MPO)  
+> 2026-11-29 jprk Shrnutí práce od dubna jako vysvětlení zpoždění
 
 Návrh e-mailu, jímž odešleme Ing. Petru Mervartovi (MPO) vypořádání
 připomínek k výsledku V01. Odeslání plánujeme po 28.11.2026, kdy jsme obsah databáze přenesli
@@ -30,6 +31,24 @@ popisuje, jak budeme udržovat aktuálnost databáze.
 
 Vypořádání Vám zasílám se zpožděním několika měsíců a telekonferenci, již
 jste navrhoval na začátek června, jsme neuskutečnili. Omlouvám se za to.
+
+Připomínky nám ukázaly, že nestačí opravit jednotlivé chybné záznamy. Od
+dubna jsme proto databázi i aplikaci z velké části přestavěli. Všech zhruba
+1500 záznamů ze tří původních rešerší jsme sjednotili a porovnali
+s úředními rejstříky. U předpisů jsme doplnili plné texty, popisy převzaté
+z jejich textu a údaje o platnosti a verzích; veřejný katalog dnes nabízí
+1051 předpisů a norem. Především jsme ale vybudovali to, co výsledku V01
+chybělo: průběžnou údržbu. Databáze sleduje 78 zdrojů včetně připravovaných
+předpisů, každý nový dokument prochází frontou kandidátů se schválením
+dvěma editory a kontroly platnosti a nových znění běží automaticky na
+provozním serveru. Každou změnu aplikace ověřuje přes 1700 automatických
+testů, mezi nimi i scénáře z Vašich připomínek. Tato práce trvala déle,
+než jsme odhadovali, bez ní by však databáze po opravě jednotlivých chyb
+brzy znovu zastarala.
+<!-- VOLITELNĚ (rozhodne odesílatel, případně vynechat): Postup zpomalovala
+i omezená vývojová kapacita; dalšího vývojáře se nám přes celoroční hledání
+zatím nepodařilo získat. -->
+
 Vypořádání nyní předkládáme spolu s úpravami, jež jsou již provedeny
 a nasazeny.
 
