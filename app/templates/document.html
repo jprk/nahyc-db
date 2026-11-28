@@ -27,6 +27,11 @@
             {% endfor %}
         </div>
 
+        {% if is_pending %}
+        <p class="review-banner is-incomplete pending-note"><i class="ph ph-hourglass-medium"></i>
+            Dokument se doplňuje (text, popis, verze, klíčová slova a vazby). Veřejně se zobrazí po doplnění;
+            do té doby ho vidí jen přihlášení editoři.</p>
+        {% endif %}
         {% if is_slovak %}
         <p class="review-banner is-incomplete slovak-note"><i class="ph ph-info"></i>
             Slovenský dokument. Ve veřejném katalogu se nezobrazuje, stránka je dostupná jen přímým odkazem.</p>

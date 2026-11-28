@@ -43,6 +43,7 @@ STATE_FILES = frozenset({
     "record_checks.json",
     "record_checks_model.json",
     "act_versions_cache.json",          # refresh_act_versions.py (issue #38)
+    "document_relations_text.json",     # text_relations.py (issue #49)
     "act_descriptions.json",            # descriptions of the legal acts (issue #37, doc/ANOTACE_PREDPISU.md)
 })
 

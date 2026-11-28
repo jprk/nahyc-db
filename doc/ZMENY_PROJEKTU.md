@@ -6,6 +6,18 @@ přidáváme po každém dokončeném kroku.
 
 ## 28.11.2026
 
+- **Plánovač kontrol v provozu.** Na serveru provozní verze běží od 28.11.2026 pravidelné kontroly
+  v uživatelském cronu správce: každých 5 minut doplnění a zveřejnění nově přijatých dokumentů, denně
+  konsolidovaná znění a verze předpisů, týdně, měsíčně a čtvrtletně sběr sledovaných zdrojů a první den
+  v měsíci stavy dokumentů (`deploy/scheduler/h2db-harvest.crontab`). Dokumenty přijaté z fronty jsme dávkou
+  doplnili o klíčová slova, podtyp aktu EU a vazby a databázi znovu přenesli do provozní verze.
+- **Dokumenty z fronty kandidátů se doplňují samy (issue #49, PR #50, `doc/DOPLNENI_DOKUMENTU.md`).** Nová denní dávka
+  doplní dokumentu přijatého kandidáta plný text, popis z úvodního ustanovení, vydání a platnost verze,
+  podtyp aktu EU, klíčová slova a vazby na ostatní dokumenty. Nové vazby IMPLEMENTS bere z poznámky českého
+  předpisu o zapracování předpisů EU, vazby ADOPTS ze shodného označení norem. Opravili jsme také dvě chyby
+  vzoru, jímž bereme popis z úvodního ustanovení (oznamovací věta a nadpis části na konci ustanovení).
+  Nový dokument se veřejně zobrazí až po doplnění: do té doby ho vidí jen přihlášení editoři a plánovač
+  ho každých 5 minut doplní a zveřejní.
 - **Přenos do provozní verze a podklady pro MPO ke stavu 28.11.2026.** Obsah databáze jsme přenesli do provozní
   verze aplikace na adrese <https://nahyc.fel.zcu.cz/h2db/>; testovací verze slouží dál k vývoji. Vypořádání
   připomínek, provozní dokument a návrh průvodního e-mailu uvádějí stav k 28.11.2026 a adresu provozní verze,
@@ -17,8 +29,8 @@ přidáváme po každém dokončeném kroku.
 - **Úplné údaje u nově přijatých dokumentů (issue #49).** Dvanáct dokumentů přijatých 27. a 28.11.2026 jsme
   doplnili o plný text (11 dokumentů, norma ČSN EN IEC 60079-29-0 má jen metadata), popis z úvodního
   ustanovení (9 předpisů) nebo zkontrolované přibližné shrnutí (2 předpisy), vydání a platnost verze
-  a pole „Platnost od“. Doplnění zatím spouštíme ručně; issue #49 navrhuje dělat ho automaticky už při
-  zápisu kandidáta do fronty.
+  a pole „Platnost od“.
+  Doplnění dnes dělá dávka z PR #50.
 
 ## 27.11.2026
 

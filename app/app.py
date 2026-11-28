@@ -11,6 +11,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 import pymysql
 from dotenv import load_dotenv
 from flask import (Flask, render_template, request, g, send_file, abort, Response, url_for, session, make_response,
+                   has_request_context,
                    redirect)
 
 app = Flask(__name__)
@@ -46,6 +47,7 @@ import candidates_admin  # noqa: E402,F401  (registers the /admin/candidates pag
 import catalog_filters  # noqa: E402
 import drafts_admin  # noqa: E402,F401  (registers the /admin/drafts pages on admin_bp)
 import vocabulary  # noqa: E402  (src/tools, on sys.path through admin.py)
+import publication  # noqa: E402  (src/tools: documents not public until complete, issue #49)
 
 app.register_blueprint(admin_bp, url_prefix="/admin")
 
@@ -203,12 +205,54 @@ def review_filter(args=None):
                                         session.get('user_id'))
 
 
+def pending_visible():
+    """Whether documents not public yet ("doplňuje se", publication.py) are shown: to a
+    logged-in editor, or when the database has no such column (nothing is pending).
+    Outside a request (the query builders called on their own) nothing is hidden."""
+    if not has_request_context() or session.get('user_id'):
+        return True
+    if 'has_pending' not in g:
+        with get_db().cursor() as cur:
+            g.has_pending = publication.has_column(cur)
+    return not g.has_pending
+
+
+def pending_slugs():
+    """Slugs of the documents a visitor must not be led to (not public yet), once per request."""
+    if pending_visible():
+        return set()
+    if 'pending_slugs' not in g:
+        with get_db().cursor() as cur:
+            cur.execute(f"SELECT slug FROM Document WHERE {publication.COLUMN} = 1")
+            g.pending_slugs = {row.get('slug') for row in cur.fetchall()} - {None}
+    return g.pending_slugs
+
+
+def pending_document(slug):
+    """Whether the document `slug` is not public yet (for the editor's label)."""
+    with get_db().cursor() as cur:
+        if not publication.has_column(cur):
+            return False
+        cur.execute(f"SELECT {publication.COLUMN} AS p FROM Document WHERE slug = %s", (slug,))
+        row = cur.fetchone()
+    return bool(row and row['p'])
+
+
+def is_hidden_pending(document):
+    """True when a visitor asks for a document that is not public yet (issue #49)."""
+    return bool(document) and document.get('slug') in pending_slugs()
+
+
 def visible_condition(include_sk, alias="d"):
-    """(" AND <condition>", params) hiding Slovak documents unless included."""
-    if include_sk:
-        return "", []
-    condition, params = catalog_filters.public_condition(alias)
-    return f" AND {condition}", params
+    """(" AND <condition>", params) hiding Slovak documents unless included, and the
+    documents not public yet (publication.py) from a visitor."""
+    conditions, params = [], []
+    if not include_sk:
+        condition, params = catalog_filters.public_condition(alias)
+        conditions.append(condition)
+    if not pending_visible():
+        conditions.append(publication.public_condition(alias))
+    return "".join(f" AND {c}" for c in conditions), params
 
 
 def hide_slovak(rows):
@@ -217,7 +261,9 @@ def hide_slovak(rows):
     itself stays reachable by its address, but is not advertised."""
     if session.get('user_id'):
         return rows
-    return [r for r in rows if not catalog_filters.is_slovak(r)]
+    hidden = pending_slugs()
+    return [r for r in rows if not catalog_filters.is_slovak(r)
+            and (r.get('other_slug') or r.get('slug')) not in hidden]
 
 
 def noindex_for(document):
@@ -1087,9 +1133,11 @@ def document_detail(slug):
     link built on one silently rots (§14 caught exactly that happening to
     id 147). See src/tools/slug.py."""
     detail = fetch_document_detail(get_db(), slug)
-    if detail is None:
+    if detail is None or is_hidden_pending(detail['document']):
         abort(404)
     document = detail['document']
+    # issue #49: a new document an editor sees before it is complete and public
+    detail['is_pending'] = bool(session.get('user_id')) and pending_document(slug)
     # The page of a Slovak document stays reachable by its address (it is
     # not secret), only it is not listed; say so instead of pretending.
     detail['is_slovak'] = catalog_filters.is_slovak(document)
@@ -1159,7 +1207,7 @@ def document_text(slug):
         ''', (slug,))
         document = cur.fetchone()
         versions = fetch_versions(cur, document['id']) if document and document.get('id') else []
-    if document is None:
+    if document is None or is_hidden_pending(document):
         abort(404)
     if document['restricted_fulltext']:
         abort(403)
@@ -1188,7 +1236,7 @@ def version_text(slug, version):
             WHERE d.slug = %s
         ''', (slug,))
         document = cur.fetchone()
-        if document is None:
+        if document is None or is_hidden_pending(document):
             abort(404)
         versions = fetch_versions(cur, document['id'])
     if document['restricted_fulltext']:
@@ -1391,14 +1439,14 @@ def fulltext(doc_id):
     db = get_db()
     with db.cursor() as cur:
         cur.execute('''
-            SELECT d.file_path, d.identifier, d.jurisdikce, dt.restricted_fulltext
+            SELECT d.file_path, d.identifier, d.jurisdikce, d.slug, dt.restricted_fulltext
             FROM Document d
             LEFT JOIN DocumentType dt ON d.type_id = dt.id
             WHERE d.id = %s
         ''', (doc_id,))
         row = cur.fetchone()
 
-    if row is None or not row['file_path']:
+    if row is None or not row['file_path'] or is_hidden_pending(row):
         abort(404)
     if row['restricted_fulltext']:
         abort(403)

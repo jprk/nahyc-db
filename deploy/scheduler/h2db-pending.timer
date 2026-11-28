@@ -1,0 +1,13 @@
+# Návrh (NEINSTALOVÁNO): každých 5 minut doplní a zveřejní dokumenty přijatých kandidátů
+# (complete_documents.py --pending, issue #49, doc/DOPLNENI_DOKUMENTU.md). Když nic nečeká,
+# skončí hned a nic nezapíše.
+[Unit]
+Description=NAHYC H2DB: doplnění a zveřejnění přijatých dokumentů
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=false
+Unit=h2db-harvest@pending.service
+
+[Install]
+WantedBy=timers.target

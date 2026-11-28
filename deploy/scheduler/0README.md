@@ -22,7 +22,7 @@ poslední kontroly). Ručně jej lze spustit i nanečisto (`--dry-run`).
   ČSN nabývají účinnosti prvním dnem měsíce; nové vydání normy, jež kontrola
   katalogu ČSN zachytila jako vydané s pozdější účinností, se v ten den stane
   aktuální verzí dokumentu (`src/tools/norm_editions.py`; ČSN EN 13445 z 12/2026
-  k 1. 1. 2027).
+  k 01.01.2027).
   Po stavech v týž běh i konsolidovaná znění aktů EU (jako `daily`).
 * `h2db-consolidations-daily.timer` — denně 1:15: konsolidovaná znění aktů EU
   ze seznamu `data/eu_consolidated_acts.json` (CLP, REACH;
@@ -30,16 +30,22 @@ poslední kontroly). Ručně jej lze spustit i nanečisto (`--dry-run`).
   nové znění zjištěné v Cellaru se v den své účinnosti stane aktuální verzí
   dokumentu, jeho text se stáhne z Cellaru a vyčistí (`doc/CELLAR_FULLTEXT.md`,
   odstavec 7). Záloha databáze jen před změnou. Nové konsolidované znění CLP
-  nabývá účinnosti 1. 1. 2027. Potom verze ostatních českých předpisů a aktů EU
+  nabývá účinnosti 01.01.2027. Potom verze ostatních českých předpisů a aktů EU
   (`refresh_act_versions.py --apply --backup`, issue #38, `doc/VERZE_PREDPISU.md`):
   nové znění v e-Sbírce nebo Cellaru se stane verzí dokumentu a v den účinnosti
   aktuální, jeho text se stáhne a vyčistí.
+* `h2db-pending.timer` — každých 5 minut: dokumenty kandidátů přijatých od
+  posledního běhu doplní o text, popis, verze, klíčová slova a vazby a zveřejní je
+  (`scheduled_harvest.sh pending`, tj. `complete_documents.py --pending --apply`, issue #49,
+  `doc/DOPLNENI_DOKUMENTU.md`). Do té doby vidí nový dokument jen přihlášení editoři.
+  Když nic nečeká, běh skončí hned a nic nezapíše; když drží zámek jiný běh, počká
+  na další pětiminutový krok. Denní běh (`daily`) doplňuje i ostatní neúplné dokumenty.
 * `h2db-harvest.crontab` — tytéž běhy jako řádky crontabu (varianta bez systemd).
 
 **Plánovač je třeba nainstalovat do konce prosince 2026.** Závisí na něm
 přepnutí norem ČSN EN 13445 a ČSN EN 1717+A1 na vydání 12/2026 a přechod
-nařízení CLP na konsolidované znění k 1. 1. 2027 (obojí 1. 1. 2027). Nebude-li
-nainstalován, je třeba 1. nebo 2. 1. 2027 v hlavním stromu ručně spustit
+nařízení CLP na konsolidované znění k 01.01.2027 (obojí 01.01.2027). Nebude-li
+nainstalován, je třeba 1. nebo 02.01.2027 v hlavním stromu ručně spustit
 (nouzový postup, `doc/PROVOZ.md`, odstavec 5.4):
 
     .venv/bin/python src/tools/backup_db.py --reason before_states_20270101
@@ -48,9 +54,9 @@ nainstalován, je třeba 1. nebo 2. 1. 2027 v hlavním stromu ručně spustit
 
 Instalace (až po rozhodnutí):
 
-    sudo cp deploy/scheduler/h2db-harvest@.service deploy/scheduler/h2db-harvest-*.timer deploy/scheduler/h2db-states-monthly.timer deploy/scheduler/h2db-consolidations-daily.timer /etc/systemd/system/
+    sudo cp deploy/scheduler/h2db-harvest@.service deploy/scheduler/h2db-harvest-*.timer deploy/scheduler/h2db-states-monthly.timer deploy/scheduler/h2db-consolidations-daily.timer deploy/scheduler/h2db-pending.timer /etc/systemd/system/
     sudo systemctl daemon-reload
-    sudo systemctl enable --now h2db-harvest-weekly.timer h2db-harvest-monthly.timer h2db-harvest-quarterly.timer h2db-states-monthly.timer h2db-consolidations-daily.timer
+    sudo systemctl enable --now h2db-harvest-weekly.timer h2db-harvest-monthly.timer h2db-harvest-quarterly.timer h2db-states-monthly.timer h2db-consolidations-daily.timer h2db-pending.timer
     systemctl list-timers 'h2db-*'
 
 nebo `crontab -e` a vložit řádky z `h2db-harvest.crontab`.
