@@ -4,7 +4,8 @@
 > 2026-11-19 jprk Návrh první verze jako podklad k jednání s MPO  
 > 2026-11-19 jprk Doplněn stav etap 1 až 3, harmonogram s termíny, nabídka editorského přístupu pro MPO  
 > 2026-11-21 jprk Stav po nasazení úprav 20.11.2026, automatické předtřídění fronty kandidátů, čísla ověřená nad provozní databází a veřejnou verzí aplikace  
-> 2026-11-26 jprk Stav po nasazení 26.11.2026: kontrola záznamů proti úředním rejstříkům, klíčová slova, oblasti katalogu, opravené vady webu, pokrytí RFNBO; čísla ověřená nad provozní databází a veřejnou verzí aplikace
+> 2026-11-26 jprk Stav po nasazení 26.11.2026: kontrola záznamů proti úředním rejstříkům, klíčová slova, oblasti katalogu, opravené vady webu, pokrytí RFNBO; čísla ověřená nad provozní databází a veřejnou verzí aplikace  
+> 2026-11-28 jprk Stav k 28.11.2026: popisy a verze předpisů, přijetí kandidátů z tabulek MPO a CDV a z porovnání RFNBO, přenos do provozní verze aplikace (nová adresa), termín jednání podle možností MPO, doplnění přijatých dokumentů, plánovač kontrol v provozu
 
 Dokument shrnuje vypořádání připomínek, jež Ing. Petr Mervart, aplikační
 garant dílčího projektu DP004 za Ministerstvo průmyslu a obchodu, vznesl
@@ -18,21 +19,27 @@ při rozboru nalezli sami, a v odstavci 6 harmonogram dalšího postupu.
 Dokument končí otevřenými otázkami k jednání (odstavec 7) a přílohou A se
 seznamem strategických dokumentů z rešerše, jež jsme do databáze doplnili.
 
-Stav databáze a webové aplikace uvádíme k 26.11.2026. Úpravy popsané
-v tomto dokumentu jsme nasadili do veřejné verze aplikace
-(<https://nahyc.fd.cvut.cz/h2db/>) a zapsali do provozní databáze ve třech
-krocích: 20.11.2026 opravy a úpravy rozhraní podle připomínek,
-23.11.2026 opravy z kontroly záznamů proti úředním rejstříkům
-a 26.11.2026 klíčová slova dokumentů, oblasti katalogu a opravy vad, jež
-jsme zjistili prohlídkou veřejné verze aplikace 21.11.2026. Čísla o obsahu
-databáze jsme ověřili dotazem nad provozní databází a popsané chování
-aplikace prohlídkou její veřejné verze 26.11.2026. Veřejný katalog nyní
-nabízí 967 předpisů a norem (jazykové verze téhož předpisu a skryté
-slovenské dokumenty se nepočítají), z nichž 825 je platných, 116
-připravovaných, 24 zrušených a 2 nahrazené; provozní databáze vede včetně
-jazykových verzí a slovenských dokumentů celkem 1432 záznamů. K 20.11.2026
-to bylo 1038 předpisů a norem v katalogu a 1506 záznamů; úbytek vysvětluje
-kontrola záznamů (odstavec 5, bod 9).
+Stav databáze a webové aplikace uvádíme k 28.11.2026. Provozní verze aplikace
+běží na adrese <https://nahyc.fel.zcu.cz/h2db/>. Úpravy popsané v tomto
+dokumentu jsme vyvíjeli a ověřovali na testovací verzi
+(<https://nahyc.fd.cvut.cz/h2db/>), jež může být nestabilní a jejíž data se do
+provozní verze nepromítají. Do databáze jsme je zapsali v několika krocích:
+20.11.2026 opravy a úpravy rozhraní podle připomínek, 23.11.2026 opravy
+z kontroly záznamů proti úředním rejstříkům, 26.11.2026 klíčová slova
+dokumentů, oblasti katalogu a opravy vad, jež jsme zjistili prohlídkou
+aplikace 21.11.2026, 27.11.2026 popisy předpisů z jejich textu a vydání
+a platnost verzí předpisů a 27. a 28.11.2026 přijetí kandidátů z tabulek MPO
+a CDV. Dne 28.11.2026 jsme přijaté dokumenty doplnili o plný text, popis,
+klíčová slova a vazby, celý obsah databáze přenesli do provozní verze
+a zavedli tam pravidelné automatické spouštění kontrol.
+Čísla o obsahu databáze jsme ověřili dotazem nad databází a popsané chování
+aplikace prohlídkou její provozní verze 28.11.2026. Veřejný katalog nyní
+nabízí 1051 předpisů a norem (jazykové verze téhož předpisu a skryté
+slovenské dokumenty se nepočítají), z nichž 907 je platných, 117
+připravovaných, 25 zrušených a 2 nahrazené; databáze vede včetně jazykových
+verzí a slovenských dokumentů celkem 1516 záznamů. K 20.11.2026 to bylo 1038
+předpisů a norem v katalogu a 1506 záznamů; kontrola záznamů počet snížila
+(odstavec 5, bod 9) a přijetí kandidátů jej opět zvýšilo (odstavec 3.8).
 
 ## 1. Podklady
 
@@ -53,7 +60,7 @@ a telekonferenci, již MPO navrhlo na začátek června 2026, jsme
 neuskutečnili, protože jsme k ní neměli připraveno vypořádání připomínek.
 Vypořádání tak předkládáme se zpožděním několika měsíců, za něž se
 omlouváme. Jednání s MPO navrhujeme jako první krok po odeslání tohoto
-dokumentu, v prvním prosincovém týdnu (odstavec 6).
+dokumentu; termín přizpůsobíme možnostem MPO (odstavec 6).
 
 Připomínky považujeme za oprávněné. Jejich společnou příčinou patrně je, že
 databáze vznikla sloučením tří samostatných rešerší, jež se lišily rozsahem,
@@ -63,18 +70,18 @@ nezávislého měření úplnosti. Obojí nyní napravujeme (odstavec 6).
 
 ## 2. Přehled stavu připomínek
 
-| # | Připomínka (zkráceně) | Stav k 26.11.2026 | Zbývá |
+| # | Připomínka (zkráceně) | Stav k 28.11.2026 | Zbývá |
 |---|---|---|---|
-| 1 | Dokument se ve výsledcích zobrazí dvakrát česky a dvakrát anglicky. | Duplicity odstraněny; dotčený dokument (rozhodnutí ECB) z databáze vyřazen jako nesouvisející. Jazykové verze předpisu se zobrazují v jednom řádku se štítky jazyků (nasazeno 20.11.2026). | Vysvětlit uživatelům, u kterých dokumentů vedeme anglickou verzi (etapa 1). |
-| 2 | Dotaz „RFNBO“ vrací čtyřikrát týž dokument. | Duplicity odstraněny; vyhledávání podle zkratek a synonym nasazeno 20.11.2026, rozšířeno 26.11.2026. Dotaz vrací 12 dokumentů (šest aktů EU, tři české zákony, tři strategie), každý jednou. Pokrytí tématu RFNBO porovnáno s referenčním seznamem; chybějící akty jsou ve frontě kandidátů. | Potvrdit přijetí chybějících aktů editorem. |
-| 3 | V databázi chybějí akty v přenesené pravomoci. | Pět aktů v databázi je; nařízení (EU) 2023/1185 má český název. Filtr podle podtypu aktů EU nasazen 20.11.2026. Chybějící (EU) 2025/2359 je ve frontě kandidátů navrženo k přijetí. | Potvrdit přijetí chybějících aktů editorem (etapa 1, do 11.12.2026). |
+| 1 | Dokument se ve výsledcích zobrazí dvakrát česky a dvakrát anglicky. | Duplicity odstraněny; dotčený dokument (rozhodnutí ECB) z databáze vyřazen jako nesouvisející. Jazykové verze předpisu se zobrazují v jednom řádku se štítky jazyků (nasazeno 20.11.2026). | Vysvětlit uživatelům, u kterých dokumentů vedeme anglickou verzi (do 11.12.2026). |
+| 2 | Dotaz „RFNBO“ vrací čtyřikrát týž dokument. | Duplicity odstraněny; vyhledávání podle zkratek a synonym nasazeno 20.11.2026, rozšířeno 26.11.2026. Dotaz vrací 19 dokumentů, každý jednou. Pokrytí tématu RFNBO porovnáno s referenčním seznamem; chybějící akty editoři přijali 28.11.2026. | — |
+| 3 | V databázi chybějí akty v přenesené pravomoci. | Pět aktů v databázi je; nařízení (EU) 2023/1185 má český název. Filtr podle podtypu aktů EU nasazen 20.11.2026. Chybějící (EU) 2025/2359 editoři přijali 27.11.2026. | — |
 | 4 | Současně „MD“ i „Ministerstvo dopravy“. | Vyřešeno; zkratky nahrazeny plnými názvy. | — |
 | 5 | MPO je uvedeno jako odpovědné za zákon o dráhách. | Vyřešeno; opraveny i další chybně přiřazené instituce. Nabídka institucí rozdělená podle jurisdikce a filtr jurisdikce nasazeny 20.11.2026; názvy a popisy dalších záznamů opraveny po kontrole proti úředním rejstříkům 23.11.2026. | — |
-| 6 | U energetického zákona se zobrazuje zastaralá hláška. | Vyřešeno; hláška i interní poznámky z vývoje odstraněny z veřejných popisů, popisy bez doloženého zdroje odstraněny 23.11.2026. | Doplnit popisy dokumentům, jež po odstranění poznámek popis nemají (průběžně). |
-| 7 | Databáze neobsahuje připravované předpisy. | Sběr návrhů předpisů a převod návrhu na vyhlášený předpis nasazeny; první běh sběru nad provozní databází 20.11.2026 zapsal do fronty kandidátů 242 nálezů, mezi nimi 35 sněmovních tisků a 9 legislativních postupů EU. Katalog vede 116 připravovaných dokumentů (převážně návrhy norem). | Posouzení nálezů editory (do 18.12.2026, ostatní do 15.01.2027). |
-| 8 | Chybějí i existující předpisy (tabulky MPO a CDV). | Rozbor proveden: z 42 českých předpisů tabulky MPO je v databázi 12. Kandidáti pro chybějící předpisy, další části norem a novely LEX OZE jsou od 20.11.2026 ve frontě kandidátů a automatický navrhovatel je navrhl k přijetí; automatický test pokrytí obou tabulek zaveden. <!-- OTEVŘENO bod 3: editorské účty --> | Potvrzení přijetí editory (etapa 1, do 11.12.2026). |
+| 6 | U energetického zákona se zobrazuje zastaralá hláška. | Vyřešeno; hláška i interní poznámky z vývoje odstraněny z veřejných popisů, popisy bez doloženého zdroje odstraněny 23.11.2026; předpisy mají od 27.11.2026 popis převzatý z úvodního ustanovení jejich textu. | Doplnit popisy dokumentům, jež úvodní ustanovení nemají, a normám (průběžně). |
+| 7 | Databáze neobsahuje připravované předpisy. | Sběr návrhů předpisů a převod návrhu na vyhlášený předpis nasazeny; první běh sběru nad provozní databází 20.11.2026 zapsal do fronty kandidátů 242 nálezů, mezi nimi 35 sněmovních tisků a 9 legislativních postupů EU. Katalog vede 117 připravovaných dokumentů (převážně návrhy norem). | Posouzení nálezů editory (do 18.12.2026, ostatní do 15.01.2027). |
+| 8 | Chybějí i existující předpisy (tabulky MPO a CDV). | Rozbor proveden: z 42 českých předpisů tabulky MPO bylo v databázi 12. Editoři 27. a 28.11.2026 přijali všech 54 kandidátů z obou tabulek, další části norem a novely LEX OZE; z 90 řádků tabulek je nyní 82 dokumenty databáze a 8 dokumenty neoznačuje. Automatický test pokrytí obou tabulek zaveden. | — |
 | 9 | Nová kategorie „Strategie“. | Kategorie „Strategie“ zavedena (přejmenováním dosavadního typu), doplněno 18 strategií podle přílohy A a dvě připravované aktualizace strategií, celkem 32 dokumentů (nasazeno 20.11.2026). | Pravidelně kontrolovat aktuálnost strategií (etapa 3). |
-| 10 | Jak bude zajištěna aktuálnost předpisů. | Kontrola platnosti a stavy dokumentů zavedeny; datum poslední kontroly stavu se na stránce dokumentu zobrazuje od 20.11.2026 (k 26.11.2026 u 205 dokumentů); záznamy zkontrolovány proti úředním rejstříkům 23.11.2026; postup popsán v provozním dokumentu. | Zavést pravidelné automatické spouštění kontrol (do konce prosince 2026); do té doby je spouštíme ručně. |
+| 10 | Jak bude zajištěna aktuálnost předpisů. | Kontrola platnosti a stavy dokumentů zavedeny; datum poslední kontroly stavu se na stránce dokumentu zobrazuje od 20.11.2026 (k 28.11.2026 u 205 dokumentů); záznamy zkontrolovány proti úředním rejstříkům 23.11.2026; vydání a platnost verzí předpisů z e-Sbírky a databáze Úřadu pro publikace EU od 27.11.2026; pravidelné automatické spouštění kontrol v provozu od 28.11.2026; postup popsán v provozním dokumentu. | — |
 
 ## 3. Vypořádání jednotlivých připomínek
 
@@ -107,7 +114,7 @@ o velikosti databáze na úvodní stránce počítají předpisy, nikoli jazyko
 verze.
 
 **Co ještě uděláme:** Na stránce aplikace vysvětlíme, u kterých dokumentů
-a proč vedeme i anglickou verzi (etapa 1, do 11.12.2026).
+a proč vedeme i anglickou verzi (do 11.12.2026).
 
 ### 3.2 Opakovaný výsledek dotazu „RFNBO“
 
@@ -135,8 +142,8 @@ synonyma byla použita.
 
 **Nasazeno 26.11.2026:** Slovník jsme rozšířili o předpisy, jež pojem
 RFNBO používají ve svém textu, a vyhledávání prochází i klíčová slova
-dokumentů (odstavec 5, bod 11). Dotaz „RFNBO“ ve veřejné verzi aplikace nyní
-vrací 12 dokumentů, každý jednou (20.11.2026 jich bylo sedm): šest aktů EU
+dokumentů (odstavec 5, bod 11). Dotaz „RFNBO“ ve veřejné verzi aplikace pak vracel 12 dokumentů, každý
+jednou (20.11.2026 jich bylo sedm): šest aktů EU
 (nařízení v přenesené pravomoci (EU) 2023/1184 a 2023/1185, směrnice RED II
 a RED III, nařízení ReFuelEU Aviation (EU) 2023/2405 a směrnice (EU)
 2024/1788 o společných pravidlech pro vnitřní trh s plynem z obnovitelných
@@ -158,8 +165,14 @@ ověřování, nařízení FuelEU Maritime (EU) 2023/1805 a nařízení v pře
 pravomoci (EU) 2025/2359. Referenční seznam hlídá automatický test stejně
 jako tabulky MPO a CDV (odstavec 3.8).
 
-**Co ještě uděláme:** Přijetí chybějících aktů potvrdí editor (etapa 1,
-do 11.12.2026). Slovník budeme rozšiřovat podle dotazů uživatelů;
+**Přijato 27. a 28.11.2026:** Editoři přijali všech osm uvedených aktů.
+Dotaz „RFNBO“ v provozní verzi aplikace nyní vrací 19 dokumentů: k výše
+uvedeným dvanácti přibyly pokyny Komise C/2025/2983, čtyři prováděcí
+rozhodnutí o uznání certifikačních režimů, vyhláška č. 110/2022 Sb.
+z tabulky MPO a policy paper platformy HYTEP o nákladech na výrobu
+obnovitelného vodíku, jenž pojem RFNBO nese v klíčových slovech.
+
+**Co ještě uděláme:** Slovník budeme rozšiřovat podle dotazů uživatelů;
 pojem „LEX vodík“ do něj zařadíme, jakmile bude příslušný návrh zákona
 v databázi (odstavec 3.7).
 
@@ -185,14 +198,17 @@ podle jeho úředního názvu. V nabídce typů dokumentů přibyla skupina „
 aktu EU“: filtr „Akt v přenesené pravomoci (EU)“ vrací všech pět výše
 uvedených nařízení, filtr „Prováděcí akt (EU)“ 9 předpisů. Řádek takového
 aktu ve výsledcích nese štítek podtypu. Nařízení v přenesené pravomoci (EU)
-2025/2359 a nařízení (EU) 2024/1679 o transevropské dopravní síti jsou ve
-frontě kandidátů s úředním českým názvem a údajem o platnosti a automatický
-navrhovatel je navrhl k přijetí (odstavec 3.8).
+2025/2359 a nařízení (EU) 2024/1679 o transevropské dopravní síti jsme
+zapsali do fronty kandidátů s úředním českým názvem a údajem o platnosti;
+editoři je 27.11.2026 přijali (odstavec 3.8). Filtr „Akt v přenesené
+pravomoci (EU)“ nyní vrací šest nařízení a filtr „Prováděcí akt (EU)“
+15 předpisů, mezi nimi čtyři rozhodnutí o uznání certifikačních režimů
+RFNBO.
 
-**Co ještě uděláme:** Přijetí chybějících aktů potvrdí editor do 11.12.2026 (etapa 1). Nové akty v přenesené
+**Co ještě uděláme:** Nové akty v přenesené
 pravomoci a prováděcí akty bude průběžně zachycovat týdenní sledování
 rejstříků Evropské komise a databáze EUR-Lex (odstavec 4.3); první běh
-proběhl 20.11.2026, pravidelné spouštění zavedeme do konce prosince 2026.
+proběhl 20.11.2026, pravidelné spouštění je v provozu od 28.11.2026.
 
 ### 3.4 Instituce „MD“ a „Ministerstvo dopravy“
 
@@ -263,8 +279,17 @@ popisů přesunuli do samostatného údaje, jejž veřejné stránky nezobrazuj�
 U 229 z nich byla poznámka jediným obsahem popisu; tyto dokumenty jsou nyní
 bez popisu a jsou označeny ke kontrole editorem.
 
-**Co ještě uděláme:** Dokumentům bez popisu doplníme popis převzatý
-z autoritativního zdroje (průběžně, přednostně u předpisů). Připravovanou
+**Doplněno 27. a 28.11.2026:** Popis právního předpisu přebíráme doslova
+z jeho úvodního ustanovení (například „§ 1 Předmět úpravy“ nebo „Článek 1
+Předmět“) a stránka dokumentu uvádí, z kterého ustanovení pochází. Takto
+popsaných je 229 předpisů; u 12 z nich ustanovení vyhledal jazykový model
+a zdroj to uvádí. U 31 předpisů, jejichž úvodní ustanovení předmět
+nepopisuje (hlavně novely), napsal jazykový model krátké shrnutí, jež jiný
+model zkontroloval; stránka je označuje jako přibližné a neověřené a editor
+je nahradí vlastním popisem.
+
+**Co ještě uděláme:** Popisy normám a předpisům bez vhodného úvodního
+ustanovení doplní editoři (průběžně). Připravovanou
 aktualizaci „LEX vodík“ bude databáze zachycovat sledováním legislativního
 procesu (odstavec 4.4).
 
@@ -293,8 +318,7 @@ a potvrzuje ji jiný. První běh sběru nad provozní databází 20.11.2026
 zapsal do fronty 242 nových kandidátů ze všech sledovaných zdrojů, mezi nimi
 35 sněmovních tisků, 9 legislativních postupů EU a 74 předpisů z otevřených
 dat e-Sbírky. Připravované dokumenty jsou na stránce dokumentu
-označeny stavem „připravovaný“; veřejný katalog jich k 26.11.2026
-obsahuje 116, převážně návrhy norem a dvě připravované aktualizace
+označeny stavem „připravovaný“; veřejný katalog jich k 28.11.2026 obsahuje 117, převážně návrhy norem a dvě připravované aktualizace
 strategií (20.11.2026 jich bylo 145; návrhy norem, jež ISO mezitím vydala,
 jsme při kontrole záznamů převedli na vydanou normu a starší fáze téhož
 projektu normy sloučili, odstavec 5, bod 9). Návrhy
@@ -360,7 +384,9 @@ a souhrnná položka „UNECE předpisy (WP.29)“, odstavec 4.1). Při dohled�
    výkaznictví, jež byla k 01.01.2026 nahrazena vyhláškou č. 508/2025 Sb.;
    kandidáty jsou obě, do databáze patrně zařadíme platnou vyhlášku.
 4. **Vyhláška č. 146/2024 Sb.** — Podle dostupných údajů bude k 01.01.2027
-   zrušena předpisem č. 215/2026 Sb.; editoři posoudí oba předpisy.
+   zrušena předpisem č. 215/2026 Sb.; vyhlášku jsme do databáze zařadili
+   a e-Sbírka k 28.11.2026 její zrušení neuvádí. Zrušení zachytí pravidelná
+   kontrola platnosti (odstavec 4.3).
 5. **Norma ČSN ISO 19880-1** — Databáze ji vedla pod nesprávným označením
    ČSN EN ISO 19880-1; označení jsme 20.11.2026 opravili.
 
@@ -391,17 +417,17 @@ Automatický navrhovatel (odstavec 4.3, bod 3) navrhl k přijetí všech
 31 nových kandidátů z tabulek a všech 23 kandidátů na části norem a novely
 LEX OZE. Ze tří kandidátů, kteří ve frontě již byli, navrhl k přijetí
 zákon č. 108/2011 Sb., u vyhlášky č. 345/2002 Sb. ponechal editorům
-doporučení k přijetí a zákon č. 586/1992 Sb. zamítl; toto zamítnutí je
-vratné a editoři je přezkoumají. Žádný z návrhů dosud (k 26.11.2026)
-nepotvrdil editor, takže předpisy z tabulek zatím ve veřejném katalogu
-nejsou. Porovnání tabulek s databází jsme po kontrole záznamů zopakovali
-26.11.2026 se stejným výsledkem: 51 řádků je v databázi, 31 ve frontě
-kandidátů a 8 řádků neoznačuje dokumenty.
-<!-- OTEVŘENO bod 3: editorské účty -->
+doporučení k přijetí a zákon č. 586/1992 Sb. zamítl; toto zamítnutí je vratné.
 
-**Co ještě uděláme:** Návrhy přijetí zkontroluje a potvrdí editor do 11.12.2026 (etapa 1, odstavec 4.3); každý přijatý předpis se tím stane
-dokumentem veřejného katalogu.
-Úplnost budeme dále měřit postupy popsanými
+**Přijato 27. a 28.11.2026:** Editoři potvrdili přijetí všech 54 kandidátů
+z tabulek a dalších částí norem a novel LEX OZE. Přezkoumali i tři
+kandidáty, kteří ve frontě byli již dříve, a přijali je všechny; zákon
+č. 586/1992 Sb. kvůli ustanovením o bezemisních vozidlech. Přijaté předpisy
+mají plný text, popis z úvodního ustanovení a údaje o vydání a platnosti.
+Porovnání tabulek s databází jsme 28.11.2026 zopakovali: 82 řádků obou
+tabulek je dokumentem databáze a 8 řádků neoznačuje dokumenty.
+
+**Co ještě uděláme:** Úplnost budeme dále měřit postupy popsanými
 v provozním dokumentu (odstavec 4.3).
 
 ### 3.9 Kategorie „Strategie“
@@ -580,10 +606,13 @@ aktuálnosti databáze“, jejž přikládáme. Stručně:
    a lze je vrátit. Z 592 kandidátů ve frontě automat 20.11.2026 navrhl
    k přijetí 242 (spolu s jedním dříve navrženým je tedy k přijetí navrženo
    243), zamítl 163 a odložil 46; u zbylých 140 ponechal editorům
-   doporučení modelu se zdůvodněním. Dne 26.11.2026 přibylo pět kandidátů
-   z porovnání pokrytí tématu RFNBO (odstavec 3.2); fronta tak obsahuje 597
-   kandidátů, z nich 145 neposouzených. Přijetí žádného kandidáta dosud
-   editor nepotvrdil. <!-- OTEVŘENO bod 3: editorské účty -->
+   doporučení modelu se zdůvodněním. Dne 26.11.2026 přibylo pět kandidátů z porovnání pokrytí tématu RFNBO
+(odstavec 3.2). K 28.11.2026 obsahuje fronta 597 kandidátů: editoři přijali
+84, zamítnuto je 162 a odloženo 47, 165 čeká na potvrzení návrhu k přijetí
+   a 139 je neposouzených. Přijatý dokument se veřejně zobrazí až úplný:
+   do několika minut po potvrzení ho dávka doplní o plný text, popis, údaje
+   o verzi, klíčová slova a vazby na ostatní dokumenty; do té doby ho vidí
+   jen přihlášení editoři.
 4. **Kontrola platnosti.** U předpisů ČR a EU ověřujeme v e-Sbírce
    a v databázi Úřadu pro publikace EU, zda jsou účinné, dosud neúčinné, nebo
    zrušené; zrušený předpis zůstává v databázi s vazbou na předpis, jenž jej
@@ -596,11 +625,18 @@ aktuálnosti databáze“, jejž přikládáme. Stručně:
    datem účinnosti. Nové vydání vede databáze u normy jako vyhlášené, dosud
    neúčinné a v den jeho účinnosti je sama převede na aktuální; dosavadní
    vydání pak vede jako nahrazené. Takto se 01.01.2027 přepne řada
-   ČSN EN 13445 na vydání z prosince 2026.
+ČSN EN 13445 na vydání z prosince 2026. Obdobně vede databáze od 27.11.2026
+verze českých předpisů a aktů EU: u každé verze uvádí, které znění to je
+(například „znění účinné od 01.11.2026“), od kdy je účinné, a odkazuje na ně
+v e-Sbírce nebo v EUR-Lexu. Nové znění, jež e-Sbírka nebo databáze Úřadu pro
+publikace EU zveřejní, se stane verzí dokumentu a v den účinnosti aktuální
+verzí; jeho plný text se stáhne. Verze vedeme od vložení dokumentu do
+databáze; starší historii předpisu uvádějí jeho primární zdroje. Šest zákonů,
+mezi nimi energetický zákon, má takto nové znění účinné od 01.11.2026.
 5. **Datum poslední kontroly.** Od 20.11.2026 uvádí stránka každého
    dokumentu údaj „Poslední kontrola stavu“ s datem a zdrojem kontroly
    (například „27.10.2026 (e-Sbírka)“), u dokumentu dosud neověřeného
-   text „dosud neověřeno“. Datum kontroly je k 26.11.2026 uvedeno
+   text „dosud neověřeno“. Datum kontroly je k 28.11.2026 uvedeno
    u 205 dokumentů (předpisy ověřené kontrolou platnosti a normy ověřené
    v katalozích norem; 20.11.2026 to bylo 233 dokumentů, rozdíl připadá
    převážně na 28 vyřazených aktů EU); s každým dalším během kontrol se bude
@@ -616,15 +652,15 @@ aktuálnosti databáze“, jejž přikládáme. Stručně:
    nebo z textu dokumentu, a co model odvodí (například klíčová slova),
    označujeme jako neověřené.
 
-Otevřeně upozorňujeme, že kontroly zatím spouštíme ručně. Pravidelné
-automatické spouštění na serveru (plánovač) máme připraveno, nainstalováno
-však dosud není; do jeho zavedení odpovídá za dodržení četnosti kontrol
-správce databáze, jenž je spouští ručně. Ve stávajícím stavu tedy
-aktuálnost závisí na tom, zda kontrolu někdo spustí. Plánovač proto
-nainstalujeme do konce prosince 2026: 01.01.2027 nabývají účinnosti nová
-vydání řad ČSN EN 13445 a ČSN EN 1717+A1 a nové konsolidované znění
-nařízení CLP, jež databáze převede na aktuální jen při běhu kontroly.
-Nebude-li plánovač do té doby v provozu, provede správce převod ručně 02.01.2027.
+Kontroly od 28.11.2026 spouští na serveru provozní verze automaticky
+plánovač: každých 5 minut doplnění a zveřejnění nově přijatých dokumentů,
+denně obnovu konsolidovaných znění a verzí předpisů, týdně, měsíčně
+a čtvrtletně sběr sledovaných zdrojů podle jejich četnosti a první den
+v měsíci promítnutí stavů dokumentů. Díky tomu databáze převede
+01.12.2026 normu ČSN EN IEC 60079-29-0 a 01.01.2027 řady ČSN EN 13445
+a ČSN EN 1717+A1 na nová vydání a nařízení CLP na nové konsolidované
+znění. Výsledek každého běhu se zaznamenává a správce databáze kontroluje,
+zda běhy proběhly bez chyby.
 
 ### 4.4 Připravované předpisy
 
@@ -637,7 +673,7 @@ Připravované předpisy budeme zachycovat z těchto zdrojů:
 | Senát (sněmovní otevřená data) | senátní tisky navázané na sněmovní tisky | v provozu |
 | Legislativní observatoř Evropského parlamentu | legislativní postupy EU týkající se vodíku | v provozu; 20.11.2026 9 postupů |
 | Rejstříky Evropské komise (akty v přenesené pravomoci, komitologie, dokumenty Komise) | návrhy aktů v přenesené pravomoci a prováděcích aktů, návrhy Komise (COM) | v provozu; 20.11.2026 jeden návrh aktu v přenesené pravomoci |
-| CEN, ISO, IEC a Věstník ÚNMZ | návrhy norem (prEN, DIS) | v provozu; v databázi je 122 návrhů norem (k 26.11.2026), 20.11.2026 přibylo 22 kandidátů z Věstníku ÚNMZ |
+| CEN, ISO, IEC a Věstník ÚNMZ | návrhy norem (prEN, DIS) | v provozu; v databázi je 122 návrhů norem (k 28.11.2026), 20.11.2026 přibylo 22 kandidátů z Věstníku ÚNMZ |
 | e-Legislativa (nástupce VeKLEPu) | návrhy v novém systému | vyžaduje registraci u Ministerstva vnitra; dosud neprovedena |
 
 Návrh předpisu, jenž se databáze týká (mění předpis, jejž databáze obsahuje,
@@ -688,8 +724,8 @@ patrně také uvidí. Uvádíme je kvůli úplnosti:
 2. **Interní poznámky ve veřejných popisech** — Opraveno, viz odstavec 3.6.
 3. **Chybné názvy záznamů** — Dva záznamy nesly místo názvu předpisu název
    webu „Slov-Lex“; opraveno.
-4. **Dokumenty bez popisu** — Ke kontrole editorem je k 26.11.2026
-   označeno 524 dokumentů, z toho 491 nemá popis (360 z nich jsou normy,
+4. **Dokumenty bez popisu** — Ke kontrole editorem je k 28.11.2026
+   označeno 465 dokumentů, z toho 431 nemá popis (381 z nich jsou normy,
    u nichž popis nelze převzít z chráněného textu).
 5. **Další chybné záznamy** — Záznam s označením (EU) 2014/1302 nesl název
    prováděcího nařízení (EU) 2019/776 a působil jako duplicita; předpis
@@ -739,7 +775,7 @@ patrně také uvidí. Uvádíme je kvůli úplnosti:
    dokumentu; 39 dokumentům ji zatím přiřadit neumíme a editoři je vedou
    jako pracovní seznam, jenž se veřejně nezobrazuje.
 11. **Klíčová slova** — Dokumenty dosud neměly klíčová slova, jež by
-   popisovala jejich obsah. Od 26.11.2026 je mají všechny dokumenty: akty
+   popisovala jejich obsah. Dne 26.11.2026 je dostaly všechny dokumenty databáze: akty
    EU deskriptory tezauru EuroVoc, jež jim přiděluje Úřad pro publikace EU
    (146 dokumentů), normy třídník ICS (705 dokumentů) a deskriptory
    z katalogu České agentury pro standardizaci (31 dokumentů) a ostatní
@@ -747,17 +783,18 @@ patrně také uvidí. Uvádíme je kvůli úplnosti:
    a textu dokumentu (1287 dokumentů). Stránka dokumentu u každé skupiny
    uvádí její původ a slova odvozená modelem označuje jako neověřená.
    Klíčová slova prohledává i vyhledávání, takže dotaz najde dokument i podle
-   pojmu, jenž není v jeho názvu ani popisu.
+   pojmu, jenž není v jeho názvu ani popisu. Klíčová slova dostávají
+   automaticky i dokumenty přijaté z fronty kandidátů (odstavec 4.3, bod 3).
 
 ## 6. Harmonogram
 
-Úpravy popsané v odstavcích 3 až 5 jsme 20., 23. a 26.11.2026 nasadili
-do veřejné verze aplikace a zapsali do provozní databáze. Současně jsme předem
-provedli část etapy 1: zavedli jsme kategorii „Strategie“ s 18 strategiemi
+Úpravy popsané v odstavcích 3 až 5 jsme 20., 23., 26., 27. a 28.11.2026
+zapsali do databáze a 28.11.2026 přenesli do provozní verze aplikace.
+Současně jsme předem provedli etapu 1: zavedli jsme kategorii „Strategie“ s 18 strategiemi
 z přílohy A a dvěma připravovanými aktualizacemi strategií a zapsali jsme
 do fronty kandidátů předpisy z tabulek MPO a CDV, další části řad norem
-ČSN EN 60079 a ČSN EN 13445 a novely LEX OZE. Zbývá, aby návrhy přijetí
-potvrdili editoři, a zavést pravidelné spouštění kontrol. U každého
+ČSN EN 60079 a ČSN EN 13445 a novely LEX OZE, jejichž přijetí editoři
+potvrdili, a zavedli jsme pravidelné automatické spouštění kontrol. U každého
 termínu uvádíme podmínku, na níž jeho dodržení závisí.
 
 | Termín | Krok | Obsah | Podmínka |
@@ -767,12 +804,14 @@ termínu uvádíme podmínku, na níž jeho dodržení závisí.
 | 20.11.2026 (provedeno) | Předtřídění fronty kandidátů | Automatický navrhovatel navrhl k přijetí 242 kandidátů, zamítl 163, odložil 46; u 140 ponechal doporučení (odstavec 4.3, bod 3). | — |
 | 23.11.2026 (provedeno) | Kontrola záznamů | Porovnání všech 1506 záznamů s úředními rejstříky a mezi sebou; opravy ověřené ve zdroji, sloučení duplicit, vyřazení 28 aktů EU mimo rozsah (1506 → 1432 záznamů); zbylé nálezy u 36 dokumentů předány editorům; přiřazení klíčových slov všem dokumentům (odstavec 5, body 9 a 11). | Splněno: záloha provozní databáze před zápisem. |
 | 26.11.2026 (provedeno) | Nasazení oprav po prohlídce webu | Oblasti katalogu místo kategorií z rešerší, zobrazení klíčových slov a vyhledávání podle nich, opravy pěti vad zjištěných prohlídkou veřejné verze 21.11.2026, rozšíření vyhledávání RFNBO a pět kandidátů z porovnání pokrytí tématu RFNBO (odstavce 3.2, 3.11 a 5, body 10 a 11). | Splněno: automatické testy nad kopií provozní databáze, záloha provozní databáze před zápisem. |
-| do 27.11.2026 | Odeslání vypořádání | Tento dokument a provozní dokument „Provoz a udržování aktuálnosti databáze“ odešleme MPO. | — |
-| 1. až 04.12.2026 | Jednání s MPO | Projednání vypořádání a otevřených otázek (odstavec 7); dohoda o postupu opětovného schválení výsledku V01; případné založení editorských účtů pro pracovníky MPO a úvodní seznámení s editorskou částí. Navrhujeme úterý 1. 12., středu 2. 12. nebo čtvrtek 03.12.2026, online nebo osobně. | Časové možnosti MPO; dohodne-li se pozdější termín, posouvá se o stejnou dobu i termín opětovného předání. |
-| do 11.12.2026 | Etapa 1, zbytek | Kontrola a potvrzení návrhů přijetí kandidátů z tabulek MPO a CDV, dalších částí norem a novel LEX OZE editory (54 návrhů) a přezkoumání tří kandidátů, o nichž automat přijetí nenavrhl; vysvětlení jazykových verzí na stránce aplikace. | Dva funkční editorské účty a editoři s dostatečnou časovou kapacitou. <!-- OTEVŘENO bod 3: editorské účty --> |
+| 27.11.2026 (provedeno) | Popisy a verze předpisů | Popisy předpisů převzaté z úvodního ustanovení jejich textu, vydání a platnost verzí předpisů z e-Sbírky a databáze Úřadu pro publikace EU (odstavce 3.6 a 4.3). | Splněno: automatické testy nad kopií provozní databáze, záloha databáze před zápisem. |
+| 27. a 28.11.2026 (provedeno) | Etapa 1, přijetí kandidátů | Editoři potvrdili přijetí všech 54 kandidátů z tabulek MPO a CDV, dalších částí norem a novel LEX OZE, pěti aktů z porovnání tématu RFNBO a tří dříve navržených předpisů; přijaté dokumenty doplněny o plný text, popis a verze (odstavce 3.2, 3.3 a 3.8). | Splněno. |
+| 28.11.2026 (provedeno) | Přenos do provozní verze a plánovač kontrol | Přijaté dokumenty doplněny o plný text, popis, klíčová slova a vazby; celý obsah databáze přenesen do provozní verze aplikace na adrese <https://nahyc.fel.zcu.cz/h2db/>; zavedeno pravidelné automatické spouštění kontrol na serveru provozní verze (odstavec 4.3). | Splněno: záloha databáze před zápisem a před přenosem. |
+| po 28.11.2026 | Odeslání vypořádání | Tento dokument a provozní dokument „Provoz a udržování aktuálnosti databáze“ odešleme MPO. | — |
+| podle možností MPO | Jednání s MPO | Projednání vypořádání a otevřených otázek (odstavec 7); dohoda o postupu opětovného schválení výsledku V01; případné založení editorských účtů pro pracovníky MPO a úvodní seznámení s editorskou částí. Termín i formu (online nebo osobně) prosíme navrhnout MPO. | Uskuteční-li se jednání později než v prvním prosincovém týdnu, posouvají se o stejnou dobu i termíny etapy 4 a opětovného předání. |
+| do 11.12.2026 | Jazykové verze | Vysvětlení jazykových verzí na stránce aplikace (odstavec 3.1). | — |
 | do 18.12.2026 | Etapa 4 | Posouzení nálezů prvního sběru, jež přímo souvisejí s databází; testy scénářů připomínek 7 až 10; interní akceptace osobou mimo vývojový tým; zapracování závěrů jednání s MPO. | Dostupnost osoby pro interní akceptaci v týdnu 14. až 18.12.2026; závěry jednání nevyžadují rozsáhlé úpravy. |
 | 22.12.2026 | Opětovné předání | Předání výsledku V01 MPO k posouzení postupem dohodnutým na jednání, s výsledky interní akceptace. | Interní akceptace bez závažných nálezů; dohoda o postupu schválení. |
-| do 31.12.2026 | Plánovač kontrol | Instalace pravidelného automatického spouštění kontrol na serveru; 01.01.2027 přecházejí normy ČSN EN 13445 a ČSN EN 1717+A1 na nová vydání a nařízení CLP na nové konsolidované znění (odstavec 4.3). | Rozhodnutí o serveru; jinak správce provede převod ručně 02.01.2027. |
 | do 15.01.2027 | Provoz | Posouzení ostatních nálezů prvního sběru; dále průběžně podle provozního dokumentu. | Opětovné předání na tomto kroku nezávisí. |
 
 ## 7. Otevřené otázky k jednání

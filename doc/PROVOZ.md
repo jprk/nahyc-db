@@ -5,13 +5,14 @@
 > 2026-11-19 jprk Doplněn stav po krocích 1 až 3, editorský přístup pro MPO, termíny nasazení  
 > 2026-11-20 jprk Konsolidovaná znění CLP a REACH, termín instalace plánovače a nouzový postup  
 > 2026-11-21 jprk Stav po nasazení 20.11.2026, první běh sběru a automatické předtřídění fronty kandidátů; plánovač dosud nenainstalován, kontroly se spouštějí ručně  
-> 2026-11-26 jprk Stav po nasazení 26.11.2026: kontrola záznamů (zásada 7, odstavec 4.7), klíčová slova a oblasti katalogu, čísla ověřená nad provozní databází
+> 2026-11-26 jprk Stav po nasazení 26.11.2026: kontrola záznamů (zásada 7, odstavec 4.7), klíčová slova a oblasti katalogu, čísla ověřená nad provozní databází  
+> 2026-11-28 jprk Stav k 28.11.2026: popisy a verze předpisů, přijetí kandidátů, přenos do provozní verze aplikace a cesta k ní v nouzovém postupu, doplnění přijatých dokumentů, plánovač v provozu (cron)
 
-> **Plánovač je třeba nainstalovat do konce prosince 2026.** Dne 01.01.2027
-> se automaticky přepínají normy ČSN EN 13445 a ČSN EN 1717+A1 na vydání
-> 12/2026 a nařízení CLP na konsolidované znění k 01.01.2027; bez plánovače
-> se nic z toho nestane. Nebude-li plánovač do té doby nainstalován, provede
-> správce 02.01.2027 nouzový postup podle odstavce 5.4.
+> **Plánovač kontrol běží od 28.11.2026** v uživatelském cronu správce na serveru
+> provozní verze (odstavec 5.4). Dne 01.12.2026 přepne normu ČSN EN IEC 60079-29-0
+> a 01.01.2027 řady ČSN EN 13445 a ČSN EN 1717+A1 na nová vydání a nařízení CLP na
+> konsolidované znění k 01.01.2027. Správce po těchto dnech ověří, že běhy proběhly
+> (odstavec 5.4).
 
 Dokument popisuje, jak se databáze regulačních předpisů a předrealizačních
 procesů (výsledek V01 dílčího projektu DP004 centra NAHYC) udržuje aktuální:
@@ -26,13 +27,16 @@ Odstavce 1 až 9 popisují postup bez technických podrobností. Technické
 údaje (nástroje, příkazy, datové soubory a tabulky) jsou v příloze A na
 konci dokumentu.
 
-Stav popisujeme k 26.11.2026. Popsané úpravy jsme nasadili do veřejné
-verze aplikace a zapsali do provozní databáze 20.11.2026 (kontrola
-platnosti, sběr zdrojů, fronta kandidátů) a 23. a 26.11.2026 (kontrola
-záznamů, klíčová slova a oblasti katalogu); čísla jsme ověřili dotazem nad
-provozní databází 26.11.2026. Od toho odlišujeme, co teprve
-zavádíme, především pravidelné automatické spouštění kontrol (plánovač),
-jež dosud nainstalováno není. Plánované stavy popisujeme budoucím časem.
+Stav popisujeme k 28.11.2026. Provozní verze aplikace běží na adrese
+<https://nahyc.fel.zcu.cz/h2db/>; testovací verze
+(<https://nahyc.fd.cvut.cz/h2db/>) slouží k vývoji a ověřování, může být
+nestabilní a její data se do provozní verze nepromítají. Popsané úpravy jsme
+zapsali do databáze 20.11.2026 (kontrola platnosti, sběr zdrojů, fronta
+kandidátů), 23. a 26.11.2026 (kontrola záznamů, klíčová slova a oblasti
+katalogu) a 27. a 28.11.2026 (popisy a verze předpisů, přijetí kandidátů)
+a 28.11.2026 jsme obsah databáze přenesli do provozní verze; čísla jsme
+ověřili dotazem nad databází 28.11.2026. Od toho odlišujeme, co teprve
+zavádíme. Plánované stavy popisujeme budoucím časem.
 
 ## 1. Zásady
 
@@ -72,13 +76,12 @@ jež dosud nainstalováno není. Plánované stavy popisujeme budoucím časem.
 | Správce | Dr. Jan Přikryl (RICE) | Spouští nebo nastavuje pravidelné kontroly, pořizuje zálohy, sleduje chyby a dostupnost zdrojů, zakládá uživatelské účty editorů. |
 | Aplikační garant (MPO) | Ing. Petr Mervart | Uplatňuje připomínky a požadavky na rozsah; určuje, kteří pracovníci MPO dostanou editorský účet; dostává čtvrtletní zprávu o úplnosti. |
 
-K 26.11.2026 jsou v provozní databázi založeny dva aktivní uživatelské
-účty (správce a jeden editor řešitele) a neaktivní technický účet
+K 28.11.2026 jsou v provozní databázi založeny tři aktivní uživatelské
+účty (správce a dva editoři řešitele) a neaktivní technický účet
 automatického navrhovatele (odstavec 4.4), jenž se nepřihlašuje a nic
-nepotvrzuje. <!-- OTEVŘENO bod 3: editorské účty --> Přijetí kandidáta vyžaduje dva různé editory; dva
-účty pravidlu postačují, s jediným aktivním editorem by však fronta
-kandidátů nemohla být vyřizována. Proto doporučujeme udržovat nejméně tři
-aktivní editory.
+nepotvrzuje. Přijetí kandidáta vyžaduje dva různé editory; tři aktivní
+účty pravidlu postačují i při nepřítomnosti jednoho z editorů, a proto
+doporučujeme udržovat nejméně tři aktivní editory.
 
 ### 2.1 Editorský přístup pro pracovníky MPO
 
@@ -116,11 +119,12 @@ pokrytí databáze regulačních dokumentů“, odstavec 6) a z povahy zdrojů
 novinek VeKLEPu například pokrývá jen zhruba dva týdny, a musí se proto
 číst nejméně týdně.
 
-### 3.2 Stav k 26.11.2026
+### 3.2 Stav k 28.11.2026
 
 * **Kontrola platnosti** předpisů ČR a EU je v provozu a naposledy proběhla
   27.10.2026 (747 předpisů ČR a EU — dokumenty databáze i kandidáti na
-  doplnění, odstavec 5).
+  doplnění, odstavec 5); 28.11.2026 jsme ověřili dalších 227 předpisů, mezi
+  nimi nově přijaté.
 * **Sběr ze sledovaných zdrojů** (34 zdrojů čtených pravidelně, 5 k dohledání
   na vyžádání, 16 ručně kontrolovaných) je v provozu. První běh nad
   provozní databází proběhl 20.11.2026: zapsal do fronty 242 nových
@@ -133,32 +137,39 @@ novinek VeKLEPu například pokrývá jen zhruba dva týdny, a musí se proto
   žádný nový návrh nepřinesl.
 * **Kandidáti z tabulek MPO a CDV** (34 kandidátů s úředním názvem, adresou,
   platností a navrženou odpovědnou institucí) a kandidáti na další části
-  řad ČSN EN 60079 a ČSN EN 13445 a na novely LEX OZE jsou od 20.11.2026
-  ve frontě kandidátů.
+  řad ČSN EN 60079 a ČSN EN 13445 a na novely LEX OZE byli od 20.11.2026
+  ve frontě kandidátů; editoři je 27. a 28.11.2026 všechny přijali.
 * **Fronta kandidátů** je v provozu a obsahuje 597 kandidátů. Automatický
   navrhovatel 20.11.2026 předtřídil 592 z nich (odstavec 4.4): 242 navrhl
   k přijetí, 163 zamítl, 46 odložil a u 140 ponechal editorům doporučení
   jazykového modelu; jeden další kandidát byl navržen k přijetí již dříve.
   Dne 26.11.2026 přibylo pět neposouzených kandidátů z porovnání pokrytí
-  tématu RFNBO s referenčním seznamem (odstavec 8). Přijetí žádného kandidáta dosud editor nepotvrdil;
-  nálezy s přímým vztahem k databázi posoudí editoři do 18.12.2026,
-  kandidáty z tabulek MPO a CDV do 11.12.2026 a ostatní do 15.01.2027.
-  <!-- OTEVŘENO bod 3: editorské účty -->
+  tématu RFNBO s referenčním seznamem (odstavec 8). K 28.11.2026 editoři
+  přijali 84 kandidátů, zamítnuto je 162 a odloženo 47, 165 čeká na
+  potvrzení návrhu k přijetí a 139 je neposouzených. Nálezy s přímým vztahem
+  k databázi posoudí editoři do 18.12.2026 a ostatní do 15.01.2027.
+ 
 * **Kontrola záznamů** proti úředním rejstříkům a mezi sebou (odstavec 4.7)
   proběhla nad celou databází 23.11.2026. Po opravách ověřených ve zdroji,
-  sloučení duplicit a vyřazení 28 aktů EU mimo rozsah vede provozní databáze
-  1432 záznamů (dříve 1506); zbylé nálezy u 36 dokumentů čekají na editory.
-* **Klíčová slova a oblasti** má od 23. a 26.11.2026 všech 1432 dokumentů
-  (odstavec 4.8). Oblast dosud nelze určit u 39 dokumentů; ty vedeme
-  v pracovní oblasti, jež se veřejně nezobrazuje.
-* **Pravidelné automatické spouštění** kontrol na serveru (plánovač)
-  zavedeno není; kontroly, sběr i třídění fronty spouští správce ručně
-  (příloha A.4). Konfigurace plánovače (denní, týdenní, měsíční
-  a čtvrtletní běh se zálohou databáze před každým zápisem) je připravena,
-  nainstalována však není (odstavec 9.2). Dokud plánovač nebude zaveden,
-  odpovídá za dodržení četnosti podle odstavce 3.1 správce. Plánovač je
-  třeba nainstalovat do konce prosince 2026; jinak správce 02.01.2027
-  provede ruční běh podle odstavce 5.4.
+  sloučení duplicit a vyřazení 28 aktů EU mimo rozsah vedla provozní
+  databáze 1432 záznamů (dříve 1506); po přijetí kandidátů jich k 28.11.2026
+  vede 1516. Zbylé nálezy u 36 dokumentů čekají na editory.
+* **Klíčová slova a oblasti** dostalo 23. a 26.11.2026 všech 1432 dokumentů
+  (odstavec 4.8). Dokumenty přijaté z fronty kandidátů je dostávají
+  automaticky (odstavec 4.3). Oblast dosud nelze
+  určit u 39 dokumentů; ty vedeme v pracovní oblasti, jež se veřejně
+  nezobrazuje.
+* **Popisy a verze předpisů:** předpisy mají od 27.11.2026 popis převzatý
+  doslova z úvodního ustanovení jejich textu (229 předpisů) nebo
+  zkontrolované přibližné shrnutí (31 předpisů). U českých předpisů a aktů
+  EU vede databáze vydání a platnost verzí z e-Sbírky a databáze Úřadu pro
+  publikace EU (odstavec 5).
+* **Pravidelné automatické spouštění** kontrol (plánovač) běží od 28.11.2026
+  na serveru provozní verze v uživatelském cronu správce (odstavec 5.4):
+  každých 5 minut doplnění a zveřejnění nově přijatých dokumentů, denně
+  konsolidovaná znění a verze předpisů, týdně, měsíčně a čtvrtletně sběr
+  zdrojů s tříděním fronty a první den v měsíci stavy dokumentů; před každým
+  zápisem se databáze zálohuje.
 
 ## 4. Fronta kandidátů
 
@@ -208,10 +219,14 @@ Kandidát, o němž editoři již rozhodli, se při dalším nálezu znovu neot
    odloží s odůvodněním.
 5. Druhý editor návrh zkontroluje a potvrdí, nebo jej vrátí.
 
-Po potvrzení dokument vznikne v databázi ihned, je veřejně viditelný
-a zapíše se i do podkladů, z nichž lze databázi znovu sestavit, takže jej
-případné nové sestavení neodstraní. Jeho plný text se stáhne při nejbližším
-stahování plných textů (u norem se plný text neuchovává).
+Po potvrzení dokument vznikne v databázi ihned a zapíše se i do podkladů,
+z nichž lze databázi znovu sestavit, takže jej případné nové sestavení
+neodstraní. Veřejně se zobrazí až úplný: do té doby ho vidí jen přihlášení
+editoři s upozorněním „Dokument se doplňuje“. Plánovač ho do několika minut
+doplní o plný text (u norem se plný text neuchovává), popis z úvodního
+ustanovení, údaje o verzi, podtyp aktu EU, klíčová slova a vazby na ostatní
+dokumenty a zveřejní ho. Co se doplnit nepodaří, nese příznak ke kontrole
+(odstavec 4.6) a doplní to editor.
 
 ### 4.4 Automatické třídění fronty
 
@@ -234,8 +249,8 @@ zaškrtne kandidáty, jež zkontroloval, a zvolí **Potvrdit přijetí vybraný
 hromadně lze stejně odložit nebo (s důvodem) zamítnout. Každý kandidát se
 zpracuje a do auditu zapíše zvlášť.
 
-Předtřídění se spouští po každém sběru zdrojů a importu kandidátů; do
-zavedení plánovače je spouští správce ručně (příloha A.4). První běh nad
+Předtřídění se spouští po každém sběru zdrojů a importu kandidátů (plánovač,
+odstavec 5.4). První běh nad
 provozní databází proběhl 20.11.2026 nad 592 kandidáty: podle pravidel
 navrhl automat k přijetí 126 kandidátů (69 technických pravidel TPG,
 53 kandidátů z tabulek MPO a CDV a souvisejících norem a novel LEX OZE,
@@ -257,21 +272,21 @@ první prosincový týden 2026; po dohodě je zde upřesníme.
 Opravy údajů existujících dokumentů (název, popis, odpovědná instituce,
 typ, jazyk aj.) se schvalují stejně: jeden editor opravu navrhne, druhý ji
 potvrdí. Dokumenty s pravděpodobnou vadou údajů nesou příznak ke kontrole
-s důvodem; k 26.11.2026 jich je 524, převážně jde o chybějící popis (491).
+s důvodem; k 28.11.2026 jich je 465, převážně jde o chybějící popis (431).
 Dalších 36 navržených oprav předala editorům kontrola záznamů (odstavec 4.7).
 
 Přihlášený editor najde tyto dokumenty v katalogu filtrem „Ke kontrole“
 (parametr `kontrola`), který nabízí volby podle druhu důvodu, u každé
-s počtem dokumentů (stav k 26.11.2026, celá databáze včetně slovenských
+s počtem dokumentů (stav k 28.11.2026, celá databáze včetně slovenských
 dokumentů):
 
 | Volba | Hodnota parametru | Důvod obsahuje | Dokumentů |
 |---|---|---|---|
-| Vše ke kontrole | `vse` | jakýkoli důvod | 524 |
+| Vše ke kontrole | `vse` | jakýkoli důvod | 465 |
 | Vyžaduje opravu (vady) | `oprava` | useknutý název, neplatná značka, nedohledaný gestor aktu EU | 5 |
 | Nálezy kontroly záznamů | `kontrola-zaznamu` | „Kontrola záznamů: …“ | 36 |
 | Odhadnutý jazyk | `jazyk` | „jazyk dokumentu byl automaticky odhadnut“ | 52 |
-| Chybí popis | `popis` | „chybí popis/anotace dokumentu“ | 491 |
+| Chybí popis | `popis` | „chybí popis/anotace dokumentu“ | 431 |
 
 **Jazyk popisu** (rozhodnutí z 28.11.2026). Editor píše popis v jazyce
 dokumentu: anglický dokument dostane anglický popis, slovenský slovenský.
@@ -313,18 +328,18 @@ opravu jsme ověřili ve zdroji a zapsali do podkladů, z nichž lze databázi
 znovu sestavit; popis bez doloženého zdroje jsme odstranili. Zbylé nálezy
 jsme předali editorům jako navržené opravy údajů (odstavec 4.6). První
 vrstvu budeme spouštět po každém přijetí kandidátů a spolu s týdenní
-kontrolou platnosti, druhou po každé změně záznamů; do zavedení plánovače
-je spouští správce ručně (příloha A.4).
+kontrolou platnosti, druhou po každé změně záznamů; spouští je správce
+(příloha A.4).
 
 ### 4.8 Klíčová slova a oblasti
 
 Každý dokument nese klíčová slova se zřetelným původem: deskriptory tezauru
-EuroVoc, jež aktům EU přiděluje Úřad pro publikace EU (146 dokumentů),
+EuroVoc, jež aktům EU přiděluje Úřad pro publikace EU (169 dokumentů),
 třídník ICS a deskriptory ČSN z katalogu České agentury pro standardizaci,
 u norem ISO bez českého převzetí třídník ICS z otevřených dat ISO
-(705 dokumentů s třídníkem ICS, 31 s deskriptory ČSN), a česká klíčová
+(726 dokumentů s třídníkem ICS, 31 s deskriptory ČSN), a česká klíčová
 slova, jež jazykový model odvodí z názvu, anotace a textu dokumentu
-(1287 dokumentů). Stránka dokumentu slova odvozená modelem označuje jako
+(1349 dokumentů; stav k 28.11.2026). Stránka dokumentu slova odvozená modelem označuje jako
 neověřená (zásada 7). Klíčová slova prohledává i vyhledávání.
 
 Filtr „Oblast“ a štítky dokumentů ukazují 29 veřejných oblastí katalogu
@@ -332,7 +347,7 @@ navázaných na věcné okruhy (odstavec 4.3, bod 2). Oblast určují pravidla
 podle názvu a označení dokumentu, třídy ČSN, technické komise, typu
 dokumentu a okruhů, jež editor zvolil při přijetí kandidáta. Dokument, jemuž
 pravidla oblast nepřiřadí, je v pracovní oblasti „Oblast dosud neurčena“,
-jež se veřejně nezobrazuje; k 26.11.2026 jich je 39.
+jež se veřejně nezobrazuje; k 28.11.2026 jich je 39.
 
 Přijatý kandidát dostane oblast ihned. Klíčová slova novým dokumentům
 doplní správce během, jenž stáhne deskriptory a třídy a odvodí klíčová
@@ -353,11 +368,11 @@ slova modelem (příloha A.2).
 Úvodní stránka aplikace uvádí zvlášť počet aktuálně platných, připravovaných
 a historických (zrušených nebo nahrazených) dokumentů; stránka dokumentu
 uvádí stav každé jeho verze a u zrušeného předpisu vazbu „je zrušen
-předpisem“. K 26.11.2026 má aktuální verze 1281 dokumentů stav účinný,
+předpisem“. K 28.11.2026 má aktuální verze 1363 dokumentů stav účinný,
 124 připravovaný (122 návrhů norem a dvě připravované aktualizace
-strategií), 25 zrušený a 2 nahrazený (počty zahrnují jazykové verze
-a slovenské dokumenty; veřejný katalog bez nich uvádí 825 platných,
-116 připravovaných a 26 historických).
+strategií), 1 vyhlášený, dosud neúčinný, 26 zrušený a 2 nahrazený (počty
+zahrnují jazykové verze a slovenské dokumenty; veřejný katalog bez nich
+uvádí 907 platných, 117 připravovaných a 27 historických).
 
 ### 5.2 Jak kontrola probíhá
 
@@ -387,8 +402,7 @@ po vydání; údaj „Datum účinnosti“ na stránce normy). Měsíční kontr
 vede u dokumentu jako další verzi ve stavu „vyhlášený, dosud neúčinný“
 s datem účinnosti. V den účinnosti se nové vydání stane aktuální verzí
 a dosavadní vydání „nahrazeným“. Proto se promítnutí stavů spouští
-1. den každého měsíce (plánovač, odstavec 9.2; do jeho zavedení ručně,
-příloha A.4). Nová norma, jež dosud nenabyla účinnosti, je do dne účinnosti
+1. den každého měsíce (plánovač, odstavec 5.4). Nová norma, jež dosud nenabyla účinnosti, je do dne účinnosti
 ve stavu „vyhlášený, dosud neúčinný“. Příklad: řada ČSN EN 13445 vydaná 01.12.2026 nabývá účinnosti 01.01.2027, ČSN EN IEC 60079-29-0 vydaná
 v listopadu 2026 nabývá účinnosti 01.12.2026.
 
@@ -432,7 +446,7 @@ Konsolidované znění je neúřední úplné znění aktu se všemi změnami; v
 je Úřad pro publikace EU, jenž je v databázi Cellar vede s datem, od něhož
 se použije. Databáze vede každé znění jako verzi dokumentu:
 
-* **Aktuální konsolidované znění** (k 26.11.2026 u CLP znění k 01.07.2026,
+* **Aktuální konsolidované znění** (k 28.11.2026 u CLP znění k 01.07.2026,
   u REACH k 22.06.2026) je aktuální verzí ve stavu „účinný“ a jeho text se
   zobrazuje na stránce dokumentu.
 * **Původní znění** a **starší konsolidovaná znění** jsou verze ve stavu
@@ -451,9 +465,25 @@ odstavec 7.
 
 ### 5.4 Plánovač a nouzový postup
 
-**Plánovač je třeba nainstalovat do konce prosince 2026.** Konfigurace je
-připravena v `deploy/scheduler/` (časovače systemd nebo crontab, příloha
-A.2), dosud není nainstalována (odstavec 9.2). Na plánovači závisí:
+Plánovač běží od 28.11.2026 v uživatelském cronu správce na serveru provozní
+verze (vm-nahyc.fel.zcu.cz, adresář `/home/prikryl/DEVEL/nahyc-h2db`):
+
+| Kdy | Běh (`src/tools/scheduled_harvest.sh …`) | Co dělá |
+|---|---|---|
+| každých 5 minut | `pending` | doplní a zveřejní nově přijaté dokumenty |
+| denně 1:15 | `daily` | konsolidovaná znění CLP a REACH, verze předpisů, doplnění neúplných dokumentů |
+| pondělí 3:30 | `weekly` | registry předpisů a návrhů, třídění fronty |
+| 2. den v měsíci 4:30 | `monthly` | normy, kanály a stránky úřadů, stav ČSN a STN, dostupnost zdrojů |
+| 3. den čtvrtletí 5:30 | `quarterly` | technická pravidla, metodiky, publikace |
+| 1. den v měsíci 0:30 | `states` | stavy dokumentů, přepnutí norem na nové vydání |
+
+Řádky crontabu jsou v `deploy/scheduler/h2db-harvest.crontab`.
+
+Každý běh zapisuje do `logs/harvest_RRRRMM.log` a běhy se nepřekrývají
+(zámek `.harvest.lock`). Běh `pending` každých 5 minut doplní a zveřejní nově
+přijaté dokumenty (odstavec 4.3); když nic nečeká, skončí hned a nic nezapíše.
+Na testovací verzi plánovač neběží: její databázi nahrazuje jednou týdně kopie
+provozní databáze. Na plánovači závisí:
 
 * přepnutí norem na vydání s pozdější účinností 1. den v měsíci (01.01.2027
   řada ČSN EN 13445 a ČSN EN 1717+A1, odstavec 5.2);
@@ -461,8 +491,9 @@ A.2), dosud není nainstalována (odstavec 9.2). Na plánovači závisí:
   nové konsolidované znění CLP a REACH (odstavec 5.3);
 * týdenní, měsíční a čtvrtletní sběr sledovaných zdrojů (odstavec 3).
 
-Nebude-li plánovač 01.01.2027 v provozu, provede správce **02.01.2027**
-v adresáři provozované aplikace (`/home/laborator/DEVEL/nahyc-h2db`) nouzový postup:
+Kdyby běh 1. den v měsíci neproběhl (výpadek serveru, chyba v záznamu běhu),
+provede správce v adresáři provozní verze aplikace (`/home/prikryl/DEVEL/nahyc-h2db` na serveru
+vm-nahyc.fel.zcu.cz) nouzový postup:
 
 ```
 .venv/bin/python src/tools/backup_db.py --reason before_states_20270102
@@ -475,8 +506,8 @@ v adresáři provozované aplikace (`/home/laborator/DEVEL/nahyc-h2db`) nouzov�
 Výsledek správce ověří na stránkách dokumentů CLP (`/dokument/es-1272-2008`,
 zobrazený text „konsolidované znění ke dni 01.01.2027“) a ČSN EN 13445-5
 (označení `ČSN EN 13445-5`). Totéž platí pro každý další 1. den v měsíci
-(normy) a pro den účinnosti dalšího konsolidovaného znění, dokud plánovač
-nebude nainstalován.
+(normy) a pro den účinnosti dalšího konsolidovaného znění, kdyby běh
+plánovače neproběhl.
 
 ## 6. Co se stane s novým, novelizovaným a zrušeným předpisem
 
@@ -504,7 +535,7 @@ Od 20.11.2026:
 
 Údaj se zapisuje při každém promítnutí výsledků kontrol do databáze, i když
 se stav dokumentu nezměnil, a datum se nikdy neposouvá zpět; od 26.11.2026
-jej posouvá i obnova konsolidovaného znění aktu EU (odstavec 5.3). K 26.11.2026 je datum kontroly uvedeno u 205 dokumentů (databáze Úřadu pro publikace
+jej posouvá i obnova konsolidovaného znění aktu EU (odstavec 5.3). K 28.11.2026 je datum kontroly uvedeno u 205 dokumentů (databáze Úřadu pro publikace
 EU 141, e-Sbírka 37, Věstník ÚNMZ 24, katalogy norem a seznamy
 harmonizovaných norem 3; 20.11.2026 to bylo 233 dokumentů, úbytek připadá
 převážně na vyřazené akty EU); ostatní, mezi nimi většina norem STN, nesou „dosud neověřeno“,
@@ -525,12 +556,12 @@ kontrol:
    aplikace, ověřuje, že každý z 90 řádků obou tabulek je dokumentem
    databáze, kandidátem ve frontě, nebo má uveden důvod, proč dokumentem
    není (například technické komise normalizačních organizací), a že žádný
-   dokument z tabulek z databáze nezmizel. K 26.11.2026 je beze změny
-   51 řádků v databázi, 31 ve frontě kandidátů a 8 řádků nejsou dokumenty.
+   dokument z tabulek z databáze nezmizel. K 28.11.2026 je 82 řádků
+   dokumentem databáze a 8 řádků nejsou dokumenty.
    Obdobně hlídá automatický test referenční seznam předpisů k obnovitelným
    palivům nebiologického původu (RFNBO), jejichž existenci a číslo jsme
    ověřili v databázi Úřadu pro publikace EU; pět chybějících aktů jsme
-   26.11.2026 zapsali do fronty kandidátů.
+   26.11.2026 zapsali do fronty kandidátů a editoři je 28.11.2026 přijali.
 2. **Uzávěr citací** — Předpisy citované v textech dokumentů databáze, jež
    databáze neobsahuje; nejčastěji citované se stávají kandidáty.
 3. **Porovnání s registry** — U směrnic EU seznam českých prováděcích
@@ -554,12 +585,11 @@ tabulky jich v databázi chybělo 27).
 ### 9.2 Odloženo, vyřešíme později
 
 Následující provozní otázky jsme odložili; do jejich vyřešení platí postup
-popsaný v odstavci 3.2 (kontroly spouští ručně správce).
+popsaný v odstavcích 3.2 a 5.4.
 
-1. **Plánovač kontrol** — Na kterém serveru a jakým mechanismem (časovač
-   systemd, nebo crontab) jej provozovat; kde bude databáze provozována po
-   skončení projektu. **Nainstalovat jej je třeba do konce prosince 2026**
-   (odstavec 5.4), jinak se 01.01.2027 nepřepnou normy ani znění CLP.
+1. **Provoz po skončení projektu** — Kde bude databáze a plánovač kontrol
+   (dnes uživatelský cron správce, odstavec 5.4) provozovány po skončení
+   projektu.
 2. **Datové soubory měněné běhy kontrol** — Běhy v adresáři provozované aplikace mění
    soubory pod správou verzí (záznam běhů, mezipaměti kontrol, přijaté
    kandidáty, při přejmenování normy na nové vydání i `data/manual_corrections.json`
@@ -572,10 +602,9 @@ popsaný v odstavci 3.2 (kontroly spouští ručně správce).
    vnitra datovou schránkou; e-Legislativa postupně nahrazuje VeKLEP)
    a **přístup k databázi TRIS** (oznamování technických předpisů).
 5. **Četnost kontroly stavu norem ČSN a STN** — V registru zdrojů je
-   vedena „na vyžádání“, připravený plánovač ji spouští měsíčně. Pro
-   přepnutí norem na nové vydání v den účinnosti je navíc připraveno
-   promítnutí stavů 1. den každého měsíce (`h2db-states-monthly.timer`);
-   bez plánovače je spouští správce ručně (příloha A.4).
+   vedena „na vyžádání“, plánovač ji spouští měsíčně. Pro přepnutí norem
+   na nové vydání v den účinnosti promítá plánovač stavy 1. den každého
+   měsíce (odstavec 5.4).
 6. **Ostatní zdroje za ochranou proti robotům** (EHK OSN, registr Rady EU,
    Slov-Lex) — Ponechat ruční kontrolu, nebo požádat provozovatele
    o přístup.
@@ -663,10 +692,10 @@ první zápis verzí).
 | `/admin/drafts` | připravované dokumenty a převod návrhu na vyhlášený předpis |
 | `/admin/audit-log` | záznam rozhodnutí |
 
-### A.4 Doporučený týdenní běh (do zavedení plánovače)
+### A.4 Ruční běh (kdyby plánovač neběžel)
 
 ```
-cd /home/laborator/DEVEL/nahyc-h2db
+cd /home/prikryl/DEVEL/nahyc-h2db
 .venv/bin/python src/tools/check_validity.py
 .venv/bin/python src/tools/backup_db.py --reason before_weekly_run
 .venv/bin/python src/tools/backfill_document_states.py --apply
@@ -674,10 +703,11 @@ cd /home/laborator/DEVEL/nahyc-h2db
 .venv/bin/python src/tools/harvest_sources.py --cadence weekly --apply
 .venv/bin/python src/tools/triage_candidates.py --apply
 .venv/bin/python src/tools/backfill_document_states.py --apply  # stavy a data kontrol
+.venv/bin/python src/tools/refresh_act_versions.py --apply --backup  # verze předpisů (e-Sbírka, Cellar)
 .venv/bin/python src/tools/check_records.py                 # kontrola záznamů, jen čte
 ```
 
-První den každého měsíce (do zavedení plánovače) navíc promítnutí stavů,
+První den každého měsíce navíc promítnutí stavů,
 aby se normy přepnuly na nové vydání v den jeho účinnosti (nejbližší 01.12.2026 a 01.01.2027):
 
 ```
@@ -687,10 +717,9 @@ aby se normy přepnuly na nové vydání v den jeho účinnosti (nejbližší 0
 ```
 
 Konsolidovaná znění CLP a REACH (odstavec 5.3) mohou nabýt účinnosti
-kterýkoli den; do zavedení plánovače spouští správce
-`refresh_eu_consolidations.py --apply` alespoň týdně a vždy v den účinnosti
-znění, jež suchý běh hlásí jako připravené (nejbližší CLP 01.01.2027,
-nouzový postup v odstavci 5.4).
+kterýkoli den; plánovač je obnovuje denně. Kdyby neběžel, spouští správce
+`refresh_eu_consolidations.py --apply` vždy v den účinnosti znění, jež suchý
+běh hlásí jako připravené (nejbližší CLP 01.01.2027, odstavec 5.4).
 
 Související dokumenty: `doc/DATABASE_SCOPE.md` (rozsah, stavy, četnost),
 `doc/CITATION_CLOSURE.md` (uzávěr citací), `doc/DATA_SOURCES.md` (registr

@@ -42,21 +42,23 @@ poslední kontroly). Ručně jej lze spustit i nanečisto (`--dry-run`).
   na další pětiminutový krok. Denní běh (`daily`) doplňuje i ostatní neúplné dokumenty.
 * `h2db-harvest.crontab` — tytéž běhy jako řádky crontabu (varianta bez systemd).
 
-**Plánovač je třeba nainstalovat do konce prosince 2026.** Závisí na něm
-přepnutí norem ČSN EN 13445 a ČSN EN 1717+A1 na vydání 12/2026 a přechod
-nařízení CLP na konsolidované znění k 01.01.2027 (obojí 01.01.2027). Nebude-li
-nainstalován, je třeba 1. nebo 02.01.2027 v hlavním stromu ručně spustit
-(nouzový postup, `doc/PROVOZ.md`, odstavec 5.4):
+**Plánovač běží od 28.11.2026 v uživatelském cronu správce** na serveru provozní
+verze (vm-nahyc.fel.zcu.cz, adresář `/home/prikryl/DEVEL/nahyc-h2db`), s řádky
+z `h2db-harvest.crontab`. Časovače systemd zůstávají jen jako návrh. Na testovací
+verzi plánovač neběží: její databázi nahrazuje jednou týdně kopie provozní
+databáze. Kdyby běh 1. den v měsíci neproběhl, provede správce v hlavním stromu
+provozní verze ruční běh (`doc/PROVOZ.md`, odstavec 5.4):
 
-    .venv/bin/python src/tools/backup_db.py --reason before_states_20270101
+    .venv/bin/python src/tools/backup_db.py --reason before_states_manual
     .venv/bin/python src/tools/backfill_document_states.py --apply
     .venv/bin/python src/tools/refresh_eu_consolidations.py --apply
 
-Instalace (až po rozhodnutí):
+Instalace časovačů systemd (varianta, dosud nepoužitá):
 
     sudo cp deploy/scheduler/h2db-harvest@.service deploy/scheduler/h2db-harvest-*.timer deploy/scheduler/h2db-states-monthly.timer deploy/scheduler/h2db-consolidations-daily.timer deploy/scheduler/h2db-pending.timer /etc/systemd/system/
     sudo systemctl daemon-reload
     sudo systemctl enable --now h2db-harvest-weekly.timer h2db-harvest-monthly.timer h2db-harvest-quarterly.timer h2db-states-monthly.timer h2db-consolidations-daily.timer h2db-pending.timer
     systemctl list-timers 'h2db-*'
 
-nebo `crontab -e` a vložit řádky z `h2db-harvest.crontab`.
+nebo, jako na provozní verzi, `crontab -e` uživatele, který aplikaci udržuje,
+a vložit řádky z `h2db-harvest.crontab`.

@@ -6,6 +6,13 @@ přidáváme po každém dokončeném kroku.
 
 ## 28.11.2026
 
+- **Plánovač kontrol v provozu.** Na serveru provozní verze běží od 28.11.2026 pravidelné kontroly
+  v uživatelském cronu správce: každých 5 minut doplnění a zveřejnění nově přijatých dokumentů, denně
+  konsolidovaná znění a verze předpisů, týdně, měsíčně a čtvrtletně sběr sledovaných zdrojů a první den
+  v měsíci stavy dokumentů (`deploy/scheduler/h2db-harvest.crontab`). Dokumenty přijaté z fronty jsme dávkou
+  doplnili o klíčová slova, podtyp aktu EU a vazby a databázi znovu přenesli do provozní verze.
+  Po úpravách popisů a sloučení PR #52 a #53 jsme provozní verzi aktualizovali a databázi přenesli
+  ještě jednou; od té doby editoři upravují záznamy jen v provozní verzi.
 - **Jazyk popisu dokumentu (PR #53).** Editor píše popis v jazyce dokumentu, anglický dokument tedy dostane anglický popis;
   u anglické verze aktu, který má v databázi i českou verzi, převezme smysl jejího popisu (`doc/PROVOZ.md`,
   odstavec 4.6).
@@ -27,6 +34,19 @@ přidáváme po každém dokončeném kroku.
   vzoru, jímž bereme popis z úvodního ustanovení (oznamovací věta a nadpis části na konci ustanovení).
   Nový dokument se veřejně zobrazí až po doplnění: do té doby ho vidí jen přihlášení editoři a plánovač
   ho každých 5 minut doplní a zveřejní.
+- **Přenos do provozní verze a podklady pro MPO ke stavu 28.11.2026 (PR #54).** Obsah databáze jsme přenesli do provozní
+  verze aplikace na adrese <https://nahyc.fel.zcu.cz/h2db/>; testovací verze slouží dál k vývoji. Vypořádání
+  připomínek, provozní dokument a návrh průvodního e-mailu uvádějí stav k 28.11.2026 a adresu provozní verze,
+  termín jednání nechávají na MPO a editorské účty nabízejí na žádost MPO. Provozní verzi jsme proti vypořádání
+  ověřili (`doc/MPO_OVERENI_WEBU.md`, odstavec 5) a přílohy DOCX a PDF vygenerovali znovu.
+- **Všichni kandidáti z tabulek MPO a CDV a z porovnání RFNBO přijati.** Editoři potvrdili přijetí všech
+  54 kandidátů z tabulek MPO a CDV, pěti kandidátů z porovnání pokrytí tématu RFNBO a tří dalších předpisů
+  (108/2011 Sb., 345/2002 Sb., 586/1992 Sb.).
+- **Úplné údaje u nově přijatých dokumentů (issue #49).** Dvanáct dokumentů přijatých 27. a 28.11.2026 jsme
+  doplnili o plný text (11 dokumentů, norma ČSN EN IEC 60079-29-0 má jen metadata), popis z úvodního
+  ustanovení (9 předpisů) nebo zkontrolované přibližné shrnutí (2 předpisy), vydání a platnost verze
+  a pole „Platnost od“.
+  Doplnění dnes dělá dávka z PR #50.
 
 ## 27.11.2026
 
