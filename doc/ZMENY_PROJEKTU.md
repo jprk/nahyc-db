@@ -6,6 +6,11 @@ přidáváme po každém dokončeném kroku.
 
 ## 28.11.2026
 
+- **Přenos do provozní verze a podklady pro MPO ke stavu 28.11.2026.** Obsah databáze jsme přenesli do provozní
+  verze aplikace na adrese <https://nahyc.fel.zcu.cz/h2db/>; testovací verze slouží dál k vývoji. Vypořádání
+  připomínek, provozní dokument a návrh průvodního e-mailu uvádějí stav k 28.11.2026 a adresu provozní verze,
+  termín jednání nechávají na MPO a editorské účty nabízejí na žádost MPO. Provozní verzi jsme proti vypořádání
+  ověřili (`doc/MPO_OVERENI_WEBU.md`, odstavec 5) a přílohy DOCX a PDF vygenerovali znovu.
 - **Všichni kandidáti z tabulek MPO a CDV a z porovnání RFNBO přijati.** Editoři potvrdili přijetí všech
   54 kandidátů z tabulek MPO a CDV, pěti kandidátů z porovnání pokrytí tématu RFNBO a tří dalších předpisů
   (108/2011 Sb., 345/2002 Sb., 586/1992 Sb.).

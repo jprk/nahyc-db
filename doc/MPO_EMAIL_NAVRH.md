@@ -3,13 +3,13 @@
 > Historie dokumentu:  
 > 2026-11-19 jprk Návrh první verze  
 > 2026-11-21 jprk Sladěno se stavem po nasazení 20.11.2026 (strategie, fronta kandidátů, připravované předpisy)  
-> 2026-11-26 jprk Sladěno se stavem po nasazení 26.11.2026 (kontrola záznamů, klíčová slova, oblasti, RFNBO)
+> 2026-11-26 jprk Sladěno se stavem po nasazení 26.11.2026 (kontrola záznamů, klíčová slova, oblasti, RFNBO)  
+> 2026-11-28 jprk Sladěno se stavem k 28.11.2026 (přijatí kandidáti, popisy a verze předpisů, adresa provozní verze, termín jednání podle MPO)
 
 Návrh e-mailu, jímž odešleme Ing. Petru Mervartovi (MPO) vypořádání
-připomínek k výsledku V01. Odeslání plánujeme do 27.11.2026; úpravy jsme
-do veřejné verze aplikace nasadili 20. a 26.11.2026 (`doc/MPO_VYPORADANI.md`,
-odstavec 6) a veřejnou verzi jsme proti vypořádání naposledy ověřili
-26.11.2026 (`doc/MPO_OVERENI_WEBU.md`). Termín jednání necháváme na MPO; editorské účty
+připomínek k výsledku V01. Odeslání plánujeme po 28.11.2026, kdy jsme obsah databáze přenesli
+do provozní verze aplikace (`doc/MPO_VYPORADANI.md`, odstavec 6); provozní
+verzi jsme proti vypořádání ověřili 28.11.2026 (`doc/MPO_OVERENI_WEBU.md`). Termín jednání necháváme na MPO; editorské účty
 založíme na žádost MPO podle jména a e-mailu zájemce.
 
 **Komu:** Ing. Petr Mervart (petr.mervart@mpo.gov.cz)  
@@ -37,10 +37,11 @@ Připomínky považujeme za oprávněné. Stručně ke stavu:
 
 * Duplicitní záznamy jsou odstraněny, každý předpis je ve výsledcích
   vyhledávání zobrazen jedním řádkem se štítky jazykových verzí a dotaz
-  „RFNBO“ nyní najde 12 dokumentů, každý jednou: akty v přenesené
-  pravomoci, směrnice o obnovitelných zdrojích a další akty EU, české
-  zákony, jež pojem používají, a strategie. Akty k RFNBO, jež v databázi
-  chyběly, jsme zapsali do fronty kandidátů.
+  „RFNBO“ nyní najde 18 dokumentů, každý jednou: akty v přenesené
+  pravomoci, směrnice o obnovitelných zdrojích, rozhodnutí o uznání
+  certifikačních režimů a další akty EU, české předpisy, jež pojem
+  používají, a strategie. Akty k RFNBO, jež v databázi chyběly, jsme
+  doplnili.
 * Odpovědné instituce jsme opravili (zákony o dráhách mají Ministerstvo
   dopravy, slovenské předpisy slovenské orgány), zastaralá hláška
   a interní poznámky z vývoje jsou z veřejných popisů odstraněny a akty
@@ -51,14 +52,16 @@ Připomínky považujeme za oprávněné. Stručně ke stavu:
   a akty EU, jež s vodíkovými technologiemi nesouvisejí, vyřadili. Dokumenty
   nově nesou klíčová slova (u aktů EU deskriptory EuroVoc, u norem třídník
   ICS) a filtr oblastí nabízí 29 českých oblastí místo kategorií převzatých
-  z podkladových rešerší.
+  z podkladových rešerší. Předpisy mají popis převzatý doslova z úvodního
+  ustanovení jejich textu a u verzí předpisu uvádíme, které znění to je
+  a od kdy je účinné, s odkazem do e-Sbírky nebo EUR-Lexu.
 * Obě tabulky předpisů, jež kolegyně zpracovaly, jsme porovnali s databází
   řádek po řádku. Chybějící předpisy, včetně vyhlášek Energetického
-  regulačního úřadu a předpisů báňské bezpečnosti, jsou zapsány ve frontě
-  kandidátů a navrženy k přijetí; do veřejného katalogu přibudou, jakmile
-  přijetí potvrdí editoři (do 11.12.2026). Tabulky jsme převzali jako
+  regulačního úřadu a předpisů báňské bezpečnosti, jsme do databáze
+  doplnili; z 90 řádků obou tabulek je 82 dokumentem databáze a zbylých 8
+  označuje technické komise, jimž se vypořádání věnuje zvlášť. Tabulky
+  jsme převzali jako
   referenční soubor, jehož pokrytí hlídá automatický test.
- 
 * Kategorii „Strategie“ jsme podle Vašeho návrhu zavedli a doplnili o další
   národní a evropské strategie; obsahuje 32 dokumentů a seznam doplněných
   je v příloze A vypořádání.
@@ -69,8 +72,8 @@ Připomínky považujeme za oprávněné. Stručně ke stavu:
   byl jeho stav naposledy ověřen. Kontroly zatím spouštíme ručně;
   pravidelné automatické spouštění zavedeme do konce roku.
 
-Úpravy jsou nasazeny ve veřejné verzi aplikace (naposledy 26.11.2026)
-na adrese https://nahyc.fd.cvut.cz/h2db/. Co ještě zbývá a v jakých termínech, uvádí
+Úpravy jsou nasazeny v provozní verzi aplikace na adrese
+https://nahyc.fel.zcu.cz/h2db/ (stav k 28.11.2026). Co ještě zbývá a v jakých termínech, uvádí
 odstavec 6 vypořádání; opětovné předání výsledku V01 navrhujeme na 22.12.2026.
 
 Rád bych vypořádání s Vámi a s kolegyněmi projednal, online nebo osobně.
