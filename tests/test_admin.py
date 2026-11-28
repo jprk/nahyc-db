@@ -143,6 +143,28 @@ class AdminReviewWorkflowTestCase(unittest.TestCase):
         return self.client.post("/admin/login", data={"username": username, "password": password},
                                  follow_redirects=True)
 
+    def test_login_returns_to_the_page_asked_for(self):
+        """A link to the edit page of a document (issue #37) leads there after the login,
+        under the prefix the application is mounted at; no other host is accepted."""
+        with self.client.session_transaction() as sess:
+            sess.clear()
+        edit = f"/admin/review/{self.document_id}/edit"
+        resp = self.client.get(edit)
+        self.assertEqual(resp.status_code, 302)
+        login_page = self.client.get(resp.headers["Location"]).get_data(as_text=True)
+        self.assertIn(f'action="/admin/login?next=%2Fadmin%2Freview%2F{self.document_id}%2Fedit"', login_page)
+        resp = self.client.post(f"/admin/login?next={edit}", data={"username": "alice", "password": self.ALICE_PASSWORD},
+                                environ_overrides={"SCRIPT_NAME": "/h2db"})
+        self.assertEqual(resp.headers["Location"], f"/h2db{edit}")
+        for foreign in ("//example.com/x", "https://example.com/x"):
+            with self.client.session_transaction() as sess:
+                sess.clear()
+            resp = self.client.post(f"/admin/login?next={foreign}",
+                                    data={"username": "alice", "password": self.ALICE_PASSWORD})
+            self.assertEqual(resp.headers["Location"], "/admin/review")
+        with self.client.session_transaction() as sess:
+            sess.clear()
+
     def test_full_propose_and_confirm_workflow(self):
         self._assert_test_database()
 
