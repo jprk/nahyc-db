@@ -21,7 +21,10 @@
 #           in effect made current on its day, its text downloaded from Cellar and cleaned;
 #           a backup is taken only when the database is to change (CLP 1. 1. 2027);
 #           then the versions of the other Czech and EU acts (refresh_act_versions.py,
-#           issue #38): e-Sbírka and Cellar, a version in effect added with its text
+#           issue #38): e-Sbírka and Cellar, a version in effect added with its text;
+#           then the documents of the candidates accepted that day are completed
+#           (complete_documents.py, issue #49): text, description, versions, keywords,
+#           relations; a backup is taken only when there is something to complete
 #
 # Runs one at a time (flock on .harvest.lock, waiting up to 2 hours), logs to
 # logs/harvest_YYYYMM.log of the working tree. Exit status 1 when an adapter failed
@@ -51,6 +54,8 @@ if [ "$CADENCE" = daily ]; then
     "$PY" src/tools/refresh_eu_consolidations.py $APPLY ${APPLY:+--backup} || status=1
     # versions of the other Czech and EU acts (issue #38); the same backup rule
     "$PY" src/tools/refresh_act_versions.py $APPLY ${APPLY:+--backup} || status=1
+    # documents of the candidates accepted since the last run (issue #49); backs up itself when needed
+    "$PY" src/tools/complete_documents.py $APPLY || status=1
     echo "=== $(date -Is) $CADENCE finished, status $status"
     exit $status
 fi

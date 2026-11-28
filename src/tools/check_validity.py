@@ -19,7 +19,7 @@ per key, with the date of the check); a later run checks only what is not in the
 cache or is older than --max-age days. data/citation_closure_candidates.csv gets
 the status, the end date and the repealing acts as extra columns.
 
-Usage: .venv/bin/python src/tools/check_validity.py [--env-file FILE] [--max-age DAYS] [--limit N]
+Usage: .venv/bin/python src/tools/check_validity.py [--env-file FILE] [--max-age DAYS] [--limit N] [--no-sheet]
 """
 import argparse
 import csv
@@ -232,6 +232,8 @@ def main(argv=None):
     parser.add_argument("--env-file", default=None)
     parser.add_argument("--max-age", type=int, default=30, help="recheck cache entries older than this (days)")
     parser.add_argument("--limit", type=int, default=None, help="check at most N keys (a trial run)")
+    parser.add_argument("--no-sheet", action="store_true",
+                        help="leave data/citation_closure_candidates.csv as it is (a tracked file; complete_documents.py)")
     args = parser.parse_args(argv)
     today = datetime.date.today().isoformat()
     documents, texts, _database = cc.load_from_database(args.env_file)
@@ -248,7 +250,8 @@ def main(argv=None):
         cache[key] = {**entry, "checked_at": today}
     CACHE_PATH.write_text(json.dumps(dict(sorted(cache.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"checked {len(todo)} acts ({len(eu)} EU, {len(cz)} CZ); cache: {len(cache)} entries")
-    print(f"candidates sheet updated: {update_candidates(cache)} rows")
+    if not args.no_sheet:
+        print(f"candidates sheet updated: {update_candidates(cache)} rows")
 
 
 if __name__ == "__main__":

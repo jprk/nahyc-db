@@ -25,8 +25,9 @@ _FIRST = {
     "EN": re.compile(r"^(Article\s+1|§\s*1)\s*$", re.M),
 }
 _SECOND = {
-    "CS": re.compile(r"^(§\s*2|Článek\s+2|Čl\.\s*2|ČÁST\s+DRUHÁ|HLAVA\s+II)\s*$", re.M),
-    "SK": re.compile(r"^(§\s*2|Článok\s+2|Čl\.\s*2|DRUHÁ\s+ČASŤ|HLAVA\s+II)\s*$", re.M),
+    # a § 1 placed before the first part ("úvodní ustanovení") ends at its heading (586/1992 Sb.)
+    "CS": re.compile(r"^(§\s*2|Článek\s+2|Čl\.\s*2|ČÁST\s+(PRVNÍ|DRUHÁ)|HLAVA\s+(I|II))\s*$", re.M),
+    "SK": re.compile(r"^(§\s*2|Článok\s+2|Čl\.\s*2|(PRVÁ|DRUHÁ)\s+ČASŤ|HLAVA\s+(I|II))\s*$", re.M),
     "EN": re.compile(r"^(Article\s+2|§\s*2|CHAPTER\s+II)\s*$", re.M),
 }
 # a heading that names the subject matter of the act
@@ -43,6 +44,8 @@ AMENDING = re.compile(r"\bse\s+mění\s+takto\b|\bsa\s+mení\s+a\s+dopĺňa\s+ta
                       r"\bis\s+amended\s+as\s+follows\b|\bare\s+amended\s+as\s+follows\b|"
                       r"\bse\s+nahrazuj[eí]\b|\bse\s+mění\s+v\s+souladu\s+s\s+přílohou\b|\bsa\s+nahrádza(jú)?\b|"
                       r"\bis\s+replaced\s+by\b|\bare\s+replaced\s+by\b", re.I)
+# a notification under the technical-regulations directive, not a subject (345/2002 Sb., § 1)
+NOTIFICATION_ONLY = re.compile(r"\b(byl[aoy]?|bol[aoy]?)\s+oznámen\w*\s+v\s+súlade|\b(byl[aoy]?)\s+oznámen\w*\s+v\s+souladu", re.I)
 TRANSPOSITION_ONLY = re.compile(r"\b(zapracovává|zapracúva|transponuje|preberá)\b", re.I)
 DEFINITIONS = re.compile(r"^(Definice|Definície|Definitions|Pojmy|(Vymezení|Vymedzenie|Výklad)(\s+\w+)?\s+(pojmů|pojmov)|"
                          r"(Základní|Základné)\s+pojmy)\s*$", re.I)
@@ -108,6 +111,8 @@ def opening_provision(text, language="CS"):
         reason = "první ustanovení vymezuje pojmy"
     elif AMENDING.search(body[:400]):
         reason = "novela: ustanovení jen mění jiný předpis"
+    elif NOTIFICATION_ONLY.search(body) and not SUBJECT_VERBS.search(body):
+        reason = "ustanovení je jen oznámení podle směrnice o technických předpisech"
     elif TRANSPOSITION_ONLY.search(body) and not SUBJECT_VERBS.search(body) and len(body) < 600:
         reason = "ustanovení jen vyjmenovává transponované předpisy EU"
     elif (heading and not SUBJECT_HEADINGS.match(heading) and not _PURPOSE_HEADINGS.match(heading)

@@ -116,3 +116,5 @@ Tento adresář obsahuje automatizované testy (unittest, stdlib — bez závisl
 **Doplněno 2026-11-27 (větev `feature/plne-texty-predpisu`)**: `test_state_paths.py` — `state_paths.py --seed` doplní chybějící stavový soubor a existující nepřepíše.
 
 **Doplněno 2026-11-27 (větev `feature/smernice-2010-75`)**: `test_build_unified_db.py` — přejmenování z opravy se zdrojem v klíči mění jen záznam a vazby toho zdroje; vazby IMPLEMENTS na směrnici 2010/75/EU zůstávají, NATIONAL_EQUIVALENT 201/2012 Sb. vede na (EU) 2013/732 [SK].
+
+**Doplněno 2026-11-28 (issue #49, `doc/DOPLNENI_DOKUMENTU.md`)**: `test_complete_documents.py` — NOVÝ soubor: konec ustanovení před nadpisem první části (586/1992 Sb.) a oznamovací věta, jež nepopisuje předmět (345/2002 Sb.); poznámka o zapracování předpisů EU (každý řádek jeden akt, novelizující akty a poznámka „1a)“ se neberou), vazba jen na české znění aktu v databázi, `ADOPTS` mezi normami a jen nové vazby; co dokumentu přijatého kandidáta chybí a pořadí kroků dávky.
