@@ -6,10 +6,10 @@ přidáváme po každém dokončeném kroku.
 
 ## 28.11.2026
 
-- **Jazyk popisu dokumentu.** Editor píše popis v jazyce dokumentu, anglický dokument tedy dostane anglický popis;
+- **Jazyk popisu dokumentu (PR #53).** Editor píše popis v jazyce dokumentu, anglický dokument tedy dostane anglický popis;
   u anglické verze aktu, který má v databázi i českou verzi, převezme smysl jejího popisu (`doc/PROVOZ.md`,
   odstavec 4.6).
-- **Přihlášení vrací editora na stránku, kterou otevřel.** Odkaz na editaci dokumentu vedl nepřihlášeného editora
+- **Přihlášení vrací editora na stránku, kterou otevřel (PR #53).** Odkaz na editaci dokumentu vedl nepřihlášeného editora
   po přihlášení do seznamu „Ke kontrole“: formulář přihlášení nepředal adresu, na kterou se má vrátit, a adrese
   chyběla předpona `/h2db`. Nyní editor po přihlášení skončí na editaci dokumentu (issue #39).
 - **Vazby přijatých kandidátů přežijí přestavbu databáze (issue #47, PR #52).** Přijetí kandidáta zakládalo vazby
