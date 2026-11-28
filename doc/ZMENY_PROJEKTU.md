@@ -34,7 +34,7 @@ přidáváme po každém dokončeném kroku.
   vzoru, jímž bereme popis z úvodního ustanovení (oznamovací věta a nadpis části na konci ustanovení).
   Nový dokument se veřejně zobrazí až po doplnění: do té doby ho vidí jen přihlášení editoři a plánovač
   ho každých 5 minut doplní a zveřejní.
-- **Přenos do provozní verze a podklady pro MPO ke stavu 28.11.2026.** Obsah databáze jsme přenesli do provozní
+- **Přenos do provozní verze a podklady pro MPO ke stavu 28.11.2026 (PR #54).** Obsah databáze jsme přenesli do provozní
   verze aplikace na adrese <https://nahyc.fel.zcu.cz/h2db/>; testovací verze slouží dál k vývoji. Vypořádání
   připomínek, provozní dokument a návrh průvodního e-mailu uvádějí stav k 28.11.2026 a adresu provozní verze,
   termín jednání nechávají na MPO a editorské účty nabízejí na žádost MPO. Provozní verzi jsme proti vypořádání
