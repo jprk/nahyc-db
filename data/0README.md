@@ -42,6 +42,7 @@ Tento adresář slouží pro ukládání surových a předzpracovaných dat pro 
 * `validity_cache.json` — mezipaměť `src/tools/check_validity.py`: pro klíč předpisu (`CZ:N/RRRR`, `EU:RRRR/N`) stav (`účinný` / `dosud neúčinný` / `zrušený` / `nezjištěno`), konec účinnosti, zrušující předpisy, zdroj a datum kontroly.
 * `document_relations_validity.json` — vazby `REPEALS` (předpis, který zrušil → zrušený dokument) z kontroly platnosti; zapisuje `src/tools/backfill_document_states.py`, čte `load_document_relations.py`.
 * `accepted_candidates.json` — kandidáti přijatí na `/admin/candidates` (druhým editorem potvrzení), ve tvaru záznamů pipeline, klíčovaní klíčem kandidáta; zapisuje `app/candidates_admin.py`, čtou `build_unified_db.py` a `fetch_fulltext.py`.
+* `document_relations_editor.json` — vazby, které vytvořili editoři: `ENACTED_AS` (připravovaný dokument → vyhlášený předpis, `src/tools/state_changes.py`), `TRANSLATION_OF`, `AMENDS` a `REPEALS` z přijetí kandidáta (`app/candidates_admin.py`; `AMENDS`/`REPEALS` od 2026-11-28, issue #47). Pojmenované označením, nebo `url-<hash>` adresy; čte `load_document_relations.py`. Stavový soubor (`H2DB_STATE_DIR`).
 
 ## Tabulky předpisů MPO a CDV (od 2026-11-19, viz `doc/MPO_TABULKY.md`)
 

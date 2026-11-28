@@ -12,7 +12,7 @@ act with an amendment attached, an excluded finding and a finding of a document
 the database already has (neither reaches the queue).
 
 Fixtures (two editors, candidates with the keys in KEYS) are created in, and
-removed from, the TEST database; data/accepted_candidates.json is restored."""
+removed from, the TEST database; data/accepted_candidates.json and data/document_relations_editor.json are restored."""
 import pathlib
 import re
 import sys
@@ -29,6 +29,8 @@ from harvest import Finding  # noqa: E402
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 ACCEPTED = REPO_ROOT / "data" / "accepted_candidates.json"
+# the acceptance writes its AMENDS relation here too (issue #47)
+EDITOR_RELATIONS = REPO_ROOT / "data" / "document_relations_editor.json"
 SEEN = "2026-11-05T10:00:00+00:00"
 DRAFT_KEY = "DRAFT-CZ:psp:E2ETEST-9999"
 DRAFT_TITLE = "E2ETEST Vládní návrh zákona, kterým se mění zákon o vodíkových plnicích stanicích"
@@ -69,6 +71,7 @@ class HarvestQueueTestCase(BrowserTestCase):
     @classmethod
     def setUpClass(cls):
         cls.saved_accepted = ACCEPTED.read_text(encoding="utf-8") if ACCEPTED.exists() else None
+        cls.saved_relations = EDITOR_RELATIONS.read_text(encoding="utf-8") if EDITOR_RELATIONS.exists() else None
         cls.db = database_connection()
         with cls.db.cursor() as cur:
             candidates.ensure_schema(cur)
@@ -112,10 +115,11 @@ class HarvestQueueTestCase(BrowserTestCase):
         if getattr(cls, "db", None):
             cls.cleanup()
             cls.db.close()
-        if cls.saved_accepted is None:
-            ACCEPTED.unlink(missing_ok=True)
-        else:
-            ACCEPTED.write_text(cls.saved_accepted, encoding="utf-8")
+        for path, saved in ((ACCEPTED, cls.saved_accepted), (EDITOR_RELATIONS, cls.saved_relations)):
+            if saved is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_text(saved, encoding="utf-8")
         super().tearDownClass()
 
     def login(self, page, username):
