@@ -1,9 +1,12 @@
 """The registry of monitored sources, data/monitored_sources.json (doc/DATA_SOURCES.md).
 
 Reading and writing keep the file's hand-made layout (one field per line, `access`
-on one line, a blank line before an entry that starts a new group), so that a
-script updating a field — check_sources.py writing `verified_at` — changes only
-that line in the diff. validate() checks the values against the vocabulary that
+on one line, a blank line before an entry that starts a new group), so that an edit
+changes only its line in the diff. The registry is configuration kept in git: no
+run writes it. The day a source was last verified by check_sources.py goes to the
+state file data/source_verification.json (state_paths.py); the registry keeps the
+day recorded in git (when the entry was added or corrected, or by an earlier check).
+load() shows the later of the two. validate() checks the values against the vocabulary that
 doc/DATA_SOURCES.md (odstavce 2 a 4.2) describes; select() picks the sources of a
 run of harvest_sources.py.
 """
@@ -11,8 +14,11 @@ import json
 import pathlib
 import re
 
+import state_paths
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 REGISTRY_PATH = REPO_ROOT / "data" / "monitored_sources.json"
+VERIFICATION_PATH = state_paths.data_file("source_verification.json")
 
 FIELDS = ("id", "name", "category", "jurisdiction", "url", "access", "status", "screener", "cadence",
           "priority", "role", "signal", "stage", "adds", "constraints", "verified_at")
@@ -31,12 +37,35 @@ STAGES = ("E1", "E2", "E3", "E4", "E5", "E6", "manual")
 NOT_HARVESTED = ("prohibited", "rejected")
 
 
-def load(path=None):
-    """(entries, group_starts): the entries in file order and the ids that start a group."""
+def load(path=None, verification_path=None):
+    """(entries, group_starts): the entries in file order and the ids that start a group.
+    `verified_at` of an entry is the later of the registry's and the state file's
+    (data/source_verification.json; read for the default registry, or when given)."""
     text = pathlib.Path(path or REGISTRY_PATH).read_text(encoding="utf-8")
     entries = json.loads(text)
     group_starts = set(re.findall(r'\n\n\s*\{\s*\n\s*"id":\s*"([^"]+)"', text))
+    if path is None or verification_path is not None:
+        verified = load_verification(verification_path)
+        for entry in entries:
+            day = verified.get(entry["id"])
+            # null: a source in use by the pipeline, verified by running — kept as it is
+            if day and entry.get("verified_at") is not None and day > entry["verified_at"]:
+                entry["verified_at"] = day
     return entries, group_starts
+
+
+def load_verification(path=None):
+    """{source id: the day check_sources.py last verified it}."""
+    path = pathlib.Path(path or VERIFICATION_PATH)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def save_verification(days, path=None):
+    """Adds `days` {source id: ISO day} to the state file (one line per source)."""
+    path = pathlib.Path(path or VERIFICATION_PATH)
+    merged = {**load_verification(path), **days}
+    lines = [f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(merged.items())]
+    path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
 
 
 def _value(v):

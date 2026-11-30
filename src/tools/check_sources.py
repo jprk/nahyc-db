@@ -12,10 +12,11 @@ answering a request without parameters), `server_error` (5xx) or `unreachable`
 their robots.txt forbids it; address templates are not checked).
 
 Every source checked is logged in data/source_checks.jsonl (kind `availability`).
-With --apply, `verified_at` of a source whose verdict is `ok` or `as_expected` is
-set to today; a source with `verified_at: null` (in use by the pipeline, verified
-by running) keeps it. Nothing else in the registry changes: a moved or broken
-address is reported for a person to correct.
+With --apply, the day of a source whose verdict is `ok` or `as_expected` goes to
+the state file data/source_verification.json (source_registry.py; the registry
+itself, kept in git, is not written); a source with `verified_at: null` (in use by
+the pipeline, verified by running) keeps it. A moved or broken address is reported
+for a person to correct in the registry.
 
 Usage: .venv/bin/python src/tools/check_sources.py [--source ID ...] [--apply]
 """
@@ -129,7 +130,7 @@ def check(entries, fetch, *, apply, today=None, log_path=None, out=print):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--source", action="append", help="source id (repeatable); all sources without it")
-    parser.add_argument("--apply", action="store_true", help="update verified_at in the registry")
+    parser.add_argument("--apply", action="store_true", help="record the day of verification (state file)")
     args = parser.parse_args(argv)
     entries, groups = source_registry.load()
     try:
@@ -140,8 +141,11 @@ def main(argv=None):
     counts = collections.Counter(verdicts.values())
     print(", ".join(f"{n} {v}" for v, n in counts.most_common()))
     if args.apply:
-        source_registry.save(entries, groups)
-        print("verified_at updated in", source_registry.REGISTRY_PATH)
+        today = datetime.date.today().isoformat()
+        days = {e["id"]: today for e in selected if verdicts.get(e["id"]) in ("ok", "as_expected")
+                and e["verified_at"] is not None}
+        source_registry.save_verification(days)
+        print(f"day of verification recorded for {len(days)} sources in", source_registry.VERIFICATION_PATH)
     return 1 if counts["broken"] or counts["endpoint_problem"] else 0
 
 
