@@ -77,7 +77,9 @@ a `needs_work` mají zdroje sloužící k dohledání na vyžádání a podklady
 Pole `verified_at` nese datum, kdy byla adresa naposledy ověřena živě.
 Den, kdy ji ověřila kontrola dostupnosti, se od 29.11.2026 zapisuje do
 stavového souboru `data/source_verification.json`, ne do registru, který je
-konfigurací v Gitu; registr ukazuje pozdější z obou dat (`source_registry.py`).
+konfigurací v Gitu. V registru zůstává datum zapsané v Gitu (při přidání
+nebo opravě zdroje, případně z dřívějších kontrol); nástroje pracují
+s pozdějším z obou dat (`source_registry.py`).
 Hodnota `null` znamená, že zdroj je v aktivním používání pipeline, a jeho
 dostupnost tedy ověřuje provoz sám; u nově navržených zdrojů je datum
 vyplněno vždy. Jedinou výjimkou je adresa kanálu RSS u ERÚ, převzatá

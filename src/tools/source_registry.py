@@ -4,8 +4,9 @@ Reading and writing keep the file's hand-made layout (one field per line, `acces
 on one line, a blank line before an entry that starts a new group), so that an edit
 changes only its line in the diff. The registry is configuration kept in git: no
 run writes it. The day a source was last verified by check_sources.py goes to the
-state file data/source_verification.json (state_paths.py; the registry's own
-`verified_at` is the day a person verified it); load() shows the later of the two. validate() checks the values against the vocabulary that
+state file data/source_verification.json (state_paths.py); the registry keeps the
+day recorded in git (when the entry was added or corrected, or by an earlier check).
+load() shows the later of the two. validate() checks the values against the vocabulary that
 doc/DATA_SOURCES.md (odstavce 2 a 4.2) describes; select() picks the sources of a
 run of harvest_sources.py.
 """
