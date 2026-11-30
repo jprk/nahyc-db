@@ -4,6 +4,13 @@ Krátké záznamy o tom, co jsme v databázi a aplikaci změnili, v pořadí od 
 pro zprávy MPO a TAČR. Každý záznam uvádí datum, co jsme udělali a kde je podrobný popis. Záznam
 přidáváme po každém dokončeném kroku.
 
+## 30.11.2026
+
+- **Stručné vypořádání a prezentace pro MPO.** Vypořádání připomínek k odeslání MPO jsme zkrátili z 22 na
+  8 stran; podrobnou verzi (`doc/MPO_VYPORADANI_PODROBNE.md`) dodáme na vyžádání. K jednání jsme připravili
+  prezentaci se slajdem ke každé připomínce a snímky z provozní verze aplikace
+  (`doc/mpo_odeslani/MPO_VYPORADANI_prezentace.pptx`).
+
 ## 29.11.2026
 
 - **Provoz nepřepisuje soubory v Gitu (PR #55).** Kontrola dostupnosti zdrojů zapisovala datum ověření přímo do
