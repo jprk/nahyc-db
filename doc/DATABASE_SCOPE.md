@@ -3,7 +3,8 @@
 > Historie dokumentu:  
 > 2026-10-27 jprk Návrh první verze  
 > 2026-10-27 jprk Rozhodnuté otázky O1–O3 (odstavec 8)  
-> 2026-10-28 jprk Doplnění z návrhu katalogu informačních zdrojů (obecné předpisy bez zmínky vodíku, vyhrazená technická zařízení, právní účinek norem, četnost podle skupin zdrojů, kontrola úplnosti podle scénářů)
+> 2026-10-28 jprk Doplnění z návrhu katalogu informačních zdrojů (obecné předpisy bez zmínky vodíku, vyhrazená technická zařízení, právní účinek norem, četnost podle skupin zdrojů, kontrola úplnosti podle scénářů)  
+> 2026-10-31 jprk Úrovně pokrytí přejmenovány z A/B/C na L3/L2/L1
 
 Tento dokument vymezuje, které regulační dokumenty má databáze
 regulačních předpisů a předrealizačních procesů (tedy výsledek V01 dílčího projektu DP004 centra NAHYC) obsahovat,
@@ -30,26 +31,26 @@ odstavce 7.
 Rozlišujeme tři úrovně, podle nichž se liší, co databáze o daném druhu dokumentů
 slibuje:
 
-1. **Úroveň A — úplnost sledujeme a měříme.** Databáze má obsahovat všechny
+1. **Úroveň L3 — úplnost sledujeme a měříme.** Databáze má obsahovat všechny
    dokumenty dané skupiny v rozsahu odstavce 3; chybějící dokument je vada.
-2. **Úroveň B — zahrnujeme, úplnost neměříme.** Dokumenty databáze obsahuje,
+2. **Úroveň L2 — zahrnujeme, úplnost neměříme.** Dokumenty databáze obsahuje,
    pokud je známe nebo je přinesou sledované zdroje; jejich soupis však
    úplný být nemusí.
-3. **Úroveň C — na vyžádání.** Dokumenty, které mohou být potřeba při
+3. **Úroveň L1 — na vyžádání.** Dokumenty, které mohou být potřeba při
    posuzování záměru na konkrétním místě, ale neevidujeme je plošně;
    dohledávají se pro dané místo.
 
 ### 2.1 Geografický rozsah
 
-* **Česká republika** — úroveň A pro předpisy celostátní, úroveň C pro předpisy
+* **Česká republika** — úroveň L3 pro předpisy celostátní, úroveň L1 pro předpisy
   krajů a obcí (odstavec 2.2).
-* **Evropská unie** — úroveň A v rozsahu, v němž předpisy EU působí na území ČR:
+* **Evropská unie** — úroveň L3 v rozsahu, v němž předpisy EU působí na území ČR:
   přímo použitelná nařízení i směrnice, u nichž sledujeme také transpozici do
   českého práva (vazba `IMPLEMENTS`).
 * **Mezinárodní úroveň** — mezinárodní smlouvy a mezinárodní normy podle
   odstavce 4.
 * **Slovenská republika** — dokumenty, které databáze již obsahuje, v ní
-  ponecháváme; úplnost slovenského pokrytí negarantujeme (úroveň B).
+  ponecháváme; úplnost slovenského pokrytí negarantujeme (úroveň L2).
 * **Jiné státy** — zahraniční předpisy a návody (například německé) slouží
   nanejvýš ke srovnání a k výkladu zahraničních metodik; nejsou zdrojem
   povinností podle českého práva a jejich použitelnost v ČR by vždy vyžadovala
@@ -58,7 +59,7 @@ slibuje:
 ### 2.2 Předpisy krajů a obcí
 
 Předpisy územních samosprávných celků (obecně závazné vyhlášky a nařízení krajů
-a obcí) zařazujeme na úroveň C: plošně je neevidujeme, ale pro konkrétní místo
+a obcí) zařazujeme na úroveň L1: plošně je neevidujeme, ale pro konkrétní místo
 záměru mohou být rozhodující. Pro jejich dohledání patrně nebude potřeba procházet
 weby jednotlivých obcí a u předpisů krajů a obcí půjde tento krok patrně
 automatizovat (odstavec 8, otázka O1):
@@ -85,7 +86,7 @@ obsah geoportálu, zbývá ověřit.
 
 Za relevantní pro vodík považujeme regulační dokumenty, jež upravují celý
 životní cyklus vodíku od výroby po využití, včetně podmínek pro umístění
-a provoz zařízení. Okruhy jsou na úrovni A, pokud odstavec 4 u daného typu
+a provoz zařízení. Okruhy jsou na úrovni L3, pokud odstavec 4 u daného typu
 dokumentu nestanoví jinak. Příklady uvádíme pro orientaci; nejde o úplný výčet.
 
 Značná část požadavků na vodíková zařízení plyne z **obecných předpisů**, jež
@@ -132,7 +133,7 @@ pro vyhledávání uvádíme v `doc/DATA_SOURCES.md`, odstavec 6).
    (zákon č. 309/2006 Sb.).
 8. **Stavební řízení a umístění** — stavební zákon č. 283/2021 Sb. a jeho
    prováděcí předpisy, technické požadavky na stavby, územní plánování
-   (s územně plánovací dokumentací na úrovni C, odstavec 2.2).
+   (s územně plánovací dokumentací na úrovni L1, odstavec 2.2).
 9. **Energetika** — energetický zákon č. 458/2000 Sb., pravidla trhu s plynem
    a vodíkem, transevropská energetická infrastruktura (nařízení (EU) 2022/869),
    podporované zdroje energie (zákon č. 165/2012 Sb.).
@@ -152,16 +153,16 @@ okruh × typ dokumentu, nad níž se pokrytí v odstavci 7 měří.
 
 ## 4. Typy dokumentů
 
-| Typ | Příklady | Úroveň | Odkud se zjišťuje stav |
-|---|---|---|---|
-| Národní předpisy | zákony, nařízení vlády, vyhlášky | A | e-Sbírka; návrhy VeKLEP |
-| Předpisy EU | nařízení (přímo použitelná), směrnice (s transpozicí), rozhodnutí, akty v přenesené pravomoci a prováděcí akty | A | EUR-Lex / Cellar; návrhy Komise (COM) |
-| Mezinárodní smlouvy | ADR, RID (COTIF), ADN, předpisy EHK OSN | A | depozitáři smluv (EHK OSN, OTIF); jejich vyhlášení ve Sbírce mezinárodních smluv |
-| Normy převzaté do soustavy ČSN | ČSN, ČSN EN, ČSN EN ISO; harmonizované normy s vazbou na směrnici | A (jen metadata) | ÚNMZ a jeho Věstník, katalog ČSN |
-| Mezinárodní normy dosud nepřevzaté | všechny relevantní normy ISO a IEC (a EN) bez českého převzetí; návrhy (prEN, DIS) | A (jen metadata) | CEN, ISO, IEC |
-| Technická pravidla a metodiky | technická pravidla TPG, TD a TIN Českého plynárenského svazu, metodické pokyny ministerstev, doporučení EIGA a HYTEP | B (u TPG, TD a TIN jen metadata a odkaz) | vydavatelé |
-| Strategie a koncepce | Vodíková strategie ČR, strategie EU | B | vydavatelé |
-| Předpisy krajů a obcí; územně plánovací dokumentace | obecně závazné vyhlášky, územní plány | C | Sbírka právních předpisů ÚSC; Národní geoportál územního plánování |
+| Typ              | Příklady                         | Úroveň | Odkud se zjišťuje stav  |
+|------------------|----------------------------------|--------|-------------------------|
+| Národní předpisy | zákony, nařízení vlády, vyhlášky | L3     | e-Sbírka; návrhy VeKLEP |
+| Předpisy EU | nařízení (přímo použitelná), směrnice (s transpozicí), rozhodnutí, akty v přenesené pravomoci a prováděcí akty | L3 | EUR-Lex / Cellar; návrhy Komise (COM) |
+| Mezinárodní smlouvy | ADR, RID (COTIF), ADN, předpisy EHK OSN | L3 | depozitáři smluv (EHK OSN, OTIF); jejich vyhlášení ve Sbírce mezinárodních smluv |
+| Normy převzaté do soustavy ČSN | ČSN, ČSN EN, ČSN EN ISO; harmonizované normy s vazbou na směrnici | L3 (jen metadata) | ÚNMZ a jeho Věstník, katalog ČSN |
+| Mezinárodní normy dosud nepřevzaté | všechny relevantní normy ISO a IEC (a EN) bez českého převzetí; návrhy (prEN, DIS) | L3 (jen metadata) | CEN, ISO, IEC |
+| Technická pravidla a metodiky | technická pravidla TPG, TD a TIN Českého plynárenského svazu, metodické pokyny ministerstev, doporučení EIGA a HYTEP | L2 (u TPG, TD a TIN jen metadata a odkaz) | vydavatelé |
+| Strategie a koncepce | Vodíková strategie ČR, strategie EU | L2 | vydavatelé |
+| Předpisy krajů a obcí; územně plánovací dokumentace | obecně závazné vyhlášky, územní plány | L1 | Sbírka právních předpisů ÚSC; Národní geoportál územního plánování |
 
 U norem databáze uchovává jen metadata (označení, název, stav, vazby); plný
 text je chráněný a databáze ho nenabízí (požadavek R4.1 v `doc/REQUIREMENTS.md`).
@@ -257,7 +258,7 @@ tvrzení o úplnosti.
 
 Z vymezení vyplývají tyto kroky:
 
-1. **Měření úplnosti.** Pro dokumenty úrovně A budeme kombinovat nezávislé
+1. **Měření úplnosti.** Pro dokumenty úrovně L3 budeme kombinovat nezávislé
    kontroly: uzávěr citací (předpisy citované v textech, které databáze ještě
    neobsahuje), porovnání s autoritativním registrem shora (u směrnic EU úplný
    seznam českých prováděcích předpisů z EUR-Lexu, u českých předpisů vazby
@@ -332,5 +333,5 @@ Otázky položené v předešlých verzích dokumentu a jejich řešení:
   (odstavec 4). Pro analýzu v poradním systému je bude třeba obstarat
   k elektronickému zpracování.
 - **O3: Rozsah norem nepřevzatých do soustavy ČSN.** Sledujeme všechny relevantní
-  normy ISO a IEC, nejen ty, na které odkazují předpisy úrovně A; skupina tím
-  přechází na úroveň A (jen metadata, odstavec 4).
+  normy ISO a IEC, nejen ty, na které odkazují předpisy úrovně L3; skupina tím
+  přechází na úroveň L3 (jen metadata, odstavec 4).
