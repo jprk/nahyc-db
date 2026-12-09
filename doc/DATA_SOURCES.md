@@ -1,4 +1,4 @@
-# Registr sledovaných zdrojů
+# Zdroje dat a registr sledovaných zdrojů
 
 > Historie dokumentu:  
 > 2026-10-28 jprk Převzato z odstavce 11 dokumentu `doc/AUTOMATION.md` (větev `automation`, stav 2026-10-24)  
@@ -17,8 +17,10 @@
 > 2026-11-05 jprk Etapa E6 provedena, plán vytěžování dokončen (odstavce 2, 4.3, 8.11 a 8.15)
 > 2026-11-05 jprk Zkouška prvního ostrého běhu na vývojové instalaci a prohlížečový test řetězu (odstavec 8.16)
 > 2026-11-19 jprk Postup prvního ostrého běhu nad živou databází, návrh plánovače, datum poslední kontroly a převod návrhu na vyhlášený předpis (odstavec 8.17)
+> 2026-12-09 jprk Kapitola 0: původ dat databáze — výchozí rešerše, doplňující importy, referenční sada MPO, ověřovací zdroje
 
-Tento dokument popisuje registr zdrojů, v nichž opakovaně hledáme nové
+Tento dokument popisuje zdroje dat databáze: v kapitole 0 to, odkud pochází
+její dnešní obsah, v odstavcích 1 až 8 registr zdrojů, v nichž opakovaně hledáme nové
 regulační dokumenty pro databázi regulačních předpisů a předrealizačních
 procesů (výsledek V01 dílčího projektu DP004). Registr sám je uložen
 v souboru `data/monitored_sources.json`. Které dokumenty má databáze
@@ -29,6 +31,147 @@ obsahovat a jak často se obsah kontroluje, vymezuje `doc/DATABASE_SCOPE.md`;
 Předmětem registru jsou **zdroje, nikoli soupis jednotlivých předpisů**.
 Že je zdroj pro vodíkové technologie tematicky relevantní, neznamená, že se na
 každou vodíkovou instalaci vztahují všechny dokumenty, které zdroj nabízí.
+
+---
+
+## 0. Původ dat databáze
+
+Tato kapitola popisuje, odkud pochází dnešní obsah databáze: tři výchozí
+rešerše, z nichž databáze vznikla, doplňující importy, jimiž jsme mezery
+v rešerších postupně zaplňovali, referenční sadu Ministerstva průmyslu
+a obchodu a zdroje, z nichž údaje o dokumentech ověřujeme a doplňujeme.
+Průběžnému vyhledávání nových dokumentů jsou věnovány odstavce 1 až 8.
+
+Kapitolu číslujeme nulou, aby se nezměnila čísla odstavců 1 až 8, na něž
+odkazují další dokumenty i zdrojový kód. Počty dokumentů odpovídají stavu
+živé databáze `h2regdocs` k 09.12.2026 (1516 dokumentů). Zdroj, z něhož
+dokument pochází, uvádí sloupec `Document.zdroj_dat`; dokument sloučený
+z několika zdrojů nese všechny jejich názvy oddělené čárkou.
+
+### 0.1 Tři výchozí rešerše
+
+Obsah databáze vychází ze tří rešerší, zpracovaných v roce 2025 a pojmenovaných
+podle autorů. Rešerše se liší zaměřením i formou; každá je uložena ve vlastním
+adresáři `data/` spolu s původními soubory a postupem zpracování
+(`0README.md` daného adresáře).
+
+| Rešerše | Adresář | Původní podklad | Zaměření | Záznamů | Dokumentů v databázi |
+|---|---|---|---|---|---|
+| Prokop | `data/20250303_Prokop/` | dokument Word `Normy vodik LD.docx` | technické normy (ČSN, EN, ISO) | 54 | 36 (a 9 sloučených s jinými zdroji) |
+| Sinay — předpisy | `data/20250712_Sinay/` | tabulky přehledu slovenské legislativy (2024) | slovenské předpisy a jejich české a unijní protějšky | 48 řádků, 79 záznamů | 47 (a 9 sloučených) |
+| Sinay — normy | `data/20250712_Sinay/` | seznam norem (PDF, 11.02.2025) a německá vodíková cestovní mapa s přiřazením STN (2024) | slovenské, německé, mezinárodní a další normy | 1942 | 1017 (a 6 sloučených) |
+| Haltuf | `data/20250915_Haltuf/` | tabulka `Databáze dokumentů H2.xlsx` (10.07.2025) | předpisy EU a ČR podle oblastí řetězce vodíku | 179 | 66 (a 15 sloučených) |
+
+**Rešerše Prokop** (`zdroj_dat` = `Prokop_Normy`) je soupis 54 technických
+norem rozdělených do tematických sekcí — materiály pro vodíkové technologie,
+bezpečnost a řízení rizik, palivové články, zkoušení materiálů, plnicí stanice,
+kvalita vodíku a další. U každé normy uvádí označení, název, kategorii, platnost,
+anotaci, klíčová slova a odkaz. Z dokumentu Word se převádí skripty
+`read_docx.py` a `parse_norms.py` do souboru `normy_vodik.json`.
+
+**Rešerše Sinay** má dvě samostatné části:
+
+* **Předpisy** (`Sinay_Zakony`) vycházejí z tabulek přehledu závazné slovenské
+  legislativy pro vodík (`raw/H2_Prehlad_zavaznej_legislativy_VERZIA-2024_07_09.xlsx`
+  a `raw/H2_prehlad_legislatívy ŠT-18.9.2024.xlsx`), z nichž vznikla vyčištěná
+  tabulka `20250927_sinay_zakony.xlsx` se 48 řádky. Každý řádek uvádí slovenský
+  předpis, případně jeho český a unijní protějšek s odkazy a českým gestorem.
+  Česká a unijní pole byla doplněna jazykovým modelem (skript `process_laws.py`);
+  jde proto o podklad, který bylo nutné ověřovat proti autoritativním zdrojům
+  (odstavec 0.4). Od 15.09.2026 se každý řádek štěpí na samostatné dokumenty
+  podle jurisdikce (slovenský, český a unijní), propojené vazbami
+  `NATIONAL_EQUIVALENT` a `IMPLEMENTS` (`doc/PLAN.md`, odstavec 15).
+* **Normy** (`Sinay_Normy`) jsou největší částí korpusu: skript
+  `parse_sinay_norms.py` je sestavuje ze statického seznamu norem ve formátu PDF
+  (`raw/Zoznam_noriem_vodik-11_02_2025.pdf`) a z tabulky německé vodíkové
+  cestovní mapy s návrhem přiřazení slovenských norem
+  (`raw/Zoznam_noriem_Vodik_Road_map_Nemecko_Priradenie_STN_VERZIA_2024_06_27b.xlsx`).
+  Z 1942 záznamů je 761 slovenských, 428 německých, 310 mezinárodních, 148
+  amerických, 84 evropských a u 200 jurisdikci nelze určit. Zahraniční norma
+  zůstává samostatným dokumentem i tehdy, když má české převzetí; shodu s ČSN
+  vykazuje jen samostatná zpráva `sinay_normy_csn_equivalents.json`.
+
+**Rešerše Haltuf** (`Haltuf_Dokumenty`) je tabulka předpisů rozdělená podle
+oblastí řetězce vodíku: výroba (A), distribuce (B), skladování (C), obecné
+využití (D) a využití v železniční dopravě. U dokumentu uvádí název, odkaz,
+odpovědný resort, orgán a generální ředitelství Evropské komise, platnost,
+ratifikaci, jazykovou verzi a poznámku. Kvůli složité struktuře původní tabulky
+se data převádějí přes dílčí soubory CSV (`extract_tables.py`, `process_haltuf.py`)
+do souboru `haltuf_combined.json`. Akty EU vede tabulka zpravidla dvakrát, v české
+a v anglické jazykové verzi; tyto dvojice jsou od 26.10.2026 samostatnými
+dokumenty propojenými vazbou `TRANSLATION_OF` (`doc/PLAN.md`, odstavec 47).
+
+Rešerše se vzájemně překrývají; shodné dokumenty slučuje skript
+`deduplicate_db.py`. Žádná z rešerší netvrdí, že je úplná, a jejich úplnost
+měříme samostatně (`doc/DATABASE_SCOPE.md`, odstavec 7, a `doc/CITATION_CLOSURE.md`).
+
+### 0.2 Doplňující importy
+
+Mezery v rešerších jsme zaplňovali menšími, cíleně ověřenými soubory. Každý je
+již ve tvaru záznamu, který čte `build_unified_db.py`, a každý dokument v něm
+byl před zařazením ověřen proti autoritativnímu zdroji, nikoli odhadnut.
+
+| `zdroj_dat` | Soubor v `data/` | Obsah a způsob ověření | Dokumentů |
+|---|---|---|---|
+| `V02_Bibliografie` | `v02_bibliography_documents.json` | předpisy a normy citované v dokumentu V02 (procesní uzly U2–U7 a bibliografie), které v korpusu chyběly | 12 |
+| `EU_Transposition_Targets` | `eu_transposition_targets.json` | akty EU, které transponují české předpisy z rešerší; ověřeny ručně na EUR-Lexu | 3 (a 3 sloučené) |
+| `EU_Transposition_Targets_Import` | `discovered_eu_transposition_targets.json` | akty EU uvedené v poznámkách a přílohách českých předpisů jako transponované; ověřeny v Cellaru (`populate_eu_transposition.py`) | 64 |
+| `EU_Hydrogen_Discovery` | `discovered_eu_hydrogen_acts.json` | závazné akty EU nalezené vyhledáváním v Cellaru a znovu ověřené před zápisem (`add_eurlex_hydrogen_acts.py`) | 13 |
+| `CZ_Hydrogen_Discovery` | `discovered_cz_hydrogen_acts.json` | české předpisy nalezené fulltextovým vyhledáváním v otevřených datech e-Sbírky a ověřené na zakonyprolidi.cz (`add_esbirka_hydrogen_acts.py`) | 2 |
+| `MPO_Hydrogen_Strategy` | `mpo_hydrogen_strategy_documents.json` | Vodíková strategie ČR (2021) a její aktualizace (2024), ověřeny ručně | 2 |
+| `Strategy_Research` | `strategy_documents.json` | národní a unijní strategie priority A a B, doplněné podle připomínky 9 MPO (`doc/MPO_PRIPOMINKY.md`) | 20 |
+| `HYTEP` | `discovered_hytep_hydrogen_docs.json` | dokumenty z kurátorovaných stránek České vodíkové technologické platformy (`add_hytep_hydrogen_docs.py`) | 18 |
+| `ISO_Catalog` | `discovered_iso_parent_standards.json` | mezinárodní normy ISO, z nichž vycházejí národní převzetí v korpusu, ověřené na iso.org (`add_missing_iso_parents.py`) | 104 |
+| `CSN_Adoption_AgenturaCAS` | (vzniká při sestavení) | česká převzetí mezinárodních norem potvrzená v katalogu ČSN online, jež v korpusu neměla vlastní záznam | 7 |
+| `Kandidáti` | `accepted_candidates.json` | kandidáti přijatí dvěma editory na stránkách `/admin/candidates` (odstavec 5 a `doc/PLAN.md`, odstavec 48) | 84 |
+
+### 0.3 Referenční sada Ministerstva průmyslu a obchodu
+
+Ministerstvo průmyslu a obchodu zaslalo 22.05.2026 jako přílohu připomínek
+k výsledku V01 dvě tabulky předpisů datované 30.04.2026 (`data/20260430_MPO/`,
+`doc/MPO_PRIPOMINKY.md` a `doc/MPO_TABULKY.md`). Tabulky nejsou importem:
+slouží jako první **zlatá sada**, tedy nezávislý seznam dokumentů, které do
+databáze patří, a proti ní měříme pokrytí (`mpo_coverage.json`). Řádky, které
+databáze neobsahovala, jsou vedeny jako kandidáti ze zdroje „MPO/CDV 30. 4. 2026“
+(`mpo_candidates.json`).
+
+### 0.4 Zdroje pro ověření a doplnění údajů
+
+Následující zdroje do databáze nové dokumenty přímo nepřinášejí; ověřujeme v nich
+údaje o dokumentech, které už v databázi jsou, a stahujeme jejich plné texty.
+
+* **EUR-Lex a Cellar** (`eur-lex.europa.eu`, SPARQL `publications.europa.eu`) —
+  české názvy aktů EU, odpovědné generální ředitelství Evropské komise (gestor),
+  platnost a akty, které daný akt zrušily, a plné texty v jazyce dokumentu.
+* **e-Sbírka** (otevřená data, SPARQL `opendata.eselpoint.gov.cz`) — ověření
+  citace českého předpisu a jeho účinnosti; oficiální odkaz na `e-sbirka.gov.cz`.
+* **Zákony pro lidi** (`zakonyprolidi.cz`) — názvy a plné texty českých předpisů
+  a údaj o předpisu, který předpis zrušil (v otevřených datech e-Sbírky chybí).
+* **Slov-Lex** (`slov-lex.sk`) — plné texty slovenských předpisů.
+* **ČSN online** (`csnonline.agentura-cas.cz`) — názvy, platnost a česká převzetí
+  norem; **normoff.gov.sk** — předmět slovenských norem; **iso.org**, **iec.ch**,
+  **DVGW** a **EIGA** — metadata mezinárodních, německých a průmyslových norem
+  a publikací. Plné texty norem databáze neposkytuje (`doc/REQUIREMENTS.md`, R4.1).
+* **UNECE, OTIF a Ministerstvo dopravy** — texty mezinárodních smluv ADR a RID.
+* **Česká vodíková technologická platforma (HYTEP)** a **Ministerstvo průmyslu
+  a obchodu** — plné texty strategií, studií a metodik.
+
+Výsledky těchto ověření se ukládají do mezipamětí v `data/` (například
+`site_metadata_cache.json`, `eu_gestor_cache.json`, `validity_cache.json`
+a `fulltext_manifest.json`), aby se při přestavbě databáze nemusely opakovat.
+
+### 0.5 Souhrn
+
+| Původ | Dokumentů |
+|---|---|
+| Tři výchozí rešerše (včetně dokumentů sloučených s jinými zdroji) | 1187 |
+| Doplňující importy | 245 |
+| Přijatí kandidáti | 84 |
+| **Celkem** | **1516** |
+
+Nové dokumenty dnes přicházejí jen dvěma cestami: z průběžného vytěžování
+zdrojů podle tohoto registru (odstavce 4 a 8) a z ručních návrhů editorů; obě
+procházejí frontou kandidátů a přijetím dvěma editory.
 
 ---
 
