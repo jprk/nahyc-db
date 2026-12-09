@@ -97,7 +97,7 @@ resp. označit stavem „zrušený“.
 jsme doplnili jako cíle transpozice citované v českých zákonech (`EU_Transposition_Targets_Import`):
 pracovní právo, rovné zacházení, epidemiologický dozor, veterinární předpisy. Dále staré
 australské normy pro amoniak (AS), ISO 7106–7109 z roku 1985 a jednotlivé záznamy bez označení.
-Podle `doc/DATABASE_SCOPE.md` nepatří do úrovně A ani B; navrhujeme je vyřadit z veřejného
+Podle `doc/DATABASE_SCOPE.md` nepatří do úrovně L3 ani L2; navrhujeme je vyřadit z veřejného
 katalogu, nebo je ponechat jen jako cíle transpozice bez zobrazení.
 
 ## 5. Další postup

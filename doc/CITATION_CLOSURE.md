@@ -88,7 +88,7 @@ Nejčastěji citované dokumenty, které databáze neobsahuje (bez novelizační
    nařízení o přístupu k plynárenským soustavám (okruh 9), rámcová směrnice BOZP
    (okruh 7) a normy o jakosti paliv a o tlakových lahvích.
 3. **Slovenské předpisy** vycházejí velmi nízko, ale jejich úplnost dokument
-   rozsahu negarantuje (úroveň B).
+   rozsahu negarantuje (úroveň L2).
 
 ## 4. Omezení měření
 
