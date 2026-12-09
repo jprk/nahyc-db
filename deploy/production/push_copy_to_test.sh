@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Kopie produkce pro testovací web (doc/NASAZENI.md, odstavec 6): spouští se NA PRODUKCI
-# (ručně nebo časovačem h2db-copy-to-test.timer). Vytvoří balík s databází a stavovými
+# (ručně nebo z uživatelského cronu, deploy/scheduler/h2db-harvest.crontab). Vytvoří balík s databází a stavovými
 # soubory, pošle ho s novými plnými texty na vývojový stroj (nahyc.fd.cvut.cz) a tam ho
 # nainstaluje do databáze testovacího webu (h2regdocs; před přepsáním se zálohuje).
 # Spojení navazuje produkce: vývojový stroj se na produkci nedostane (síť ZČU).

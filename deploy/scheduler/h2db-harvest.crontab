@@ -8,3 +8,5 @@
 30 0 1 * *   /home/prikryl/DEVEL/nahyc-h2db/src/tools/scheduled_harvest.sh states
 15 1 * * *   /home/prikryl/DEVEL/nahyc-h2db/src/tools/scheduled_harvest.sh daily
 */5 * * * *  /home/prikryl/DEVEL/nahyc-h2db/src/tools/scheduled_harvest.sh pending
+# Kopie produkce na testovací web, neděle 3:30 (doc/NASAZENI.md, odstavec 6); přidat jen na produkci.
+30 3 * * 0   /home/prikryl/DEVEL/nahyc-h2db/deploy/production/push_copy_to_test.sh >>/home/prikryl/DEVEL/nahyc-h2db/logs/copy_to_test.log 2>&1

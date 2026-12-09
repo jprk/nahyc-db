@@ -194,10 +194,28 @@ Stavové soubory v `data/` gitu po přepnutí slouží jen jako výchozí stav p
 
 ## 6. Kopie produkce na testovací web
 
-Produkce každou neděli ve 3:30 (`deploy/production/h2db-copy-to-test.timer`) spustí
-`push_copy_to_test.sh`: vytvoří balík, pošle ho s novými plnými texty na vývojový stroj a tam ho
-nainstaluje do `h2regdocs` (s `--replace-db`, tedy se zálohou). Testovací web pak ukazuje stav
-produkce z neděle; testy (`run_tests.py`) dál kopírují `h2regdocs` do `h2regdocs_test`.
+Produkce každou neděli ve 3:30 spustí z uživatelského cronu správce
+`deploy/production/push_copy_to_test.sh`: vytvoří balík, pošle ho s novými plnými texty na vývojový
+stroj a tam ho nainstaluje do `h2regdocs` (s `--replace-db`, tedy se zálohou). Testovací web pak
+ukazuje stav produkce z neděle; testy (`run_tests.py`) dál kopírují `h2regdocs` do `h2regdocs_test`.
+
+Instalace na produkci (jednou, účet `prikryl`):
+
+1. Skript jednou spustíme ručně, tím ověříme spojení:
+   `deploy/production/push_copy_to_test.sh`. Cron nemá k dispozici agenta SSH, proto se produkce
+   musí na `laborator@nahyc.fd.cvut.cz` přihlásit klíčem bez hesla (`ssh -o BatchMode=yes
+   laborator@nahyc.fd.cvut.cz true` projde bez dotazu).
+2. Příkazem `crontab -e` doplníme poslední řádek z `deploy/scheduler/h2db-harvest.crontab`:
+
+   ```
+   30 3 * * 0   /home/prikryl/DEVEL/nahyc-h2db/deploy/production/push_copy_to_test.sh >>/home/prikryl/DEVEL/nahyc-h2db/logs/copy_to_test.log 2>&1
+   ```
+
+3. Po první neděli zkontrolujeme `logs/copy_to_test.log` na produkci (končí řádkem
+   `=== … hotovo`) a na vývojovém stroji nový balík v `~/h2db-from-production/`.
+
+Jednotky systemd `h2db-copy-to-test.service` a `.timer` zůstávají jen jako varianta, dosud
+nepoužitá, stejně jako časovače sběru (`deploy/scheduler/0README.md`).
 
 ## 7. Návrat k předchozímu stavu
 

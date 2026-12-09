@@ -4,6 +4,12 @@ Krátké záznamy o tom, co jsme v databázi a aplikaci změnili, v pořadí od 
 pro zprávy MPO a TAČR. Každý záznam uvádí datum, co jsme udělali a kde je podrobný popis. Záznam
 přidáváme po každém dokončeném kroku.
 
+## 09.12.2026
+
+- **Týdenní kopie produkce na testovací web z cronu.** Kopie dosud neběžela: chyběla v cronu správce
+  produkce, kde běží i sběr zdrojů. Řádek jsme doplnili do `deploy/scheduler/h2db-harvest.crontab`
+  a postup instalace a kontroly popsali v `doc/NASAZENI.md`, odstavec 6.
+
 ## 30.11.2026
 
 - **Stručné vypořádání a prezentace pro MPO.** Vypořádání připomínek k odeslání MPO jsme zkrátili z 22 na
